@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* set theme before paint: saved choice, else system preference */
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}</script>
+
 <title>Skyrmion simulator — Diego Rosales</title>
 <meta name="description" content="Interactive Monte Carlo simulation of a chiral magnet in your browser: tune the magnetic field, the Dzyaloshinskii–Moriya interaction and temperature, and watch magnetic skyrmions form.">
 <link rel="canonical" href="https://diegorosales.ar/simulations.html">
@@ -15,7 +18,7 @@
 <link rel="stylesheet" href="assets/style.css">
 <style>
   .lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:start}
-  .stage{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0e1220;touch-action:none;cursor:crosshair}
+  .stage{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--deep);touch-action:none;cursor:crosshair}
   .stage canvas{position:absolute;inset:0;width:100%;height:100%}
   .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
   .readout div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
@@ -30,7 +33,7 @@
   input[type=range]{width:100%;accent-color:var(--accent);height:28px}
   .presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
   .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
-  .eq{font-family:var(--serif);font-size:1.12rem;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#0e1220;margin:14px 0;overflow-x:auto;white-space:nowrap}
+  .eq{font-family:var(--serif);font-size:1.12rem;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--deep);margin:14px 0;overflow-x:auto;white-space:nowrap}
   .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--muted);font-size:.8rem;margin-top:10px}
   .legend span{white-space:nowrap}
   .legend i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#7cc4ff,#e8ebf3,#ff8fa3)}

@@ -57,13 +57,36 @@ window.copyText=async(txt,msg)=>{
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'Email copied ✓')));
 document.querySelectorAll('.js-year').forEach(e=>e.textContent=new Date().getFullYear());
 
-/* ---- spin colour: blue (up) → white (in-plane) → pink (down) ---- */
+/* ---- spin colour: up → in-plane → down. Dark theme: blue → white → pink; light theme: blue → grey → rose ---- */
+window.isLight=()=>document.documentElement.dataset.theme==='light';
 window.spinColor=(mz,a)=>{
-  const t=(1-mz)/2;let r,g,b;
-  if(t<.5){const k=t*2;r=124+108*k;g=196+39*k;b=255-12*k;}
-  else{const k=(t-.5)*2;r=232+23*k;g=235-92*k;b=243-80*k;}
+  const t=(1-mz)/2,L=isLight();let r,g,b;
+  const up=L?[31,111,209]:[124,196,255],mid=L?[150,158,176]:[232,235,243],dn=L?[212,69,106]:[255,143,163];
+  const A=t<.5?up:mid,B=t<.5?mid:dn,k=t<.5?t*2:(t-.5)*2;
+  r=A[0]+(B[0]-A[0])*k;g=A[1]+(B[1]-A[1])*k;b=A[2]+(B[2]-A[2])*k;
   return `rgba(${r|0},${g|0},${b|0},${a})`;
 };
+
+/* ---- theme toggle (light / dark), remembered in localStorage ---- */
+{
+  const root=document.documentElement;
+  const setTheme=(t,save)=>{root.dataset.theme=t;if(save){try{localStorage.setItem('theme',t);}catch(e){}}
+    const b=document.querySelector('.theme');if(b){b.setAttribute('aria-label',t==='light'?'Switch to dark theme':'Switch to light theme');b.title=b.getAttribute('aria-label');}
+    dispatchEvent(new Event('themechange'));};
+  const nav=document.querySelector('nav.top');
+  if(nav){
+    const btn=document.createElement('button');btn.className='theme';btn.type='button';
+    btn.innerHTML='<svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>'+
+      '<svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+    btn.onclick=()=>setTheme(root.dataset.theme==='light'?'dark':'light',true);
+    const right=document.createElement('div');right.className='navr';
+    const ul=nav.querySelector('.links'),bg=nav.querySelector('.burger');
+    nav.appendChild(right);if(ul)right.appendChild(ul);right.appendChild(btn);if(bg)right.appendChild(bg);
+    setTheme(root.dataset.theme||'dark',false);
+  }
+  // follow the system setting live, unless the visitor chose a theme
+  try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',e=>{if(!localStorage.getItem('theme'))setTheme(e.matches?'light':'dark',false);});}catch(e){}
+}
 
 /* ---- decorative drifting skyrmions (hero) ---- */
 window.spinField=(canvas,opts)=>{
@@ -81,7 +104,7 @@ window.spinField=(canvas,opts)=>{
         if(r<s.R&&r/s.R<best){best=r/s.R;th=Math.PI*(1-r/s.R);phi=Math.atan2(dy,dx)+Math.PI/2+(s.m?ph*4:0);}}
       if(best>1){th=.18*Math.sin(x*.012+y*.009+ph*3);phi=x*.01+ph;}
       const mx=Math.sin(th)*Math.cos(phi),my=Math.sin(th)*Math.sin(phi),mz=Math.cos(th),inpl=Math.hypot(mx,my);
-      const a=best>1?opts.bgAlpha:.55+.45*Math.sin(th);ctx.strokeStyle=ctx.fillStyle=spinColor(mz,a);
+      let a=best>1?opts.bgAlpha:.55+.45*Math.sin(th);if(isLight())a=Math.min(1,a*1.5);ctx.strokeStyle=ctx.fillStyle=spinColor(mz,a);
       if(inpl<.08){ctx.beginPath();ctx.arc(x,y,1.3,0,7);ctx.fill();continue;}
       const ex=mx*L,ey=my*L;ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(x-ex,y-ey);ctx.lineTo(x+ex,y+ey);ctx.stroke();
       const an=Math.atan2(ey,ex),h=3.2*inpl+1;ctx.beginPath();ctx.moveTo(x+ex,y+ey);
@@ -89,7 +112,7 @@ window.spinField=(canvas,opts)=>{
     }
     if(!reduce)requestAnimationFrame(frame);
   }
-  addEventListener('resize',resize);
+  addEventListener('resize',resize);addEventListener('themechange',()=>{if(reduce)frame(0);});
   const host=canvas.parentElement;
   host.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top;mouse.on=true;});
   host.addEventListener('pointerleave',()=>mouse.on=false);

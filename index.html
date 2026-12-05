@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* set theme before paint: saved choice, else system preference */
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}</script>
+
 <title>Diego Rosales — Condensed Matter Physics</title>
 <meta name="description" content="H. Diego Rosales — Researcher at CONICET (IFLySiB) and Professor at UNLP, La Plata, Argentina. Magnetic skyrmions, spin liquids, frustrated magnetism and numerical simulations.">
 <link rel="canonical" href="https://diegorosales.ar/">
@@ -194,7 +197,7 @@
     }
     if(!reduce)requestAnimationFrame(draw);
   }
-  addEventListener('resize',rs);rs();requestAnimationFrame(draw);
+  addEventListener('resize',rs);addEventListener('themechange',()=>{if(reduce)draw(0);});rs();requestAnimationFrame(draw);
 
   // latest publications + stats from data/publications.json
   const ul=document.getElementById('latest');let byId={};

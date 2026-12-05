@@ -51,7 +51,8 @@ No build step, no framework: plain HTML/CSS/JS served as-is. Fonts from `cdn.jsd
 
 ## Design conventions
 
-- Dark theme. Tokens: `--bg #0b0d14`, `--card #151927`, `--line #232a3d`, `--text #e8ebf3`, `--muted #9aa3b8`, `--accent #7cc4ff` (spin up / blue), `--accent2 #ff8fa3` (spin down / pink), `--gold #ffd27a`.
+- **Two themes** (light/dark). Default follows the visitor's system setting; the ☾/☀︎ button in the nav (injected by `common.js`) overrides it and is saved in `localStorage.theme`. A tiny inline script in each page's `<head>` sets `data-theme` on `<html>` before paint — copy it into any new page. Light values live in `:root[data-theme=light]` in `style.css`; never hard-code colours, use the tokens (`--bg`, `--bg-rgb`, `--card`, `--deep`, `--line`, `--line2`, `--jr`, `--accent-h`, `--opp1/2`…). Canvases get colours from `spinColor()`, which switches palette with `isLight()`; a `themechange` event is dispatched on toggle.
+- Dark tokens: `--bg #0b0d14`, `--card #151927`, `--line #232a3d`, `--text #e8ebf3`, `--muted #9aa3b8`, `--accent #7cc4ff` (spin up / blue), `--accent2 #ff8fa3` (spin down / pink), `--gold #ffd27a`.
 - Spin colour map everywhere: blue (Sz=+1) → white (in-plane) → pink (Sz=−1) via `spinColor()`.
 - Serif display headings (Fraunces), Inter body, mono labels. Reveal-on-scroll with `.rv` (+ `.d1…d4` delays); call `revealAll(container)` after injecting HTML.
 - Must work at 390 px wide with no horizontal scroll; respect `prefers-reduced-motion`; buttons ≥ 40–44 px tall.
@@ -72,14 +73,14 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 ## Status and backlog
 
 Done:
+- Light/dark theme toggle (Dec 2026).
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
 Next (agreed with Diego):
-1. **Light/dark theme toggle** (white or black), remembered per visitor, default following the system setting. Simulation and canvases must adapt.
-2. Add **Google Scholar** and **ORCID** URLs to `PROFILES` in `assets/common.js` (waiting for Diego's links).
-3. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
-4. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
-5. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
-6. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
-7. **Teaching** material migrated from WordPress (Física I).
-8. Optional ES/EN language toggle.
+1. Add **Google Scholar** and **ORCID** URLs to `PROFILES` in `assets/common.js` (waiting for Diego's links).
+2. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
+3. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
+4. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
+5. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
+6. **Teaching** material migrated from WordPress (Física I).
+7. Optional ES/EN language toggle.
