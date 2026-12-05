@@ -1,0 +1,85 @@
+# CLAUDE.md — diegorosales.ar
+
+Context and working rules for Claude when working on this repository (Claude Project: **Personal Web**).
+
+## Who and what
+
+- **Owner:** Prof. Dr. Héctor Diego Rosales ("Diego"; publishes as *H. D. Rosales* / *H. Diego Rosales*). Researcher at CONICET (IFLySiB) and Professor at the Facultad de Ingeniería, UNLP, La Plata, Argentina. Theoretical condensed matter physics: magnetic skyrmions, spin liquids, frustrated magnetism, Monte Carlo simulations.
+- **Contact on site:** rosales@fisica.unlp.edu.ar
+- **This repo** is his personal academic website, replacing the old one at https://diegorosalesphys.wordpress.com/.
+- **Talk to Diego in Spanish (rioplatense, "vos")**, short and step by step. He often works from his phone and sends screenshots; when he must click something, say exactly which button. The **site content is in English** (international audience) unless he asks otherwise.
+
+## Hosting and domain (all set up Dec 2026)
+
+| Piece | Where | Notes |
+|---|---|---|
+| Code | GitHub `hdrosales/hdrosales.github.io`, branch `main` | GitHub Pages, deploy from branch `main` / root |
+| Domain | `diegorosales.ar`, registered at **NIC Argentina** (nic.ar, Diego's Clave Fiscal) | Annual renewal at nic.ar — remind him it must be renewed each year |
+| DNS | **Cloudflare** (free plan), nameservers `dee.ns.cloudflare.com`, `phil.ns.cloudflare.com` delegated in NIC.ar | 4 A records `@` → 185.199.108.153 / .109 / .110 / .111 and CNAME `www` → `hdrosales.github.io`. **All must stay "DNS only" (grey cloud)**, never proxied, or GitHub's HTTPS certificate breaks |
+| Custom domain file | `CNAME` contains `diegorosales.ar` | Do not delete or edit |
+| Push access | Claude GitHub App installed on the `hdrosales` account | Claude can clone and push directly to `main` |
+
+The old WordPress site **must not be deleted**: the published-version PDFs are hosted there and linked from `data/extra.json`. Plan: put a "moved to diegorosales.ar" banner on it (free; the automatic WordPress.com redirect is a paid upgrade).
+
+## Repository layout
+
+```
+index.html              Home: hero (animated spins), about, research cards, latest 5 papers + stats, teaching, opportunities, contact
+publications.html       All papers: search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
+simulations.html        Live heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet (64×64, Bloch DMI), topological charge Q
+assets/style.css        Shared design (dark theme, tokens in :root)
+assets/common.js        Shared JS: PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
+                        publication rendering (pubHTML, authorsHTML, bibtex, tex clean-up), bindPubList
+data/publications.json  GENERATED — never edit by hand
+data/extra.json         Hand-kept: journal refs, DOIs, PDF links, papers not on arXiv ("manual:..." keys), "exclude" list
+scripts/update_publications.py   Rebuilds publications.json from the arXiv API + extra.json
+.github/workflows/update-publications.yml   Runs the script every Monday 09:17 UTC (+ manual "Run workflow")
+sitemap.xml, robots.txt  SEO; update sitemap when adding pages
+README.md               Short human guide
+```
+
+No build step, no framework: plain HTML/CSS/JS served as-is. Fonts from `cdn.jsdelivr.net/npm/@fontsource/...` (Fraunces, Inter, JetBrains Mono). Each page links `assets/style.css` and `assets/common.js`; page-specific CSS/JS stays inline in that page.
+
+## Publications pipeline
+
+- arXiv queries: `au:Rosales_H AND cat:cond-mat*` and `au:Rosales_H AND cat:physics*`, kept only if an author matches `H. D. Rosales | H. Diego Rosales | Héctor Diego Rosales | Diego Rosales`. `1803.10989` (another Rosales) is excluded.
+- The script never overwrites good data if arXiv fails or returns < 10 papers.
+- Topic tags are assigned by keyword regexes (`TAGS` in the script): Skyrmions, Spin liquids, Frustrated magnetism, Topology & transport, Low-dimensional systems, Magnetoelastic & phonons, Machine learning, Statistical physics. The home-page research cards link to `publications.html?tag=...` — keep tag names in sync.
+- To add a journal ref/DOI/PDF: edit `data/extra.json` (key = arXiv id) then run the script (`python3 scripts/update_publications.py`) and commit the regenerated JSON.
+- As of 2026-12-05: 45 papers (2007–2026), 40 from arXiv + 5 manual.
+- Copyright: arXiv versions are always fine to link. Some publishers (e.g. Nature) do not allow the final published PDF on personal sites — flag this before adding new published PDFs.
+
+## Design conventions
+
+- Dark theme. Tokens: `--bg #0b0d14`, `--card #151927`, `--line #232a3d`, `--text #e8ebf3`, `--muted #9aa3b8`, `--accent #7cc4ff` (spin up / blue), `--accent2 #ff8fa3` (spin down / pink), `--gold #ffd27a`.
+- Spin colour map everywhere: blue (Sz=+1) → white (in-plane) → pink (Sz=−1) via `spinColor()`.
+- Serif display headings (Fraunces), Inter body, mono labels. Reveal-on-scroll with `.rv` (+ `.d1…d4` delays); call `revealAll(container)` after injecting HTML.
+- Must work at 390 px wide with no horizontal scroll; respect `prefers-reduced-motion`; buttons ≥ 40–44 px tall.
+- Never invent achievements, citations, metrics or testimonials. Stats on the home page are computed from publications.json.
+
+## How to test before pushing
+
+```
+cd repo && python3 -m http.server 8765
+# then Playwright (installed in the workspace): load each page at 1366×860 and 390×844,
+# check no page errors, document.documentElement.scrollWidth equals viewport width,
+# take screenshots and look at them.
+```
+`fetch('data/publications.json')` needs http(s); it fails from file://.
+
+Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 minutes.
+
+## Status and backlog
+
+Done:
+- New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
+
+Next (agreed with Diego):
+1. **Light/dark theme toggle** (white or black), remembered per visitor, default following the system setting. Simulation and canvases must adapt.
+2. Add **Google Scholar** and **ORCID** URLs to `PROFILES` in `assets/common.js` (waiting for Diego's links).
+3. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
+4. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
+5. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
+6. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
+7. **Teaching** material migrated from WordPress (Física I).
+8. Optional ES/EN language toggle.
