@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Publications — Diego Rosales</title>
+<meta name="description" content="Complete list of publications by H. Diego Rosales: magnetic skyrmions, spin liquids, frustrated magnetism. Searchable, with abstracts, PDFs, DOIs and BibTeX.">
+<link rel="canonical" href="https://diegorosales.ar/publications.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%237cc4ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .sel{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;font:inherit;font-size:.85rem;padding:6px 10px;min-height:34px}
+  .row2{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+  .row2 label{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.85rem;cursor:pointer}
+  .ybar{display:flex;align-items:flex-end;gap:3px;height:54px;margin:4px 0 26px;max-width:720px}
+  .ybar button{flex:1;background:rgba(124,196,255,.35);border:0;border-radius:3px 3px 0 0;cursor:pointer;min-height:3px;padding:0;position:relative}
+  .ybar button:hover,.ybar button.on{background:var(--accent)}
+  .ybar-l{display:flex;justify-content:space-between;max-width:720px;color:var(--muted);font-family:var(--mono);font-size:.7rem;margin-top:-22px;margin-bottom:22px}
+</style>
+</head>
+<body>
+<nav class="top solid" id="nav">
+  <a href="./" class="logo">Diego<span>.</span>Rosales</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul class="links" id="links">
+    <li><a href="./#about">About</a></li>
+    <li><a href="./#research">Research</a></li>
+    <li><a href="publications.html" aria-current="page">Publications</a></li>
+    <li><a href="simulations.html">Simulations</a></li>
+    <li><a href="./#teaching">Teaching</a></li>
+    <li><a href="./#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-head">
+  <div class="label">Publications</div>
+  <h2>Every paper, searchable</h2>
+  <p class="intro" style="margin-bottom:18px">Abstracts, PDFs, DOIs and one-click BibTeX. The list updates itself from arXiv every week<span id="upd"></span>.</p>
+  <div class="profiles" data-profiles></div>
+</div>
+
+<section class="blk" style="padding-top:10px">
+  <div class="ybar" id="ybar" aria-label="Papers per year — click a bar to filter"></div>
+  <div class="ybar-l" id="ybarl"></div>
+
+  <div class="toolbar">
+    <label class="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa3b8" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" placeholder="Search titles, abstracts, co-authors… e.g. kagome, Pujol, Hall" autocomplete="off" aria-label="Search publications">
+    </label>
+    <div class="filters" id="tags"></div>
+    <div class="row2">
+      <select class="sel" id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option></select>
+      <label><input type="checkbox" id="onlypdf"> Only with PDF</label>
+      <button class="chip" id="bibAll">Copy BibTeX of the list</button>
+      <button class="chip" id="reset">Clear filters</button>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+
+  <ul class="pubs" id="list"><li class="empty">Loading…</li></ul>
+</section>
+
+<footer>
+  <span>© <span class="js-year"></span> H. Diego Rosales</span>
+  <span><a href="./">Home</a><a href="simulations.html">Simulations</a><a href="#nav">Back to top ↑</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+{
+  const $=id=>document.getElementById(id);
+  const st={q:'',tag:'',year:'',pdf:false,sort:'new'};
+  const P0=new URLSearchParams(location.search);
+  st.q=P0.get('q')||'';st.tag=P0.get('tag')||'';st.year=P0.get('year')||'';
+  $('q').value=st.q;
+  let P=[],byId={},shown=[];
+
+  const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+
+  function syncURL(){
+    const u=new URLSearchParams();if(st.q)u.set('q',st.q);if(st.tag)u.set('tag',st.tag);if(st.year)u.set('year',st.year);
+    history.replaceState(null,'',location.pathname+(u.toString()?'?'+u:''));
+  }
+  function render(){
+    const words=norm(st.q).split(/\s+/).filter(Boolean);
+    shown=P.filter(p=>(!st.tag||p.tags.includes(st.tag))&&(!st.year||String(p.year)===st.year)&&(!st.pdf||p.pdf||p.arxiv)
+      &&words.every(w=>p._s.includes(w)));
+    if(st.sort==='old')shown=[...shown].reverse();
+    $('list').innerHTML=shown.length?shown.map(p=>pubHTML(p,st.q.split(/\s+/))).join('')
+      :'<li class="empty">No papers match. Try another word or clear the filters.</li>';
+    if(words.length)$('list').querySelectorAll('.pub').forEach(li=>{
+      const p=byId[li.dataset.id];if(words.some(w=>norm(p.abstract).includes(w)&&!norm(p.title).includes(w))){li.classList.add('open');const b=li.querySelector('[data-act=abs]');if(b){b.classList.add('on');b.setAttribute('aria-expanded','true');}}
+    });
+    revealAll($('list'));
+    $('count').textContent=`${shown.length} of ${P.length} papers`+(st.tag?` · ${st.tag}`:'')+(st.year?` · ${st.year}`:'');
+    $('tags').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.tag===st.tag));
+    $('ybar').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.y===st.year));
+    syncURL();
+  }
+
+  fetch('data/publications.json').then(r=>r.json()).then(d=>{
+    P=d.papers;P.forEach(p=>{p._s=norm([p.title,p.abstract,p.authors.join(' '),p.journal,p.tags.join(' '),p.arxiv,p.year].join(' '));byId[p.id]=p;});
+    if(d.updated)$('upd').textContent=` (last check: ${d.updated})`;
+    const tags={};P.forEach(p=>p.tags.forEach(t=>tags[t]=(tags[t]||0)+1));
+    $('tags').innerHTML=`<button class="chip" data-tag="">All</button>`+Object.entries(tags).sort((a,b)=>b[1]-a[1])
+      .map(([t,n])=>`<button class="chip" data-tag="${esc(t)}">${esc(t)} · ${n}</button>`).join('');
+    const ys=P.map(p=>p.year),y0=Math.min(...ys),y1=Math.max(...ys),cnt={};ys.forEach(y=>cnt[y]=(cnt[y]||0)+1);
+    const mx=Math.max(...Object.values(cnt));let bars='';
+    for(let y=y0;y<=y1;y++)bars+=`<button data-y="${y}" title="${y}: ${cnt[y]||0} paper${cnt[y]===1?'':'s'}" aria-label="${y}: ${cnt[y]||0} papers" style="height:${cnt[y]?Math.max(8,100*cnt[y]/mx):3}%"></button>`;
+    $('ybar').innerHTML=bars;$('ybarl').innerHTML=`<span>${y0}</span><span>${y1}</span>`;
+    render();
+  }).catch(()=>{$('list').innerHTML='<li class="empty">Could not load the publication list.</li>';});
+
+  $('q').addEventListener('input',e=>{st.q=e.target.value.trim();clearTimeout(st._t);st._t=setTimeout(render,120);});
+  $('tags').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.tag=b.dataset.tag===st.tag?'':b.dataset.tag;render();});
+  $('ybar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.year=b.dataset.y===st.year?'':b.dataset.y;render();});
+  $('sort').addEventListener('change',e=>{st.sort=e.target.value;render();});
+  $('onlypdf').addEventListener('change',e=>{st.pdf=e.target.checked;render();});
+  $('reset').addEventListener('click',()=>{Object.assign(st,{q:'',tag:'',year:'',pdf:false});$('q').value='';$('onlypdf').checked=false;render();});
+  $('bibAll').addEventListener('click',()=>copyText(shown.map(bibtex).join('\n\n'),`BibTeX of ${shown.length} papers copied ✓`));
+  bindPubList($('list'),id=>byId[id]);
+}
+</script>
+</body>
+</html>

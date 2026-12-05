@@ -1,0 +1,1060 @@
+{
+ "updated": "2026-12-05",
+ "count": 45,
+ "papers": [
+  {
+   "id": "2611.06795",
+   "arxiv": "2611.06795",
+   "title": "Hidden entropic order of emergent charges in a classical Ampère spin liquid",
+   "authors": [
+    "H. Diego Rosales",
+    "Emma M. Bizot",
+    "Flavia A. Gómez Albarracín",
+    "Pierre Pujol"
+   ],
+   "abstract": "Classical spin liquids are characterized by an extensive number of ground-state configurations. Coulomb spin liquids have, in this ground-state manifold, a divergence-free local constraint, which gives dipolar correlations and pinch points in the structure factor. Recently, models with a complementary ground-state constraint, defined by a zero-circulation constraint (Ampère's law), have been proposed. While classical Coulomb spin liquids forbid emergent charges, their Ampère counterparts leave the charges unconstrained. Here we study an Ising Ampère model on the octochlore lattice. The ground states obey a Gauss law for an antisymmetric rank-two field, i.e., three coupled two-dimensional Gauss laws, which are expected to produce pinch points in the structure factor. Nevertheless, maximal charges, vertices with all six arrows in or out, spontaneously accumulate on one of the two sublattices of the cubic lattice, with disordered signs. This order has a purely entropic origin; it washes out the pinch-point singularities at large scales, produces no magnetic Bragg peaks, and coexists with an extensive entropy. The system enters into this sublattice long-range ordered state through a continuous transition in what seems to be the three-dimensional Ising universality class. Moreover, the state has no magnetic order; it is even under time reversal: it is a hidden, entropic order within the Ampère manifold. Thus, a system whose Gauss law would predict an algebraic spin liquid becomes, through a non-magnetic ordering transition, a partially ordered short-range spin liquid. Our study is based on a combination of the constraint-vector theory, exact bounds and enumeration, and Monte Carlo, Wang-Landau, and parallel-tempering simulations.",
+   "year": 2026,
+   "date": "2026-11-04",
+   "category": "cond-mat.str-el",
+   "journal": "",
+   "doi": "",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "2606.02793",
+   "arxiv": "2606.02793",
+   "title": "Skyrmion and meron phases induced by spin-phonon coupling",
+   "authors": [
+    "E. Iroulart",
+    "F. A. Gómez Albarracín",
+    "H. Diego Rosales"
+   ],
+   "abstract": "In chiral magnets, magnetic skyrmions are typically stabilized by the competition between exchange and Dzyaloshinskii-Moriya (DM) interactions under an external magnetic field, while the role of lattice degrees of freedom has received comparatively less attention. Here we study how spin-phonon (SP) coupling modifies magnetic interactions and the resulting spin textures in a two-dimensional skyrmion model in the square lattice. Using Monte Carlo simulations, we compare two simplified models describing the SP coupling: the Einstein site-phonon (ESP) and bond-phonon (BP) models. Integrating the lattice degrees of freedom, we obtain effective Hamiltonians for each SP model, which involve three-spin interactions and quadratic terms. In both cases, skyrmion crystals are stabilized in field regimes that are topologically trivial in the uncoupled model. Moreover, in certain regimes, the conventional triple-$\\qv$ hexagonal skyrmion lattice is distorted into a double-$\\qv$ square skyrmion lattice. Additionally, we find that, in the ESP model, strong phonon coupling affecting the exchange interactions drives the system from typical low-field helical phases to meron-antimeron crystals with no net chirality. Overall, our results show that lattice effects provide a simple mechanism to tune a wide variety of topological magnetic phases, ranging from typical skyrmion crystals to distorted arrangements of skyrmions, elongated bimerons and meron-antimeron phases.",
+   "year": 2026,
+   "date": "2026-06-01",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 114, 194415 (2026)",
+   "doi": "10.1103/trdd-j3wy",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "2601.00982",
+   "arxiv": "2601.00982",
+   "title": "Tuneable skyrmion and anti-skyrmion fluids via mechanical strain in chiral kagome lattice",
+   "authors": [
+    "Gonzalo dos Santos",
+    "Flavia A. Gómez Albarracín",
+    "Ludovic D. C. Jaubert",
+    "Pierre Pujol",
+    "Eduardo M. Bringa",
+    "H. Diego Rosales"
+   ],
+   "abstract": "Magnetic skyrmions are nanometric swirling spin textures that exhibit remarkable stability at finite temperatures, making them promising candidates for spintronic applications. Achieving controllable stability and transitions between distinct topological structures is crucial for practical implementations. In this work, we investigate the effect of uniaxial mechanical strain on a magnetic model on the kagome lattice, focusing on skyrmion stability and emergent topological phases. To this end, we consider a Heisenberg model that includes exchange interactions and both in-plane and out-of-plane Dzyaloshinskii-Moriya interactions. Using a combination of Spin-Lattice Dynamics and Monte Carlo simulations, we explore uniaxial strain variations in the range of $-10\\%$ to $10\\%$, showing important effects on the phase diagram. For compressive strain, we find that the density of skyrmions in the skyrmion gas (SkG) phase can be tuned and that the stability of this phase extends to higher temperatures. Tensile strain, in contrast, reduces the number of skyrmions and promotes transitions to other magnetic states. Within this regime, strain levels of about ($\\sim4-6\\%$) lead to a change in topological charge, turning skyrmions ($Q=-1$) into antiskyrmions ($Q=+1$). We also examine how strain affects other phases commonly appearing in skyrmion-hosting systems, such as the helical and fully polarized states, showing that mechanical deformation alters their stability and characteristic properties. Finally, we compare these results with the strain response of a more conventional skyrmion model, in order to clarify the role of the different interactions involved. Our results identify strain as an experimentally accessible route for engineering topological spin textures.",
+   "year": 2026,
+   "date": "2026-01-02",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 114, 094415 (2026)",
+   "doi": "10.1103/nr3k-43c5",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "2502.16978",
+   "arxiv": "2502.16978",
+   "title": "Pinch-line spin liquids as layered Coulomb phases and applications to cubic models",
+   "authors": [
+    "Naïmo Davier",
+    "Flavia A. Gómez Albarracín",
+    "H. Diego Rosales",
+    "Pierre Pujol",
+    "Ludovic D. C. Jaubert"
+   ],
+   "abstract": "Spin liquids form fluctuating magnetic textures which have to obey certain rules imposed by frustration. These rules can often be written in the form of a Gauss law, indicating the local conservation of an emergent electric field. In reciprocal space, these emergent Gauss laws appear as singularities known as pinch points, that are accessible to neutron-scattering measurements. But more exotic forms of electromagnetism have been stabilized in spin liquids, and in a few rare instances, these zero-dimensional singularities have been extended into one-dimensional pinch lines. Here we propose a simple framework for the design of pinch-line spin liquids in a layered structure of two-dimensional algebraic spin liquids. A plethora of models can be build within this framework, as exemplified by several concrete examples where our theory is confirmed by simulations, and where the rank of the tensorial gauge field is continuously varied along the pinch line, opening new avenues in fractonic matter. Then we use our framework to understand how the evolution of the singularity pinch point along the pinch line can be understood as the interference pattern of two emergent electric fields. Finally, we apply our intuition on these emergent electric fields in real space to generic pinch line models beyond our layered framework, and revisit the recently proposed pinch line model on the octochlore lattice.",
+   "year": 2025,
+   "date": "2025-02-24",
+   "category": "cond-mat.str-el",
+   "journal": "Physical Review B 112, 104425 (2025)",
+   "doi": "10.1103/tczh-wx28",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Low-dimensional systems"
+   ]
+  },
+  {
+   "id": "2502.09547",
+   "arxiv": "2502.09547",
+   "title": "Frustration-driven topological textures on the honeycomb lattice: antiferromagnetic meron-antimeron and skyrmion crystals emerging from spiral spin liquids",
+   "authors": [
+    "M. Mohylna",
+    "F. A. Gómez Albarracín",
+    "M. Žukovič",
+    "H. Diego Rosales"
+   ],
+   "abstract": "Skyrmions -- topologically nontrivial magnetic quasi-particles -- can emerge in two-dimensional chiral magnets due to moderate or high strength of the Dzyaloshinskii-Moriya (DM) interaction. In this work, we show that the inclusion of weak next-nearest-neighbor DM interaction in the frustrated $J_1$-$J_2$ honeycomb-lattice Heisenberg antiferromagnet leads to the emergence of field-induced incommensurate antiferromagnetic meron-antimeron pairs and antiferromagnetic skyrmion structures. Using the Luttinger-Tisza approximation and large-scale Monte Carlo simulations, we report that for lower frustration values, antiferromagnetic meron-antimeron pair crystal and gas phases emerge within a small magnetic field window. In these meron phases, the fundamental unit consists of a meron-antimeron pair residing on different sublattices of the honeycomb lattice, even in the gas phase, where they exhibit greater mobility. For larger frustration, a two-layer-like three-sublattice antiferromagnetic skyrmion crystal phase is stabilized over a wider magnetic field range. At lower temperatures, this region splits into two distinct antiferromagnetic skyrmion phases with skyrmions of different sizes, reflecting the influence of frustration and thermal effects on the stabilization of these topological textures. Interestingly, both meron and skyrmion low-temperature phases connect to spiral spin liquid phases of the honeycomb lattice at higher temperatures. Additionally, we analyze the emergent single-$q$ and double-$q$ phases at low temperatures, constructing a comprehensive phase diagram.",
+   "year": 2025,
+   "date": "2025-02-13",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 111, 174435 (2025)",
+   "doi": "10.1103/PhysRevB.111.174435",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2407.00159",
+   "arxiv": "2407.00159",
+   "title": "Probing Random-Bond Disorder Effects on Ferromagnetic Skyrmion Arrays",
+   "authors": [
+    "E. Iroulart",
+    "F. A. Gómez Albarracín",
+    "H. Diego Rosales"
+   ],
+   "abstract": "In this work, we examined the impact of disorder in a ferromagnetic skyrmion lattice by introducing random-bond disorder based on two different models for both exchange and Dzyaloshinskii-Moriya interactions: Model I, where both interactions present the same disorder distribution and thus the same local distortion, and Model II, where both interactions have different disorder distributions. Through extensive Monte Carlo simulations, we explored the effect of bond disorder on the emergent phases induced by an external magnetic field at different temperatures, varying the disorder amplitude across a range from weak (10%) to strong (200%) regimes. Our study shows that for both models, moderate disorder at low magnetic fields breaks the helical order and induces a topologically non-trivial bimeron phase. We also found that the skyrmion lattice phase loses its periodicity, but surprisingly, the resulting phases retain topological characteristics up to high disorder amplitudes. Moreover, a significant difference between both disorder models is found at large magnetic fields: while in the first model, the high-field skyrmion phase is suppressed by disorder, in the second model, this phase is enhanced and expanded in temperature and magnetic field. Furthermore, for the second model, intermediate values of disorder induce a diluted skyrmion phase and chiral textures emerging from the ferromagnetic phase at low temperatures. Our results are relevant for layered magnets and provide valuable insights into the intricate behavior of skyrmion systems under varying disorder conditions.",
+   "year": 2024,
+   "date": "2024-06-28",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 110, 155152",
+   "doi": "10.1103/PhysRevB.110.155152",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2404.06541",
+   "arxiv": "2404.06541",
+   "title": "Robustness of topological magnons in disordered arrays of skyrmions",
+   "authors": [
+    "H. Diego Rosales",
+    "Roberto E. Troncoso"
+   ],
+   "abstract": "The effects of disorder on the robustness of topological magnon states of two-dimensional ferromagnetic skyrmions is investigated. It is diagnosed by evaluating a real space topological invariant, the bosonic Bott index (BI). The disorder simultaneously breaks the axially symmetric shape and the crystalline ordering of the skyrmions array. The corresponding magnonic fluctuations and band spectrum are determined in terms of magnetic field and strength of disorder. We observe the closing of the existing band gaps as the individual skyrmions start to occupy random positions. The analysis reveals that topological states (TSs) persist beyond the perturbative limit when skyrmions reach the glassy phase. In addition, the localization of topologically protected edge states is weakened by the disordered skyrmion structure with increasing localization length. Our findings shed light on the physical understanding of the coexistence of disordered magnetic textures and their topological spin fluctuations.",
+   "year": 2024,
+   "date": "2024-04-09",
+   "category": "cond-mat.mes-hall",
+   "journal": "Phys. Rev. B 110, 134435",
+   "doi": "10.1103/PhysRevB.110.134435",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2311.08468",
+   "arxiv": "2311.08468",
+   "title": "From chiral spin liquids to skyrmion fluids and crystals, and their interplay with itinerant electrons",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "Masafumi Udagawa",
+    "P. Pujol",
+    "Ludovic D. C. Jaubert"
+   ],
+   "abstract": "The physics of skyrmions, and in particular the issue of how to isolate and manipulate them individually, is a subject of major importance nowadays in the community of magnetism. In this article we present an in-depth extension of a study on this issue that was recently proposed by some of the authors [H. D. Rosales, et al. Phys. Rev. Lett. \\textbf{130}, 106703 (2023)]. More precisely, we analyse the competition between skyrmions and a chiral spin liquid in a model on the kagome lattice. We first present an analytical overview of the low-energy states using the Luttinger-Tisza approximation. We then study the effect of thermal fluctuations thanks to large-scale Monte-Carlo simulations, and explore the entire parameter space with a magnetic field $B$, in-plane $D^{xy}$ and out-of-plane $D^z$ Dzyaloshinskii-Moriya interactions. While skyrmions and the chiral spin liquid live in different regions of the parameter space, we show how to bring them together, stabilizing a skyrmion fluid in between; a region where the density of well-defined skyrmions can be tuned before obtaining an ordered phase. We investigate in particular the melting of the skyrmion solid. Our analysis also brings to light a long-range ordered phase with Z$_3$ symmetry. At last, we initiate the study of this rich magnetic background on conduction electrons that are coupled to the local spins. We study how the different chiral magnetic textures stabilized in this model (skyrmion solid, liquid and gas and chiral spin liquid) induce a topological Quantum Hall effect. We observe in the ordered skyrmion phase the appearance of Landau levels which persist even in the skyrmion-liquid regime and gradually disappear as the skyrmion density decreases to form a gas.",
+   "year": 2024,
+   "date": "2023-11-14",
+   "category": "cond-mat.stat-mech",
+   "journal": "Phys. Rev. B 109, 064426",
+   "doi": "10.1103/PhysRevB.109.064426",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2306.09867",
+   "arxiv": "2306.09867",
+   "title": "Magnetic ground state and perturbations of the distorted kagome Ising metal TmAgGe",
+   "authors": [
+    "C. B. Larsen",
+    "D. G. Mazzone",
+    "N. Gauthier",
+    "H. D. Rosales",
+    "F. A. Gómez Albarracín",
+    "J. Lass",
+    "X. Boraley",
+    "S. L. Bud'ko",
+    "P. C. Canfield",
+    "O. Zaharko"
+   ],
+   "abstract": "We present the magnetic orders and excitations of the distorted kagome intermetallic magnet TmAgGe. Using neutron single crystal diffraction we identify the propagation vectors $\\bf{k}$ = (1/2 0 0) and $\\bf{k}$ = (0 0 0) and determine the magnetic structures of the zero-field and magnetic field-induced phases for $H$ along the $a$ and [-1 1 0] crystal directions. We determine the experimental magnetic field-temperature ($H$, $T$)-phase diagram and reproduce it by Monte-Carlo simulations of an effective spin exchange Hamiltonian for one distorted kagome layer. Our model includes a strong axial single-ion anisotropy and significantly smaller exchange couplings which span up to the third-nearest neighbours within the layer. Single crystal inelastic neutron scattering (INS) measurements reveal an almost flat, only weakly dispersive mode around 7 meV that we use alongside bulk magnetization data to deduce the crystal-electric field (CEF) scheme for the Tm$^{3+}$ ions. Random phase approximation (RPA) calculations based on the determined CEF wave functions of the two lowest quasi-doublets enable an estimation of the interlayer coupling that is compatible with the experimental INS spectra. No evidence for low-energy spin waves associated to the magnetic order was found, which is consistent with the strongly Ising nature of the ground state.",
+   "year": 2023,
+   "date": "2023-06-16",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 107, 224419",
+   "doi": "10.1103/PhysRevB.107.224419",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.107.224419.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "2304.10906",
+   "arxiv": "2304.10906",
+   "title": "Combined approach to analyze and classify families of classical spin liquids",
+   "authors": [
+    "Naïmo Davier",
+    "Flavia A. Gómez Albarracín",
+    "H. Diego Rosales",
+    "Pierre Pujol"
+   ],
+   "abstract": "Classical spin liquids have been a very active subject of research in the last few years. A very rich variety of cases have been shown to exist, including short-range and algebraic spin liquids displaying dipolar correlations at zero temperature. In this article, we investigate different families of classical spins liquids by combining analytical techniques and Monte Carlo simulations. Our study relies on the Luttinger-Tisza approximation (LTA), which is associated with the constraint vector function in momentum space, whose general properties allow for a classification of different spin liquids. We show that the general properties of the LTA provide a framework for identifying and accurately characterizing the different types of spin liquids in different geometries. We apply our approach to three different families of spin liquids defined on the checkerboard and kagome lattices, which exhibit a remarkable range of situations, including various cases of algebraic and short-range spin liquids. Additionally, we analyze the effective Gauss law emerging from different kinds of spin liquids and identify states that exhibit additional degeneracy lines. The presence of spin-liquid phases and pinch-point singularities are confirmed by Monte Carlo simulations validating our approach. Our study opens up avenues of research in the study of spin liquids, exploring algebraic spin liquids with higher-rank gauge fields and as critical points dividing different types of classical spin liquids.",
+   "year": 2023,
+   "date": "2023-04-21",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 108, 054408",
+   "doi": "10.1103/PhysRevB.108.054408",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.108.054408.pdf",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "2202.06993",
+   "arxiv": "2202.06993",
+   "title": "Skyrmion fluid and bimeron glass protected by a chiral spin liquid on a kagome lattice",
+   "authors": [
+    "H. Diego Rosales",
+    "Flavia A. Gómez Albarracín",
+    "Pierre Pujol",
+    "Ludovic D. C. Jaubert"
+   ],
+   "abstract": "Skyrmions are of interest both from a fundamental and technological point of view, due to their potential to act as information carriers. But one challenge concerns their manipulation, especially at high temperature where thermal fluctuations eventually disintegrate them. Here we study the competition between skyrmions and a chiral spin liquid, using the latter as an entropic buffer to impose a quasi-vacuum of skyrmions. As a result, the temperature becomes a knob to tune the skyrmion density from a dense liquid to a diluted gas, protecting the integrity of each skyrmion from paramagnetic disintegration. With this additional knob in hand, we find at high field a topological spin glass made of zero- and one-dimensional topological defects (resp. skyrmions and bimerons).",
+   "year": 2023,
+   "date": "2022-02-14",
+   "category": "cond-mat.stat-mech",
+   "journal": "Phys. Rev. Lett. 130, 106703",
+   "doi": "10.1103/PhysRevLett.130.106703",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevlett.130.106703.pdf",
+   "featured": true,
+   "tags": [
+    "Skyrmions",
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Topology & transport",
+    "Low-dimensional systems"
+   ]
+  },
+  {
+   "id": "2112.02146",
+   "arxiv": "2112.02146",
+   "title": "Skyrmion-skyrmion interaction induced by itinerant electrons in a ferromagnetic strip",
+   "authors": [
+    "E. Iroulart",
+    "H. D. Rosales"
+   ],
+   "abstract": "Magnetic skyrmions are promising spin textures for building next-generation magnetic memories and spintronic devices. Nevertheless, one of the major challenges in realizing skyrmion-based devices is the stabilization of ordered arrays of these spin textures in different geometries. Here we numerically study the skyrmion-skyrmion interaction potential that arises due to the dynamics of itinerant electrons coupled to the magnetic texture in a ferromagnetic background with racetrack geometry. We consider different topological textures (ferromagnetic (FM) and antiferromagnetic (AFM)), namely: skyrmions, antiskyrmions and biskyrmions. We show that at low electron filling, for sufficiently short separation, the skyrmions strongly couple each other yielding a bound-state bound by electronic dynamics. However, when the filling is increased, the interaction potential energy presents local minima at specific values of the skyrmion-skyrmion distance. Each of these local minima correspond to energetically stable positions of skyrmions which are \"protected\" by well defined energy barriers. By inspecting the local charge density, we find that in the case of AFM skyrmions, the local antiferromagnetic nature prevents electronic penetration into the core, allowing the AFM skyrmions to be seen as infinite potential barriers for electrons.",
+   "year": 2023,
+   "date": "2021-12-03",
+   "category": "cond-mat.str-el",
+   "journal": "J. Phys.: Condens. Matter 35, 045601",
+   "doi": "10.1088/1361-648X/aca5dc",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/jpcm-4.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2211.06156",
+   "arxiv": "2211.06156",
+   "title": "Spontaneous antiferromagnetic skyrmion/antiskyrmion lattice and spiral spin liquid states in the frustrated triangular lattice",
+   "authors": [
+    "M. Mohylna",
+    "F. A. Gómez Albarracín",
+    "M. Žukovič",
+    "H. D. Rosales"
+   ],
+   "abstract": "Magnetic skyrmions are topological quasiparticles of great interest for data storage applications because of their small size, high stability, and ease of manipulation via electric current. Antiferromagnetic (AF) skyrmions, with new features and huge benefits (ultra-small skyrmion sizes, no transverse deflection and efficient manipulation), have recently become the subject of intense focus. Here we show that a spontaneous antiferromagnetic skyrmion/antiskyrmion lattice (AF-SkL/ASkL) emerges in the classical Heisenberg antiferromagnet on the triangular-lattice under magnetic fields, taking only exchange interactions up to third nearest neighbors ($J_1$-$J_2$-$J_3$). By means of the Luttinger-Tisza approximation and large scale Monte-Carlo simulations (combining Parallel-Tempering and overrelaxation with the Metropolis algorithm), we present a rich $J_2$-$J_3$ magnetic phase diagram including exotic multiple-q phases, degenerate states and a spontaneous AF-SkL/ASkL lattice at intermediate magnetic fields. In addition, we show that at zero magnetic field, exotic spin liquid states with ring-like degeneracy emerge at intermediate temperatures, which are broken by thermal fluctuations selecting different multiple-q states. These findings greatly enrich the research on antiferromagnetic skyrmions in centrosymmetric materials or lattices including relatively weak Dzyaloshinskii-Moriya interaction.",
+   "year": 2022,
+   "date": "2022-11-11",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 106, 224406",
+   "doi": "10.1103/PhysRevB.106.224406",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.106.224406.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2205.15787",
+   "arxiv": "2205.15787",
+   "title": "Anisotropy driven response of skyrmion lattice in MnSc$_2$S$_4$ to applied magnetic fields",
+   "authors": [
+    "H. D. Rosales",
+    "F. A. Gómez Albarracín",
+    "K. Guratinder",
+    "V. Tsurkan",
+    "L. Prodan",
+    "E. Ressouche",
+    "O. Zaharko"
+   ],
+   "abstract": "We theoretically and experimentally study the stability of the unconventional fractional antiferromagnetic skyrmion lattice (AF-SkL) in Mn$_2$S$_4$ spinel under magnetic fields applied along the $[$1-10$]$ crystal direction. By performing numerical Monte Carlo simulations for the minimal effective spin model that we proposed in Ref. [S. Gao, et al., Nature 586, 37-41 (2020)], we show that the skyrmion lattice is aligned within the equivalent and symmetric $[$1-11$]$ or $[$1-11$]$ planes, which are equally inclined to the applied magnetic field. We attribute this behavior to the magnetic anisotropy of the host material. Neutron single crystal diffraction presents a very good agreement with the predictions of the effective model. It reveals that the topological spin texture gets destabilized at low temperatures and moderate magnetic fields and is replaced by a conical phase for B// $[$1-10$]$. The present study elucidates the central role of the magnetic anisotropy in the stabilization of antiferromagnetic skyrmionic states.",
+   "year": 2022,
+   "date": "2022-05-31",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 105, 224402",
+   "doi": "10.1103/PhysRevB.105.224402",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.105.224402.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2201.06668",
+   "arxiv": "2201.06668",
+   "title": "Chiral multiple-q and skyrmion phases induced by Rashba-Hund interactions in the kagome lattice",
+   "authors": [
+    "M. E. Villalba",
+    "F. A. Gómez Albarracín",
+    "D. C. Cabra",
+    "H. D. Rosales"
+   ],
+   "abstract": "Engineering non trivial topological phases in materials, specially skyrmion-like arrangements, has been of great interest in the last decade due to its potential technological applications. In this work, we study a model of electrons coupled to a magnetic texture in the kagome lattice interacting with magnetic moments via Rashba spin orbit coupling in the large Hund interaction limit. We obtain the effective spin Hamiltonian and study the emergent low temperature phases under an external magnetic field using large scale Monte Carlo simulations. We show that strong geometric frustration, characteristic of the kagome lattice, and the competition between the effective exchange, antisymmetric and anisotropic couplings, gives rise to a large variety of non-trivial topological phases. On the one hand, for antiferromagnetic exchange coupling a pseudo-antiferromagnetic skyrmion crystal is stabilized for a broad range of parameters. As the exchange coupling gets smaller, chiral single-q and double-q phases emerge. On the other hand, in the ferromagnetic case, even though the competition of the different interactions produce a series of exotic textures, a remarkable parallel may be drawn with the pure ferromagnetic model with antisymmetric interactions. Finally, for the special case where the exchange coupling is completely suppressed, we show that, coming from a higher temperature cooperative paramagnet, an \"umbrella-like\" plaquette order with semiextensive degeneracy is induced by the external magnetic field.",
+   "year": 2022,
+   "date": "2022-01-17",
+   "category": "cond-mat.str-el",
+   "journal": "",
+   "doi": "",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2201.05683",
+   "arxiv": "2201.05683",
+   "title": "Machine learning techniques to construct detailed phase diagrams for skyrmion systems",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales"
+   ],
+   "abstract": "Recently, there has been an increased interest in the application of machine learning (ML) techniques to a variety of problems in condensed matter physics. In this regard, of particular significance is the characterization of simple and complex phases of matter. Here, we use a ML approach to construct the full phase diagram of a well known spin model combining ferromagnetic exchange and Dzyaloshinskii-Moriya (DM) interactions where topological phases emerge. At low temperatures, the system is tuned from a spiral phase to a skyrmion crystal by a magnetic field. However, thermal fluctuations induce two types of intermediate phases, bimerons and skyrmion gas, which are not as easily determined as spirals or skyrmion crystals. We resort to large scale Monte Carlo simulations to obtain low temperature spin configurations, and train a convolutional neural network (CNN), taking only snapshots at specific values of the DM couplings, to classify between the different phases, focusing on the intermediate and intricate topological textures. We then apply the CNN to higher temperature configurations and to other DM values, to construct a detailed magnetic field-temperature phase diagram, achieving outstanding results. We discuss the importance of including the disordered paramagnetic phases in order to get the phase boundaries, and finally, we compare our approach with other ML algorithms.",
+   "year": 2022,
+   "date": "2022-01-14",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 105, 214423",
+   "doi": "10.1103/PhysRevB.105.214423",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.105.214423.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport",
+    "Machine learning"
+   ]
+  },
+  {
+   "id": "manual:jpcm-2021-xy-honeycomb",
+   "arxiv": "",
+   "abstract": "",
+   "category": "",
+   "date": "2021-01-01",
+   "title": "Multiple pseudo-plateaux states and antiferromagnetic pair selection in the XY model in the highly frustrated honeycomb lattice",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales"
+   ],
+   "journal": "J. Phys.: Condens. Matter 33, 185801",
+   "year": 2021,
+   "doi": "10.1088/1361-648X/abf19c",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/gomez_albarracin_2021_j._phys.__condens._matter_33_185801.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "2009.12233",
+   "arxiv": "2009.12233",
+   "title": "Topological phase transition driven by magnetic field and topological Hall effect in an antiferromagnetic skyrmion lattice",
+   "authors": [
+    "M. Tomé",
+    "H. D. Rosales"
+   ],
+   "abstract": "The topological Hall effect (THE), given by a composite of electric and topologically non-trivial spin texture is commonly observed in magnetic skyrmion crystals. Here we present a study of the THE of electrons coupled to antiferromagnetic Skyrmion lattices (AF-SkX). We show that, in the strong Hund coupling limit, topologically non-trivial phases emerge at specific fillings. Interestingly, at low filling an external field controlling the magnetic texture, drives the system from a conventional insulator phase to a phase exhibiting THE. Such behavior suggests the occurrence of a topological transition which is confirmed by a closing of the bulk-gap that is followed by its reopening, appearing simultaneously with a single pair of helical edge states. This transition is further verified by the calculation of the the Chern numbers and Berry curvature. We also compute a variety of observables in order to quantify the THE, namely: Hall conductivity and the orbital magnetization of electrons moving in the AF-SkX texture.",
+   "year": 2021,
+   "date": "2020-09-25",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 103, L020403",
+   "doi": "10.1103/PhysRevB.103.L020403",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.103.l020403.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2009.03941",
+   "arxiv": "2009.03941",
+   "title": "Chiral phase transition and thermal Hall effect in an anisotropic spin model on the kagome lattice",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "Pierre Pujol"
+   ],
+   "abstract": "We present a study of the thermal Hall effect in the extended Heisenberg model with $XXZ$ anisotropy in the kagome lattice. This model has the particularity that, in the classical case, and for a broad region in parameter space, an external magnetic field induces a chiral symmetry breaking: the ground state is a doubly degenerate $q=0$ order with either positive or negative net chirality. Here, we focus on the effect of this chiral phase transition in the thermal Hall conductivity using Linear-Spin-Waves theory. We explore the topology and calculate the Chern numbers of the magnonic bands, obtaining a variety of topological phase transitions. We also compute the magnonic effect to the critical temperature associated with the chiral phase transition ($T_c^{SW}$). Our main result is that, the thermal Hall conductivity, which is null for $T>T_c^{SW}$, becomes non-zero as a consequence of the spontaneous chiral symmetry breaking at low temperatures. Therefore, we present a simple model where it is possible to \"switch\" on/off the thermal transport properties introducing a magnetic field and heating or cooling the system.",
+   "year": 2021,
+   "date": "2020-09-08",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 103, 054405",
+   "doi": "10.1103/PhysRevB.103.054405",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.103.054405.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "2009.11432",
+   "arxiv": "2009.11432",
+   "title": "Fractional antiferromagnetic skyrmion lattice induced by anisotropic couplings",
+   "authors": [
+    "Shang Gao",
+    "H. D. Rosales",
+    "F. A. Gómez Albarracín",
+    "Vladimir Tsurkan",
+    "Guratinder Kaur",
+    "Tom Fennell",
+    "Paul Steffens",
+    "Martin Boehm",
+    "Petr Čermák",
+    "Astrid Schneidewind",
+    "Eric Ressouche",
+    "Daniel C. Cabra",
+    "Christian Rüegg",
+    "Oksana Zaharko"
+   ],
+   "abstract": "Magnetic skyrmions are topological solitons with a nanoscale winding spin texture that hold promise for spintronics applications. Until now, skyrmions have been observed in a variety of magnets that exhibit nearly parallel alignment for the neighbouring spins, but theoretically, skyrmions with anti-parallel neighbouring spins are also possible. The latter, antiferromagnetic skyrmions, may allow more flexible control compared to the conventional ferromagnetic skyrmions. Here, by combining neutron scattering and Monte Carlo simulations, we show that a fractional antiferromagnetic skyrmion lattice with an incipient meron character is stabilized in MnSc$_2$S$_4$ through anisotropic couplings. Our work demonstrates that the theoretically proposed antiferromagnetic skyrmions can be stabilized in real materials and represents an important step towards implementing the antiferromagnetic-skyrmion based spintronic devices.",
+   "year": 2020,
+   "date": "2020-09-24",
+   "category": "cond-mat.str-el",
+   "journal": "Nature 586, 37–41",
+   "doi": "10.1038/s41586-020-2716-8",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.103840s41586-020-2716-8.pdf",
+   "featured": true,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "1907.01982",
+   "arxiv": "1907.01982",
+   "title": "Field-induced pseudo-skyrmion phase in the antiferromagnetic kagome lattice",
+   "authors": [
+    "M. E. Villalba",
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "D. C. Cabra"
+   ],
+   "abstract": "We study the effects of an in-plane Dzyaloshinskii-Moriya interaction under an external magnetic field in the highly frustrated kagome antiferromagnet. We focus on the low-temperature phase diagram, which we obtain through extensive Monte-Carlo simulations. We show that, given the geometric frustration of the lattice, highly non trivial phases emerge. At low fields, lowering the temperature from a cooperative paramagnet phase, the kagome elementary plaquettes form non-coplanar arrangements with non-zero chirality, retaining a partial degeneracy. As the field increases, there is a transition from this \"locally chiral phase\" to an interpenetrated spiral phase with broken $\\mathcal{Z}_{3}$ symmetry. Furthermore, we identify a quasi-skyrmion phase in a large portion of the magnetic phase diagram, which we characterize with a topological order parameter, the scalar chirality by triangular sublattice. This pseudo-skyrmion phase (pSkX) consists of a crystal arrangement of three interpenetrated non-Bravais lattices of skyrmion-like textures, but with a non-(fully)-polarized core. The edges of these pseudo-skyrmions remain polarized with the field, as the cores are progressively canted. Results show that this pseudo-skyrmion phase is stable up to the lowest simulated temperatures, and for a broad range of magnetic fields.",
+   "year": 2019,
+   "date": "2019-07-03",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 100, 245106",
+   "doi": "10.1103/PhysRevB.100.245106",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.100.245106.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "1906.12343",
+   "arxiv": "1906.12343",
+   "title": "From skyrmions to Z2 vortices in distorted chiral antiferromagnets",
+   "authors": [
+    "S. A. Osorio",
+    "M. B. Sturla",
+    "H. D. Rosales",
+    "D. C. Cabra"
+   ],
+   "abstract": "Swirling topological spin configurations, known as magnetic skyrmions, are known to be stabilised in chiral ferromagnets with Dzyaloshinskii-Moriya interaction (DMI). In particular, for appropriate values of the external magnetic field they appear in a topological crystalline phase, termed Skyrmion crystal phase (SkX). A similar phenomenon is present in the antiferromagnetic case, for the Heisenberg triangular antiferromagnet (HTAF) with DMI. Here, the most striking feature is that the emergent topological phase consists of three SkX interpenetrated sublattices. On the other hand, the pure HTAF, being described by an SO(3) order parameter, can host Z2 vortices. This rises the fundamental question on whether both non trivial structures are related. In this paper we unravel a hidden connection between both topological entities by studying the HTAF with anisotropic DMI. To this end, we combine an effective field theory description, the Luttinger-Tisza approximation and Monte Carlo simulations. We show that even a slight anisotropy in the DMI proves to be the key ingredient to deform the interpenetrated SkX structure and reveal a Z2-vortex crystal.",
+   "year": 2019,
+   "date": "2019-06-28",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 100, 220404(R)",
+   "doi": "10.1103/PhysRevB.100.220404",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.100.220404.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "manual:heliyon-2019",
+   "arxiv": "",
+   "abstract": "",
+   "category": "",
+   "date": "2019-01-01",
+   "title": "On the deviation from a Curie–Weiss behavior of the ZnFe2O4 susceptibility: a combined ab-initio and Monte-Carlo approach",
+   "authors": [
+    "J. Melo Quintero",
+    "K. L. Salcedo Rodríguez",
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "P. Mendoza Zélis",
+    "S. J. Stewart",
+    "L. A. Errico",
+    "C. Rodríguez Torres"
+   ],
+   "journal": "Heliyon 5, e01170",
+   "year": 2019,
+   "doi": "10.1016/j.heliyon.2019.e01170",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/meloquintero2019.pdf",
+   "featured": false,
+   "tags": []
+  },
+  {
+   "id": "manual:matpr-2019-kitaev",
+   "arxiv": "",
+   "abstract": "",
+   "category": "",
+   "date": "2019-01-01",
+   "title": "Spin liquids and state selection in the Kitaev-Heisenberg model in corner sharing lattices",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales"
+   ],
+   "journal": "Materials Today: Proceedings 14, 72–75",
+   "year": 2019,
+   "doi": "10.1016/j.matpr.2019.05.055",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/proceedingkitaev_slafes2018_matproc2019.pdf",
+   "featured": false,
+   "tags": [
+    "Spin liquids"
+   ]
+  },
+  {
+   "id": "1811.11666",
+   "arxiv": "1811.11666",
+   "title": "Stability of skyrmions in perturbed ferromagnetic chiral magnets",
+   "authors": [
+    "S. A. Osorio",
+    "M. B. Sturla",
+    "H. D. Rosales",
+    "D. C. Cabra"
+   ],
+   "abstract": "Magnetic skyrmions, topological spin textures observed in chiral magnets, have attracted huge interest due to their applications in the field of spintronics. In this work we study the stability of circular isolated skyrmions in ferromagnetic chiral magnets under the influence of different perturbations and external fields. To this end we develop a general systematic procedure based in a harmonic expansion series of the skyrmion boundary which allows the identifycation of the breakdown of the skyrmion circular shape on each instability channel independently. We apply our approach to a few representative spin models with actual interest in order to obtain the zero temperature phase diagram, where isolated skyrmions emerge as metaestable states. The results presented in this paper are in agreement with properties of isolated skyrmions observed in recent experiments opening the possibility of extending the analysis to more complex situations.",
+   "year": 2019,
+   "date": "2018-11-28",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 99, 064439",
+   "doi": "10.1103/PhysRevB.99.064439",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.99.064439.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "1810.00044",
+   "arxiv": "1810.00044",
+   "title": "From frustrated magnetism to spontaneous Chern insulators",
+   "authors": [
+    "H. D. Rosales",
+    "F. A. Gómez Albarracín",
+    "P. Pujol"
+   ],
+   "abstract": "We study the behaviour of electrons interacting with a classical magnetic background via a strong Hund coupling. The magnetic background results from a Hamiltonian which favours at low temperature the emergence of a phase with non-zero scalar chirality. The strong Hund's coupling combined with the total chirality of the classical spins induces in the electrons an effective flux which results in the realisation of a band structure with non zero Chern number. First, we consider as a magnetic background a classical spin system with spontaneous net chirality. We study the Density of States (DoS) and Hall conductance in order to analyse the topological transitions, as a function of the Fermi energy and the temperature of the classical spins. We also study a similar model in which the Chern number of the filled bands can be \"tuned\" with the external magnetic field, resulting in a topological insulator in which the direction of the chiral edge mode can be reverted by reversing the orientantion of the magnetic field applied to the classical magnetic system.",
+   "year": 2019,
+   "date": "2018-09-28",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 99, 035163",
+   "doi": "10.1103/PhysRevB.99.035163",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2019.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "1806.06165",
+   "arxiv": "1806.06165",
+   "title": "Phase transitions, order by disorder and finite entropy in the Ising antiferromagnetic bilayer honeycomb lattice",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "Pablo Serra"
+   ],
+   "abstract": "We present an analytical and numerical study of the Ising model on a bilayer honeycomb lattice including interlayer frustration and coupling with an external magnetic field. First, we discuss the exact $T=0$ phase diagram, where we find finite entropy phases for different magnetisations. Then, we study the magnetic properties of the system at finite temperature using complementary analytical techniques (Bethe lattice), and two types of Monte-Carlo algorithms (Metropolis and Wang-Landau). We characterize the phase transitions and discuss the phase diagrams. The system presents a rich phenomenology: there are first and second order transitions, low-temperature phases with extensive degeneracy, and order-by-disorder state selection.",
+   "year": 2018,
+   "date": "2018-06-16",
+   "category": "cond-mat.stat-mech",
+   "journal": "Phys. Rev. E 98, 012139",
+   "doi": "10.1103/PhysRevE.98.012139",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physreve.98.012139.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1703.10208",
+   "arxiv": "1703.10208",
+   "title": "Phase ordering dynamics of reconstituting particles",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "M. D. Grynberg"
+   ],
+   "abstract": "We consider the large-time dynamics of one-dimensional processes involving adsorption and desorption of extended hard-core particles (dimers, trimers,\\,$\\cdots,k$-mers), while interacting through their constituent monomers. Desorption can occur whether or not these latter adsorbed together, which leads to reconstitution of $k$-mers and the appearance of sectors of motion with nonlocal conservation laws for $k \\ge 3$. Dynamic exponents of the sector including the empty chain are evaluated by finite-size scaling analyses of the relaxation times embodied in the spectral gaps of evolution operators. For attractive interactions it is found that in the low-temperature limit such time scales converge to those of the Glauber dynamics, thus suggesting a diffusive universality class for $k \\ge 2$. This is also tested by simulated quenches down to $T=0$ where a common scaling function emerges. By contrast, under repulsive interactions the low-temperature dynamics is characterized by metastable states which decay subdiffusively to a highly degenerate and partially jammed phase.",
+   "year": 2017,
+   "date": "2017-03-29",
+   "category": "cond-mat.stat-mech",
+   "journal": "Phys. Rev. E 95, 062130",
+   "doi": "10.1103/PhysRevE.95.062130",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physreve.95.062130.pdf",
+   "featured": false,
+   "tags": [
+    "Low-dimensional systems",
+    "Statistical physics"
+   ]
+  },
+  {
+   "id": "1611.06171",
+   "arxiv": "1611.06171",
+   "title": "Composite Spin Crystal Phase in Antiferromagnetic Chiral Magnets",
+   "authors": [
+    "S. A. Osorio",
+    "H. D. Rosales",
+    "M. B. Sturla",
+    "D. C. Cabra"
+   ],
+   "abstract": "We study the classical antiferromagnetic Heisenberg model on the triangular lattice with Dzyaloshinskii-Moriya interactions in a magnetic field. We focus in particular in the emergence of a composite spin crystal phase, dubbed antiferromagnetic skyrmion lattice, that was recently observed in [Phys. Rev. B 92, 214439 (2015)] for intermediate fields. This complex phase can be made up from three inter-penetrated skyrmion lattices, one for each sub-lattice of the original triangular one. Following these recent numerical results, in this paper we explicitly construct the low-energy effective action that reproduces the correct phenomenology and could serve as a starting point to study the coupling to charge carriers, lattice vibrations, structural disorder and transport phenomena.",
+   "year": 2017,
+   "date": "2016-11-18",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 96, 024404",
+   "doi": "10.1103/PhysRevB.96.024404",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.96.024404.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1608.02627",
+   "arxiv": "1608.02627",
+   "title": "Intermediate magnetisation state and competing orders in Dy$_2$Ti$_2$O$_7$ and Ho$_2$Ti$_2$O$_7$",
+   "authors": [
+    "R. A. Borzi",
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "G. L. Rossini",
+    "A. Steppke",
+    "D. Prabhakaran",
+    "A. P. Mackenzie",
+    "D. C. Cabra",
+    "S. A. Grigera"
+   ],
+   "abstract": "Among the frustrated magnetic materials, spin-ice stands out as a particularly interesting system. Residual entropy, freezing and glassiness, Kasteleyn transitions and fractionalisation of excitations in three dimensions all stem from a simple classical Hamiltonian. But is the usual spin-ice Hamiltonian a correct description of the experimental systems? Here we address this issue by measuring magnetic susceptibility in the two most studied spin-ice compounds, Dy$_2$Ti$_2$O$_7$ and Ho$_2$Ti$_2$O$_7$, using a vector magnet. Using these results, and guided by a theoretical analysis of possible distortions to the pyrochlore lattice, we construct an effective Hamiltonian and explore it using Monte Carlo simulations. We show how this Hamiltonian reproduces the experimental results, including the formation of a phase of intermediate polarisation, and gives important information about the possible ground-state of real spin-ice systems. Our work suggests an unusual situation in which distortions might contribute to the preservation rather than relief of the effects of frustration.",
+   "year": 2016,
+   "date": "2016-08-08",
+   "category": "cond-mat.stat-mech",
+   "journal": "Nature Communications 7, 12592",
+   "doi": "10.1038/ncomms12592",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/ncomms12592-s1.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1601.04375",
+   "arxiv": "1601.04375",
+   "title": "Metastable and scaling regimes of a one-dimensional Kawasaki dynamics",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales",
+    "M. D. Grynberg"
+   ],
+   "abstract": "We investigate the large-time scaling regimes arising from a variety of metastable structures in a chain of Ising spins with both first- and second-neighbor couplings while subject to a Kawasaki dynamics. Depending on the ratio and sign of these former, different dynamic exponents are suggested by finite-size scaling analyses of relaxation times. At low but nonzero-temperatures these are calculated via exact diagonalizations of the evolution operator in finite chains under several activation barriers. In the absence of metastability the dynamics is always diffusive.",
+   "year": 2016,
+   "date": "2016-01-18",
+   "category": "cond-mat.stat-mech",
+   "journal": "Phys. Rev. E 93, 042120",
+   "doi": "10.1103/PhysRevE.93.042120",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physreve.93.042120.pdf",
+   "featured": false,
+   "tags": [
+    "Low-dimensional systems",
+    "Statistical physics"
+   ]
+  },
+  {
+   "id": "1511.05382",
+   "arxiv": "1511.05382",
+   "title": "Field induced multiple order-by-disorder state selection in antiferromagnetic honeycomb bilayer lattice",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "H. D. Rosales"
+   ],
+   "abstract": "In this paper we present a detailed study of the antiferromagnetic classical Heisenberg model on a bilayer honeycomb lattice in a highly frustrated regime in presence of a magnetic field. This study shows strong evidence of entropic order-by-disorder selection in different sectors of the magnetization curve. For antiferromagnetic couplings $J_1=J_x=J_p/3$, we find that at low temperatures there are two different regions in the magnetization curve selected by this mechanism with different number of soft and zero modes. These regions present broken $Z_2$ symmetry and are separated by a not fully collinear classical plateau at $M=1/2$. At higher temperatures, there is a crossover from the conventional paramagnet to a cooperative magnet. Finally, we also discuss the low temperature behavior of the system for a less frustrated region, $J_1=J_x<J_p/3$.",
+   "year": 2016,
+   "date": "2015-11-17",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 93, 144413",
+   "doi": "10.1103/PhysRevB.93.144413",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.93.144413.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1507.05109",
+   "arxiv": "1507.05109",
+   "title": "Three-sublattice Skyrmion crystal in the antiferromagnetic triangular lattice",
+   "authors": [
+    "H. D. Rosales",
+    "D. C. Cabra",
+    "Pierre Pujol"
+   ],
+   "abstract": "The frustrated classical antiferromagnetic Heisenberg model with Dzyaloshinskii-Moriya (DM) interactions on the triangular lattice is studied under a magnetic field by means of semiclassical calculations and large-scale Monte Carlo simulations. We show that even a small DM interaction induces the formation of an Antiferromagnetic Skyrmion crystal (AF-SkX) state. Unlike what is observed in ferromagnetic materials, we show that the AF-SkX state consists of three interpenetrating Skyrmion crystals (one by sublattice), and most importantly, the AF-SkX state seems to survive in the limit of zero temperature. To characterize the phase diagram we compute the average of the topological order parameter which can be associated to the number of topological charges or Skyrmions. As the magnetic field increases this parameter presents a clear jump, indicating a discontinuous transition from a spiral phase into the AF-SkX phase, where multiple Bragg peaks coexist in the spin structure factor. For higher fields, a second (probably continuous) transition occurs into a featureless paramagnetic phase.",
+   "year": 2015,
+   "date": "2015-07-17",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 92, 214439",
+   "doi": "10.1103/PhysRevB.92.214439",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.92.214439.pdf",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport"
+   ]
+  },
+  {
+   "id": "1410.5502",
+   "arxiv": "1410.5502",
+   "title": "Magnetization plateaux and jumps in a frustrated four-leg spin tube under a magnetic field",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "M. Arlego",
+    "H. D. Rosales"
+   ],
+   "abstract": "We study the ground state phase diagram of a frustrated spin-1/2 four-leg spin tube in an external magnetic field. We explore the parameter space of this model in the regime of all-antiferromagnetic exchange couplings by means of three different approaches: analysis of low-energy effective Hamiltonian (LEH), a Hartree variational approach (HVA) and density matrix renormalization group (DMRG) for finite clusters. We find that in the limit of weakly interacting plaquettes, low-energy singlet, triplet and quintuplet states play an important role in the formation of fractional magnetization plateaux. We study the transition regions numerically and analytically, and find that they are described, at first order in a strong- coupling expansion, by an XXZ spin-1/2 chain in a magnetic field; the second-order terms give corrections to the XXZ model. All techniques provide consistent results which allow us to predict the existence of fractional plateaux in an important region in the space of parameters of the model.",
+   "year": 2014,
+   "date": "2014-10-20",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 90, 174403",
+   "doi": "10.1103/PhysRevB.90.174403",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.90.174403.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Low-dimensional systems"
+   ]
+  },
+  {
+   "id": "manual:jpcs-2014-spinice",
+   "arxiv": "",
+   "abstract": "",
+   "category": "",
+   "date": "2014-01-01",
+   "title": "Spin-phonon induced magnetic order in magnetized spin ice systems",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "D. C. Cabra",
+    "H. D. Rosales",
+    "G. L. Rossini"
+   ],
+   "journal": "J. Phys.: Conf. Ser. 568, 042007",
+   "year": 2014,
+   "doi": "10.1088/1742-6596/568/4/042007",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/albarracin_2014_j._phys.3a_conf._ser._568_042007.pdf",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "manual:jpcs-2014-spintube",
+   "arxiv": "",
+   "abstract": "",
+   "category": "",
+   "date": "2014-01-01",
+   "title": "Magnetization plateaux and jumps in frustrated four-leg spin tubes in magnetic fields",
+   "authors": [
+    "H. D. Rosales",
+    "M. Arlego",
+    "F. A. Gómez Albarracín"
+   ],
+   "journal": "J. Phys.: Conf. Ser. 568, 042023",
+   "year": 2014,
+   "doi": "10.1088/1742-6596/568/4/042023",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales_2014_j._phys.3a_conf._ser._568_042023.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Low-dimensional systems"
+   ]
+  },
+  {
+   "id": "1306.3399",
+   "arxiv": "1306.3399",
+   "title": "Spin-phonon induced magnetic order in Kagome ice",
+   "authors": [
+    "F. A. Gómez Albarracín",
+    "D. C. Cabra",
+    "H. D. Rosales",
+    "G. L. Rossini"
+   ],
+   "abstract": "We study the effects of lattice deformations on the Kagome spin ice, with Ising spins coupled by nearest neighbor exchange and long range dipolar interactions, in the presence of in-plane magnetic fields. We describe the lattice energy according to the Einstein model, where each site distortion is treated independently. Upon integration of lattice degrees of freedom, effective quadratic spin interactions arise. Classical MonteCarlo simulations are performed on the resulting model, retaining up to third neighbor interactions, under different directions of the magnetic field. We find that, as the effect of the deformation is increased, a rich plateau structure appears in the magnetization curves.",
+   "year": 2013,
+   "date": "2013-06-14",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 88, 184421",
+   "doi": "10.1103/PhysRevB.88.184421",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.88.184421.pdf",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Frustrated magnetism",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "1210.8199",
+   "arxiv": "1210.8199",
+   "title": "Quantum phases of a frustrated four-leg spin tube",
+   "authors": [
+    "M. Arlego",
+    "W. Brenig",
+    "Y. Rahnavard",
+    "B. Willenberg",
+    "H. D. Rosales",
+    "G. Rossini"
+   ],
+   "abstract": "We study the ground state phase diagram of a frustrated spin-1/2 four-leg tube. Using a variety of complementary techniques, namely density matrix renormalization group, exact diagonalization, Schwinger boson mean field theory, quantum Monte-Carlo and series expansion, we explore the parameter space of this model in the regime of all-antiferromagnetic exchange. In contrast to unfrustrated four-leg tubes we uncover a rich phase diagram. Apart from the Luttinger liquid fixed point in the limit of decoupled legs, this comprises several gapped ground states, namely a plaquette, an incommensurate, and an antiferromagnetic quasi spin-2 chain phase. The transitions between these phases are analyzed in terms of total energy and static structure factor calculations and are found to be of (weak) first order. Despite the absence of long range order in the quantum case, remarkable similarities to the classical phase diagram are uncovered, with the exception of the icommensurate regime, which is strongly renormalized by quantum fluctuations. In the limit of large leg exchange the tube exhibits a deconfinement cross-over from gapped magnon like excitations to spinons.",
+   "year": 2013,
+   "date": "2012-10-30",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 87, 014412",
+   "doi": "10.1103/PhysRevB.87.014412",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2024/05/physrevb_87_014412.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Topology & transport",
+    "Low-dimensional systems"
+   ]
+  },
+  {
+   "id": "1208.2416",
+   "arxiv": "1208.2416",
+   "title": "Broken discrete symmetries in a frustrated honeycomb antiferromagnet",
+   "authors": [
+    "H. D. Rosales",
+    "D. C. Cabra",
+    "C. A. Lamas",
+    "P. Pujol",
+    "M. E. Zhitomirsky"
+   ],
+   "abstract": "We study the magnetic phase diagram of the $J_1$--$J_2$ Heisenberg antiferromagnet on a honeycomb lattice at the strongly frustrated point $J_2/J_1=1/2$ using large-scale Monte Carlo simulations. At low temperatures we find three different field regimes, each characterized by different broken discrete symmetries. In low magnetic fields up to $h_{c1}/J_1\\approx 2.9$ the $Z_3$ rotational lattice symmetry is spontaneously broken while a 1/2-magnetization plateau is stabilized around $h_{c2}/J_1=4$. The collinear plateau state and the coplanar state in higher fields break the $Z_4$ translational symmetry and correspond to triple-$q$ magnetic structures. The intermediate phase $h_{c1}<h<h_{c2}$ has an interesting symmetry structure, breaking simultaneously the $Z_3$ and $Z_4$ symmetries. At much lower temperatures the spatial broken discrete symmetries coexist with the quasi long-range order of the transverse spin components.",
+   "year": 2013,
+   "date": "2012-08-12",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 87, 104402",
+   "doi": "10.1103/PhysRevB.87.104402",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.87.104402.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1104.1881",
+   "arxiv": "1104.1881",
+   "title": "Anharmonic effects in magnetoelastic chains",
+   "authors": [
+    "D. C. Cabra",
+    "C. J. Gazza",
+    "C. A. Lamas",
+    "H. D. Rosales"
+   ],
+   "abstract": "We describe a new mechanism leading to the formation of rational magnetization plateau phases, which is mainly due to the anharmonic spin-phonon coupling. This anharmonicity produces plateaux in the magnetization curve at unexpected values of the magnetization without explicit magnetic frustration in the Hamiltonian and without an explicit breaking of the translational symmetry. These plateau phases are accompanied by magneto-elastic deformations which are not present in the harmonic case.",
+   "year": 2011,
+   "date": "2011-04-11",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 83, 224406",
+   "doi": "10.1103/PhysRevB.83.224406",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011-1-1.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Low-dimensional systems",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "1103.5888",
+   "arxiv": "1103.5888",
+   "title": "Evidence of a spin liquid phase in the frustrated honeycomb lattice",
+   "authors": [
+    "D. C. Cabra",
+    "C. A. Lamas",
+    "H. D. Rosales"
+   ],
+   "abstract": "In the present paper we present some new data supporting the existence of a spin-disordered phase in the Heisenberg model on the honeycomb lattice with antiferromagnetic interactions up to third neighbors along the line J2=J3, predicted in [Phys. Rev. B 83, 094506 (2011)]. We use the Schwinger boson technique followed by a mean field decoupling and exact diagonalization for small systems to show the existence of an intermediate phase with a spin gap and short range Néel correlations in the strong quantum limit (S=1/2).",
+   "year": 2011,
+   "date": "2011-03-30",
+   "category": "cond-mat.str-el",
+   "journal": "Mod. Phys. Lett. B 25, 891",
+   "doi": "10.1142/S0217984911026590",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011.pdf",
+   "featured": false,
+   "tags": [
+    "Spin liquids",
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "1003.3226",
+   "arxiv": "1003.3226",
+   "title": "Quantum disordered phase on the frustrated honeycomb lattice",
+   "authors": [
+    "D. C. Cabra",
+    "C. A. Lamas",
+    "H. D. Rosales"
+   ],
+   "abstract": "In the present paper we study the phase diagram of the Heisenberg model on the honeycomb lattice with antiferromagnetic interactions up to third neighbors along the line $J_2=J_3$ that include the point $J_2=J_3=J_1/2$, corresponding to the highly frustrated point where the classical ground state has macroscopic degeneracy. Using the Linear Spin-Wave, Schwinger boson technique followed by a mean field decoupling and exact diagonalization for small systems we find an intermediate phase with a spin gap and short range Néel correlations in the strong quantum limit (S=1/2). All techniques provide consistent results which allow us to predict the existence of a quantum disordered phase, which may have been observed in recent high-field ESR measurements in manganites.",
+   "year": 2011,
+   "date": "2010-03-16",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 83, 094506",
+   "doi": "10.1103/PhysRevB.83.094506",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011-1.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism"
+   ]
+  },
+  {
+   "id": "0907.2840",
+   "arxiv": "0907.2840",
+   "title": "Coexisting orders in the quarter-filled Hubbard chain with elastic deformations",
+   "authors": [
+    "H. D. Rosales",
+    "D. C. Cabra"
+   ],
+   "abstract": "The electronic properties of the quarter-filled extended Peierls-Holstein-Hubbard model that includes lattice distortions and molecular deformations are investigated theoretically using the bosonization approach. We predict the existence of a wide variety of charge-elastic phases depending of the values of the Peierls and Holstein couplings. We include the effect of the Peierls deformation in the nearest-neighbor repulsion V, that may be present in real materials where Coulomb interactions depend strongly on the distance, and we show that the phase diagram changes substantially for large V when this term is taken into account.",
+   "year": 2010,
+   "date": "2009-07-16",
+   "category": "cond-mat.str-el",
+   "journal": "Eur. Phys. J. B 75, 475–480",
+   "doi": "10.1140/epjb/e2010-00184-4",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2010-1.pdf",
+   "featured": false,
+   "tags": [
+    "Low-dimensional systems",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "0708.4162",
+   "arxiv": "0708.4162",
+   "title": "Spin-Peierls-like phases in magnetoelastic $J_1-J_2$ antiferromagnetic chain at 1/3 magnetization",
+   "authors": [
+    "H. D. Rosales",
+    "G. L. Rossini"
+   ],
+   "abstract": "We investigate elastic deformations of spin $S=1/2$ antiferromagnetic $J_1-J_2$ Heisenberg chains, at $M=1/3$ magnetization, coupled to phonons in the adiabatic approximation. Using a bosonization approach we predict the existence of non-homogeneous trimerized magnetoelastic phases. A rich ground state phase diagram is found, including classical and quantum plateau states for the magnetic sector as well as inequivalent lattice deformations within each magnetic phase. The analytical results are supported by exact diagonalization of small clusters.",
+   "year": 2007,
+   "date": "2007-08-30",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 76, 224404",
+   "doi": "10.1103/PhysRevB.76.224404",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2007.pdf",
+   "featured": false,
+   "tags": [
+    "Low-dimensional systems",
+    "Magnetoelastic & phonons"
+   ]
+  },
+  {
+   "id": "cond-mat/0612271",
+   "arxiv": "cond-mat/0612271",
+   "title": "Quantum phase transitions in trimerized zig-zag spin ladders",
+   "authors": [
+    "H. D. Rosales",
+    "D. C. Cabra",
+    "M. D. Grynberg",
+    "G. L. Rossini",
+    "T. Vekua"
+   ],
+   "abstract": "We analyze the effects of a trimerized modulation in a quantum spin $S=\\frac12$ zig-zag ladder at the magnetization plateau $M=1/3$. Such periodicity is argued to be stemmed from lattice deformations by phonons. The interplay between frustration and exchange modulation is well described by an effective triple sine-Gordon field theory close to the homogeneous ladder and by block-spin perturbation theory in the weakly coupled trimers regime. The characteristic triple degeneracy of the ground state for homogeneous ladders gives place to modulation driven quantum phase transitions, leading to a rich phase diagram including up-up-down, quantum plateau and gapless plateau states.",
+   "year": 2007,
+   "date": "2006-12-12",
+   "category": "cond-mat.str-el",
+   "journal": "Phys. Rev. B 75, 174446",
+   "doi": "10.1103/PhysRevB.75.174446",
+   "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2007-1.pdf",
+   "featured": false,
+   "tags": [
+    "Frustrated magnetism",
+    "Low-dimensional systems",
+    "Magnetoelastic & phonons"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyrmion simulator — Diego Rosales</title>
+<meta name="description" content="Interactive Monte Carlo simulation of a chiral magnet in your browser: tune the magnetic field, the Dzyaloshinskii–Moriya interaction and temperature, and watch magnetic skyrmions form.">
+<link rel="canonical" href="https://diegorosales.ar/simulations.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%237cc4ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px;align-items:start}
+  .stage{position:relative;aspect-ratio:1;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:#0e1220;touch-action:none;cursor:crosshair}
+  .stage canvas{position:absolute;inset:0;width:100%;height:100%}
+  .readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+  .readout div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+  .readout b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:400;line-height:1.1}
+  .readout span{color:var(--muted);font-size:.78rem}
+  .panel{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:24px}
+  .panel h3{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin-bottom:6px}
+  .ctl{margin:18px 0}
+  .ctl label{display:flex;justify-content:space-between;font-size:.9rem;margin-bottom:6px}
+  .ctl label output{font-family:var(--mono);color:var(--accent)}
+  .ctl small{display:block;color:var(--muted);font-size:.8rem;margin-top:4px}
+  input[type=range]{width:100%;accent-color:var(--accent);height:28px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 6px}
+  .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+  .eq{font-family:var(--serif);font-size:1.12rem;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:#0e1220;margin:14px 0;overflow-x:auto;white-space:nowrap}
+  .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:var(--muted);font-size:.8rem;margin-top:10px}
+  .legend span{white-space:nowrap}
+  .legend i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,#7cc4ff,#e8ebf3,#ff8fa3)}
+  .explain p{color:var(--muted);margin-bottom:14px}
+  .explain strong{color:var(--text);font-weight:500}
+  @media(max-width:900px){.lab{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav class="top solid" id="nav">
+  <a href="./" class="logo">Diego<span>.</span>Rosales</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul class="links" id="links">
+    <li><a href="./#about">About</a></li>
+    <li><a href="./#research">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="simulations.html" aria-current="page">Simulations</a></li>
+    <li><a href="./#teaching">Teaching</a></li>
+    <li><a href="./#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-head">
+  <div class="label">Simulations</div>
+  <h2>Grow your own skyrmions</h2>
+  <p class="intro" style="margin-bottom:0">A real Monte Carlo simulation of a chiral magnet, running live in your browser. Turn up the magnetic field and watch helical stripes break into a crystal of skyrmions. Drag on the lattice to heat a spot and write your own.</p>
+</div>
+
+<section class="blk" style="padding-top:30px">
+  <div class="lab">
+    <div>
+      <div class="stage" id="stage"><canvas id="sim" aria-label="Spin lattice simulation"></canvas></div>
+      <div class="legend"><span>S<sub>z</sub> = +1</span><i></i><span>S<sub>z</sub> = −1</span><span style="margin-left:auto">64 × 64 spins · periodic boundaries</span></div>
+      <div class="readout">
+        <div><b id="oQ">0</b><span>topological charge Q ≈ number of skyrmions</span></div>
+        <div><b id="oM">0</b><span>magnetization ⟨S<sub>z</sub>⟩</span></div>
+        <div><b id="oE">0</b><span>energy per spin (J)</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>Controls</h3>
+      <div class="presets" id="presets">
+        <button class="chip" data-p="helix">Helical stripes</button>
+        <button class="chip" data-p="skx">Skyrmion crystal</button>
+        <button class="chip" data-p="iso">Isolated skyrmions</button>
+        <button class="chip" data-p="fm">Field-polarized</button>
+      </div>
+      <div class="ctl"><label for="B">Magnetic field B <output id="vB"></output></label>
+        <input type="range" id="B" min="0" max="1.6" step="0.01" value="0.55"><small>Pushes spins up (blue). Skyrmions are the pink islands that resist it.</small></div>
+      <div class="ctl"><label for="D">DM interaction D/J <output id="vD"></output></label>
+        <input type="range" id="D" min="0" max="1.5" step="0.01" value="1"><small>Chiral twist. Larger D → smaller skyrmions.</small></div>
+      <div class="ctl"><label for="T">Temperature T <output id="vT"></output></label>
+        <input type="range" id="T" min="0.001" max="1.5" step="0.001" value="0.2"><small>Thermal noise. High T melts everything; cool slowly to grow a crystal.</small></div>
+      <div class="ctl"><label for="S">Speed <output id="vS"></output></label>
+        <input type="range" id="S" min="1" max="20" step="1" value="6"><small>Monte Carlo sweeps per frame.</small></div>
+      <div class="acts">
+        <button class="btn primary" id="anneal">Anneal ↘</button>
+        <button class="btn ghost" id="run">Pause</button>
+        <button class="btn ghost" id="rand">Randomize</button>
+        <label class="btn ghost" style="gap:6px"><input type="checkbox" id="arrows" checked> Arrows</label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk explain" style="padding-top:20px">
+  <div class="label">What is going on</div>
+  <h2>The model</h2>
+  <div class="eq">H = −J Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub> − D Σ<sub>⟨ij⟩</sub> r̂<sub>ij</sub>·(S<sub>i</sub> × S<sub>j</sub>) − B Σ<sub>i</sub> S<sub>i</sub><sup>z</sup></div>
+  <p>Each pixel is a classical spin of unit length on a square lattice. The <strong>exchange J</strong> wants neighbours parallel; the <strong>Dzyaloshinskii–Moriya interaction D</strong>, allowed in magnets without inversion symmetry, wants them to twist with a fixed handedness; the <strong>field B</strong> wants everything to point up. Their competition produces helices at low field and, at intermediate fields, a triangular lattice of <strong>skyrmions</strong> — whirls whose spins wrap the sphere exactly once.</p>
+  <p>That wrapping is measured by the <strong>topological charge Q</strong> (computed here with the Berg–Lüscher lattice formula). It is an integer: a skyrmion cannot be undone by smooth deformations, which is why skyrmions are robust and why they are explored as bits for racetrack memories.</p>
+  <p>The simulation uses heat-bath Monte Carlo with over-relaxation, the same family of methods I use (on far larger lattices, and on frustrated geometries such as kagome or triangular lattices) in my research. See <a href="publications.html?tag=Skyrmions" style="color:var(--accent)">my papers on skyrmions →</a></p>
+</section>
+
+<footer>
+  <span>© <span class="js-year"></span> H. Diego Rosales</span>
+  <span><a href="./">Home</a><a href="publications.html">Publications</a><a href="#nav">Back to top ↑</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const N=64,NN=N*N;
+const sx=new Float32Array(NN),sy=new Float32Array(NN),sz=new Float32Array(NN);
+const R=new Int32Array(NN),L=new Int32Array(NN),U=new Int32Array(NN),Dn=new Int32Array(NN);
+for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;R[i]=y*N+(x+1)%N;L[i]=y*N+(x+N-1)%N;U[i]=((y+1)%N)*N+x;Dn[i]=((y+N-1)%N)*N+x;}
+const P={J:1,D:1,B:.55,T:.2,speed:6,run:true,arrows:true};
+let annealing=0;
+
+function randomize(){for(let i=0;i<NN;i++){const z=2*Math.random()-1,p=2*Math.PI*Math.random(),r=Math.sqrt(1-z*z);sx[i]=r*Math.cos(p);sy[i]=r*Math.sin(p);sz[i]=z;}}
+function polarize(){for(let i=0;i<NN;i++){sx[i]=0;sy[i]=0;sz[i]=1;}}
+// stamp an ideal Bloch skyrmion (core down) centred at (cx,cy)
+function stamp(cx,cy,rad){
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    let dx=x-cx,dy=y-cy;dx-=N*Math.round(dx/N);dy-=N*Math.round(dy/N);const r=Math.hypot(dx,dy);if(r>rad)continue;
+    const th=Math.PI*(1-r/rad),ph=Math.atan2(dy,dx)+Math.PI/2,i=y*N+x;
+    sx[i]=Math.sin(th)*Math.cos(ph);sy[i]=Math.sin(th)*Math.sin(ph);sz[i]=Math.cos(th);
+  }
+}
+function helix(){const k=Math.atan(P.D/P.J);for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,a=k*x;sx[i]=0;sy[i]=Math.sin(a);sz[i]=Math.cos(a);}}
+
+// local field h = J ΣS_j + D Σ S_j×r̂_ij + B ẑ   (so E_i = −S_i·h)
+let hx=0,hy=0,hz=0;
+function field(i){
+  const J=P.J,D=P.D,r=R[i],l=L[i],u=U[i],d=Dn[i];
+  hx=J*(sx[r]+sx[l]+sx[u]+sx[d])+D*(-sz[u]+sz[d]);
+  hy=J*(sy[r]+sy[l]+sy[u]+sy[d])+D*(sz[r]-sz[l]);
+  hz=J*(sz[r]+sz[l]+sz[u]+sz[d])+D*(-sy[r]+sy[l]+sx[u]-sx[d])+P.B;
+}
+function heatbath(i){
+  field(i);const h=Math.hypot(hx,hy,hz);if(h<1e-12)return;
+  const bh=h/Math.max(P.T,1e-4),ex=hx/h,ey=hy/h,ez=hz/h;
+  let c;if(bh>40)c=1+Math.log(Math.random()+1e-300)/bh;else c=1+Math.log(1-Math.random()*(1-Math.exp(-2*bh)))/bh;
+  if(c<-1)c=-1;const s=Math.sqrt(Math.max(0,1-c*c)),ph=2*Math.PI*Math.random();
+  // orthonormal frame around e
+  let ax=Math.abs(ex)<.9?1:0,ay=ax?0:1,az=0;
+  let ux=ay*ez-az*ey,uy=az*ex-ax*ez,uz=ax*ey-ay*ex;const un=Math.hypot(ux,uy,uz);ux/=un;uy/=un;uz/=un;
+  const vx=ey*uz-ez*uy,vy=ez*ux-ex*uz,vz=ex*uy-ey*ux;const cp=s*Math.cos(ph),sp=s*Math.sin(ph);
+  sx[i]=c*ex+cp*ux+sp*vx;sy[i]=c*ey+cp*uy+sp*vy;sz[i]=c*ez+cp*uz+sp*vz;
+}
+function overrelax(i){field(i);const h2=hx*hx+hy*hy+hz*hz;if(h2<1e-12)return;
+  const k=2*(sx[i]*hx+sy[i]*hy+sz[i]*hz)/h2;sx[i]=k*hx-sx[i];sy[i]=k*hy-sy[i];sz[i]=k*hz-sz[i];}
+function sweep(){for(let n=0;n<NN;n++)heatbath((Math.random()*NN)|0);for(let i=0;i<NN;i++)overrelax(i);}
+
+function observables(){
+  let E=0,M=0,Q=0;
+  for(let i=0;i<NN;i++){field(i);E+=-.5*(sx[i]*(hx-0)+sy[i]*hy+sz[i]*(hz-P.B))-P.B*sz[i];M+=sz[i];}
+  const tri=(a,b,c)=>{const ax=sx[a],ay=sy[a],az=sz[a],bx=sx[b],by=sy[b],bz=sz[b],cx=sx[c],cy=sy[c],cz=sz[c];
+    const tp=ax*(by*cz-bz*cy)+ay*(bz*cx-bx*cz)+az*(bx*cy-by*cx);
+    return 2*Math.atan2(tp,1+ax*bx+ay*by+az*bz+bx*cx+by*cy+bz*cz+cx*ax+cy*ay+cz*az);};
+  for(let i=0;i<NN;i++){const r=R[i],u=U[i],ru=U[r];Q+=tri(i,r,ru)+tri(i,ru,u);}
+  return {E:E/NN,M:M/NN,Q:Q/(4*Math.PI)};
+}
+
+// ---- drawing ----
+const cv=$('sim'),ctx=cv.getContext('2d'),off=document.createElement('canvas');off.width=off.height=N;
+const octx=off.getContext('2d'),img=octx.createImageData(N,N);
+function col(mz){const t=(1-mz)/2;let r,g,b;if(t<.5){const k=t*2;r=124+108*k;g=196+39*k;b=255-12*k;}else{const k=(t-.5)*2;r=232+23*k;g=235-92*k;b=243-80*k;}return[r,g,b];}
+function resize(){const d=Math.min(devicePixelRatio||1,2),w=cv.clientWidth;cv.width=cv.height=Math.round(w*d);}
+function draw(){
+  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,o=((N-1-y)*N+x)*4,c=col(sz[i]),k=.35+.65*(.5+.5*Math.abs(sz[i]));
+    img.data[o]=c[0]*k;img.data[o+1]=c[1]*k;img.data[o+2]=c[2]*k;img.data[o+3]=255;}
+  octx.putImageData(img,0,0);const W=cv.width;ctx.imageSmoothingEnabled=true;ctx.drawImage(off,0,0,W,W);
+  if(P.arrows){const c=W/N,st=W<500?4:2,Lh=c*st*.42;ctx.strokeStyle='rgba(11,13,20,.55)';ctx.lineWidth=Math.max(1,c*.12);ctx.beginPath();
+    for(let y=0;y<N;y+=st)for(let x=0;x<N;x+=st){const i=y*N+x,px=(x+.5)*c,py=(N-1-y+.5)*c,ix=sx[i]*Lh,iy=-sy[i]*Lh;
+      ctx.moveTo(px-ix,py-iy);ctx.lineTo(px+ix,py+iy);ctx.moveTo(px+ix,py+iy);ctx.arc(px+ix,py+iy,Math.max(.6,c*.12),0,7);}
+    ctx.stroke();}
+}
+
+// ---- UI ----
+const fmt=(v,d=2)=>Number(v).toFixed(d);
+function syncUI(){$('B').value=P.B;$('D').value=P.D;$('T').value=P.T;$('S').value=P.speed;
+  $('vB').textContent=fmt(P.B);$('vD').textContent=fmt(P.D);$('vT').textContent=fmt(P.T,3);$('vS').textContent=P.speed;}
+[['B','B'],['D','D'],['T','T'],['S','speed']].forEach(([id,k])=>$(id).addEventListener('input',e=>{P[k]=+e.target.value;if(k==='T')annealing=0;syncUI();}));
+$('run').onclick=()=>{P.run=!P.run;$('run').textContent=P.run?'Pause':'Run';};
+$('rand').onclick=()=>{randomize();};
+$('arrows').onchange=e=>{P.arrows=e.target.checked;};
+$('anneal').onclick=()=>{P.T=Math.max(P.T,.9);annealing=1;syncUI();};
+const presets={
+  helix:()=>{Object.assign(P,{B:0,D:1,T:.05});helix();},
+  skx:()=>{Object.assign(P,{B:.55,D:1,T:.05});polarize();const a=N/6;for(let j=0;j<7;j++)for(let k=0;k<6;k++)stamp((k+(j%2?.5:0))*a,j*a*.866*6/7*1.0,3.6);},
+  iso:()=>{Object.assign(P,{B:.85,D:1,T:.05});polarize();[[16,16],[44,22],[26,44],[52,52]].forEach(([x,y])=>stamp(x,y,4.5));},
+  fm:()=>{Object.assign(P,{B:1.5,D:1,T:.1});polarize();}
+};
+$('presets').onclick=e=>{const b=e.target.closest('button');if(!b)return;annealing=0;presets[b.dataset.p]();syncUI();};
+
+// drag to heat a spot (randomize spins under the pointer)
+let down=false;const stage=$('stage');
+function poke(e){const b=cv.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*N),y=N-1-Math.floor((e.clientY-b.top)/b.height*N);
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(dx*dx+dy*dy>5)continue;const i=((y+dy+N)%N)*N+(x+dx+N)%N;
+    const z=2*Math.random()-1,p=6.283*Math.random(),r=Math.sqrt(1-z*z);sx[i]=r*Math.cos(p);sy[i]=r*Math.sin(p);sz[i]=z;}}
+stage.addEventListener('pointerdown',e=>{down=true;stage.setPointerCapture(e.pointerId);poke(e);});
+stage.addEventListener('pointermove',e=>{if(down)poke(e);});
+stage.addEventListener('pointerup',()=>down=false);stage.addEventListener('pointercancel',()=>down=false);
+
+// visible only → run
+let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(stage);
+let frame=0;
+function loop(){
+  if(P.run&&visible){
+    for(let s=0;s<P.speed;s++)sweep();
+    if(annealing){P.T=Math.max(.02,P.T*.985);if(P.T<=.02)annealing=0;$('T').value=P.T;$('vT').textContent=fmt(P.T,3);}
+    draw();
+    if(++frame%8===0){const o=observables();$('oQ').textContent=fmt(Math.abs(o.Q),1);$('oM').textContent=fmt(o.M);$('oE').textContent=fmt(o.E,3);}
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',()=>{resize();draw();});
+// start: random spins, B in the skyrmion window, then anneal
+randomize();resize();syncUI();P.T=.9;annealing=1;syncUI();draw();requestAnimationFrame(loop);
+window.__sim={P,observables,sweep,presets,randomize,get annealing(){return annealing}};
+}
+</script>
+</body>
+</html>

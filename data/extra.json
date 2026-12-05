@@ -1,0 +1,71 @@
+{
+  "_info": "Hand-maintained data merged on top of what arXiv returns. Keys are arXiv ids (or 'manual:...' for papers not on arXiv). Fields given here override arXiv's. 'exclude' lists arXiv ids that match the author search but are not Diego's papers.",
+  "exclude": ["1803.10989"],
+  "papers": {
+    "2407.00159": {"doi": "10.1103/PhysRevB.110.155152", "journal": "Phys. Rev. B 110, 155152", "year": 2024},
+    "2404.06541": {"doi": "10.1103/PhysRevB.110.134435", "journal": "Phys. Rev. B 110, 134435", "year": 2024},
+    "2311.08468": {"doi": "10.1103/PhysRevB.109.064426", "journal": "Phys. Rev. B 109, 064426", "year": 2024},
+    "2202.06993": {"doi": "10.1103/PhysRevLett.130.106703", "journal": "Phys. Rev. Lett. 130, 106703", "year": 2023, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevlett.130.106703.pdf", "featured": true},
+    "2306.09867": {"doi": "10.1103/PhysRevB.107.224419", "journal": "Phys. Rev. B 107, 224419", "year": 2023, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.107.224419.pdf"},
+    "2304.10906": {"doi": "10.1103/PhysRevB.108.054408", "journal": "Phys. Rev. B 108, 054408", "year": 2023, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.108.054408.pdf"},
+    "2112.02146": {"doi": "10.1088/1361-648X/aca5dc", "journal": "J. Phys.: Condens. Matter 35, 045601", "year": 2023, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/jpcm-4.pdf"},
+    "2205.15787": {"doi": "10.1103/PhysRevB.105.224402", "journal": "Phys. Rev. B 105, 224402", "year": 2022, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.105.224402.pdf"},
+    "2201.05683": {"doi": "10.1103/PhysRevB.105.214423", "journal": "Phys. Rev. B 105, 214423", "year": 2022, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.105.214423.pdf"},
+    "2211.06156": {"doi": "10.1103/PhysRevB.106.224406", "journal": "Phys. Rev. B 106, 224406", "year": 2022, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.106.224406.pdf"},
+    "2009.12233": {"doi": "10.1103/PhysRevB.103.L020403", "journal": "Phys. Rev. B 103, L020403", "year": 2021, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.103.l020403.pdf"},
+    "2009.03941": {"doi": "10.1103/PhysRevB.103.054405", "journal": "Phys. Rev. B 103, 054405", "year": 2021, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.103.054405.pdf"},
+    "2009.11432": {"doi": "10.1038/s41586-020-2716-8", "journal": "Nature 586, 37–41", "year": 2020, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.103840s41586-020-2716-8.pdf", "featured": true},
+    "1810.00044": {"doi": "10.1103/PhysRevB.99.035163", "journal": "Phys. Rev. B 99, 035163", "year": 2019, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2019.pdf"},
+    "1811.11666": {"doi": "10.1103/PhysRevB.99.064439", "journal": "Phys. Rev. B 99, 064439", "year": 2019, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.99.064439.pdf"},
+    "1907.01982": {"doi": "10.1103/PhysRevB.100.245106", "journal": "Phys. Rev. B 100, 245106", "year": 2019, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.100.245106.pdf"},
+    "1906.12343": {"journal": "Phys. Rev. B 100, 220404(R)", "doi": "10.1103/PhysRevB.100.220404", "year": 2019, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.100.220404.pdf"},
+    "1806.06165": {"doi": "10.1103/PhysRevE.98.012139", "journal": "Phys. Rev. E 98, 012139", "year": 2018, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physreve.98.012139.pdf"},
+    "1611.06171": {"doi": "10.1103/PhysRevB.96.024404", "journal": "Phys. Rev. B 96, 024404", "year": 2017, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physrevb.96.024404.pdf"},
+    "1703.10208": {"doi": "10.1103/PhysRevE.95.062130", "journal": "Phys. Rev. E 95, 062130", "year": 2017, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/10.110340physreve.95.062130.pdf"},
+    "1608.02627": {"doi": "10.1038/ncomms12592", "journal": "Nature Communications 7, 12592", "year": 2016, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/ncomms12592-s1.pdf"},
+    "1511.05382": {"doi": "10.1103/PhysRevB.93.144413", "journal": "Phys. Rev. B 93, 144413", "year": 2016, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.93.144413.pdf"},
+    "1601.04375": {"doi": "10.1103/PhysRevE.93.042120", "journal": "Phys. Rev. E 93, 042120", "year": 2016, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physreve.93.042120.pdf"},
+    "1507.05109": {"doi": "10.1103/PhysRevB.92.214439", "journal": "Phys. Rev. B 92, 214439", "year": 2015, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.92.214439.pdf"},
+    "1410.5502": {"doi": "10.1103/PhysRevB.90.174403", "journal": "Phys. Rev. B 90, 174403", "year": 2014, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.90.174403.pdf"},
+    "1210.8199": {"doi": "10.1103/PhysRevB.87.014412", "journal": "Phys. Rev. B 87, 014412", "year": 2013, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2024/05/physrevb_87_014412.pdf"},
+    "1208.2416": {"doi": "10.1103/PhysRevB.87.104402", "journal": "Phys. Rev. B 87, 104402", "year": 2013, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.87.104402.pdf"},
+    "1306.3399": {"doi": "10.1103/PhysRevB.88.184421", "journal": "Phys. Rev. B 88, 184421", "year": 2013, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/physrevb.88.184421.pdf"},
+    "1103.5888": {"doi": "10.1142/S0217984911026590", "journal": "Mod. Phys. Lett. B 25, 891", "year": 2011, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011.pdf"},
+    "1003.3226": {"doi": "10.1103/PhysRevB.83.094506", "journal": "Phys. Rev. B 83, 094506", "year": 2011, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011-1.pdf"},
+    "1104.1881": {"doi": "10.1103/PhysRevB.83.224406", "journal": "Phys. Rev. B 83, 224406", "year": 2011, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/cabra2011-1-1.pdf"},
+    "0907.2840": {"doi": "10.1140/epjb/e2010-00184-4", "journal": "Eur. Phys. J. B 75, 475–480", "year": 2010, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2010-1.pdf"},
+    "0708.4162": {"doi": "10.1103/PhysRevB.76.224404", "journal": "Phys. Rev. B 76, 224404", "year": 2007, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2007.pdf"},
+    "cond-mat/0612271": {"doi": "10.1103/PhysRevB.75.174446", "journal": "Phys. Rev. B 75, 174446", "year": 2007, "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales2007-1.pdf"},
+
+    "manual:jpcm-2021-xy-honeycomb": {
+      "title": "Multiple pseudo-plateaux states and antiferromagnetic pair selection in the XY model in the highly frustrated honeycomb lattice",
+      "authors": ["F. A. Gómez Albarracín", "H. D. Rosales"],
+      "journal": "J. Phys.: Condens. Matter 33, 185801", "year": 2021, "doi": "10.1088/1361-648X/abf19c",
+      "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/gomez_albarracin_2021_j._phys.__condens._matter_33_185801.pdf"
+    },
+    "manual:heliyon-2019": {
+      "title": "On the deviation from a Curie–Weiss behavior of the ZnFe2O4 susceptibility: a combined ab-initio and Monte-Carlo approach",
+      "authors": ["J. Melo Quintero", "K. L. Salcedo Rodríguez", "F. A. Gómez Albarracín", "H. D. Rosales", "P. Mendoza Zélis", "S. J. Stewart", "L. A. Errico", "C. Rodríguez Torres"],
+      "journal": "Heliyon 5, e01170", "year": 2019, "doi": "10.1016/j.heliyon.2019.e01170",
+      "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/meloquintero2019.pdf"
+    },
+    "manual:matpr-2019-kitaev": {
+      "title": "Spin liquids and state selection in the Kitaev-Heisenberg model in corner sharing lattices",
+      "authors": ["F. A. Gómez Albarracín", "H. D. Rosales"],
+      "journal": "Materials Today: Proceedings 14, 72–75", "year": 2019, "doi": "10.1016/j.matpr.2019.05.055",
+      "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/proceedingkitaev_slafes2018_matproc2019.pdf"
+    },
+    "manual:jpcs-2014-spinice": {
+      "title": "Spin-phonon induced magnetic order in magnetized spin ice systems",
+      "authors": ["F. A. Gómez Albarracín", "D. C. Cabra", "H. D. Rosales", "G. L. Rossini"],
+      "journal": "J. Phys.: Conf. Ser. 568, 042007", "year": 2014, "doi": "10.1088/1742-6596/568/4/042007",
+      "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/albarracin_2014_j._phys.3a_conf._ser._568_042007.pdf"
+    },
+    "manual:jpcs-2014-spintube": {
+      "title": "Magnetization plateaux and jumps in frustrated four-leg spin tubes in magnetic fields",
+      "authors": ["H. D. Rosales", "M. Arlego", "F. A. Gómez Albarracín"],
+      "journal": "J. Phys.: Conf. Ser. 568, 042023", "year": 2014, "doi": "10.1088/1742-6596/568/4/042023",
+      "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/rosales_2014_j._phys.3a_conf._ser._568_042023.pdf"
+    }
+  }
+}
