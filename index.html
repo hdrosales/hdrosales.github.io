@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diego Rosales — Condensed Matter Physics</title>
+<meta name="description" content="H. Diego Rosales — Researcher at CONICET (IFLySiB) and Professor at UNLP. Magnetic skyrmions, topological phases, frustrated magnetism and numerical simulations.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+  :root{
+    --bg:#0b0d14; --bg2:#11141f; --card:#151927; --line:#232a3d;
+    --text:#e8ebf3; --muted:#9aa3b8; --accent:#7cc4ff; --accent2:#ff8fa3; --gold:#ffd27a;
+    --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    --mono:"JetBrains Mono",ui-monospace,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--bg)}
+
+  /* NAV */
+  nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+      padding:18px clamp(20px,5vw,64px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(11,13,20,.82);backdrop-filter:blur(12px);border-color:var(--line)}
+  .logo{font-family:var(--serif);font-weight:600;font-size:1.15rem;text-decoration:none;letter-spacing:.01em}
+  .logo span{color:var(--accent)}
+  .links{display:flex;gap:28px;list-style:none}
+  .links a{text-decoration:none;font-size:.9rem;color:var(--muted);transition:color .2s}
+  .links a:hover{color:var(--text)}
+  .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer}
+
+  /* HERO */
+  header{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+  #spins{position:absolute;inset:0;width:100%;height:100%}
+  header::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at 25% 50%,rgba(11,13,20,.88) 0%,rgba(11,13,20,.4) 45%,rgba(11,13,20,0) 75%),
+               linear-gradient(to bottom,transparent 70%,var(--bg))}
+  .hero{position:relative;z-index:2;padding:0 clamp(20px,7vw,110px);max-width:860px}
+  .kicker{font-family:var(--mono);font-size:.8rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:22px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7.5vw,5.6rem);line-height:1.02;letter-spacing:-.02em}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lead{margin-top:26px;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:600px}
+  .lead strong{color:var(--text);font-weight:500}
+  .btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-size:.92rem;font-weight:500;
+       text-decoration:none;transition:transform .2s,background .2s,border-color .2s}
+  .btn.primary{background:var(--accent);color:var(--bg)}
+  .btn.primary:hover{transform:translateY(-2px);background:#a3d6ff}
+  .btn.ghost{border:1px solid var(--line);background:rgba(21,25,39,.6)}
+  .btn.ghost:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.1em;text-align:center}
+  .hint i{display:block;margin:8px auto 0;width:1px;height:34px;background:linear-gradient(var(--accent),transparent);animation:drop 2s infinite}
+  @keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* SECTIONS */
+  section{padding:clamp(80px,12vw,140px) clamp(20px,7vw,110px);max-width:1280px;margin:0 auto}
+  .label{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);line-height:1.1;letter-spacing:-.015em;margin-bottom:22px}
+  .intro{color:var(--muted);max-width:680px;font-size:1.08rem;margin-bottom:56px}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:1.3fr 1fr;gap:64px;align-items:start}
+  .about p{color:var(--muted);font-size:1.08rem;margin-bottom:18px}
+  .about p strong{color:var(--text);font-weight:500}
+  .affil{display:flex;flex-direction:column;gap:14px}
+  .affil a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:14px;background:var(--card);text-decoration:none;transition:border-color .25s,transform .25s}
+  .affil a:hover{border-color:var(--accent);transform:translateX(4px)}
+  .affil b{display:block;font-weight:500}
+  .affil small{color:var(--muted);font-size:.86rem}
+
+  /* RESEARCH */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+  .card{position:relative;padding:30px 28px;border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;transition:transform .3s,border-color .3s}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(124,196,255,.10),transparent 45%);opacity:0;transition:opacity .3s}
+  .card:hover{transform:translateY(-4px);border-color:#34405c}
+  .card:hover::before{opacity:1}
+  .card .ico{width:44px;height:44px;margin-bottom:20px}
+  .card h3{font-family:var(--serif);font-weight:600;font-size:1.25rem;margin-bottom:10px;line-height:1.25}
+  .card p{color:var(--muted);font-size:.95rem}
+
+  /* PUBLICATIONS */
+  .featured{display:grid;grid-template-columns:1.1fr 1fr;gap:0;border:1px solid var(--line);border-radius:22px;overflow:hidden;margin-bottom:40px;background:var(--card)}
+  .featured .vis{background:#0e1220;position:relative;min-height:300px}
+  .featured canvas{position:absolute;inset:0;width:100%;height:100%}
+  .featured .txt{padding:40px 38px;display:flex;flex-direction:column;justify-content:center}
+  .tag{display:inline-block;font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;padding:5px 11px;border-radius:999px;margin-bottom:16px;width:fit-content}
+  .tag.n{background:rgba(255,210,122,.14);color:var(--gold)}
+  .featured h3{font-family:var(--serif);font-weight:400;font-size:1.6rem;line-height:1.25;margin-bottom:14px}
+  .featured p{color:var(--muted);font-size:.95rem;margin-bottom:22px}
+  .pubs{list-style:none;border-top:1px solid var(--line)}
+  .pubs li{display:grid;grid-template-columns:90px 1fr auto;gap:24px;align-items:baseline;padding:24px 4px;border-bottom:1px solid var(--line);transition:background .2s}
+  .pubs li:hover{background:rgba(124,196,255,.03)}
+  .yr{font-family:var(--mono);color:var(--accent);font-size:.9rem}
+  .pubs h4{font-family:var(--serif);font-weight:400;font-size:1.15rem;line-height:1.35;margin-bottom:6px}
+  .pubs .au{color:var(--muted);font-size:.88rem}
+  .pubs .au b{color:var(--text);font-weight:500}
+  .pubs .jr{font-style:italic;color:#c3cad9;font-size:.88rem}
+  .pubs .lk{display:flex;gap:8px;white-space:nowrap}
+  .chip{font-family:var(--mono);font-size:.72rem;padding:6px 11px;border:1px solid var(--line);border-radius:8px;text-decoration:none;color:var(--muted);transition:all .2s}
+  .chip:hover{color:var(--bg);background:var(--accent);border-color:var(--accent)}
+  .more{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+
+  /* TEACHING */
+  .teach{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+  .tl{list-style:none;position:relative;padding-left:26px;border-left:1px solid var(--line)}
+  .tl li{position:relative;padding-bottom:30px}
+  .tl li::before{content:"";position:absolute;left:-31px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
+  .tl li.now::before{background:var(--accent);box-shadow:0 0 0 5px rgba(124,196,255,.18)}
+  .tl .when{font-family:var(--mono);font-size:.78rem;color:var(--accent)}
+  .tl h4{font-weight:500;font-size:1.05rem;margin:2px 0}
+  .tl a{color:var(--text);text-decoration:none;border-bottom:1px solid var(--line)}
+  .tl a:hover{border-color:var(--accent)}
+  .tl small{color:var(--muted)}
+  .box{padding:28px;border:1px solid var(--line);border-radius:18px;background:var(--card);margin-bottom:18px}
+  .box h4{font-family:var(--serif);font-weight:600;font-size:1.15rem;margin-bottom:8px}
+  .box p{color:var(--muted);font-size:.95rem;margin-bottom:12px}
+  .box a{color:var(--accent);text-decoration:none;font-size:.92rem}
+
+  /* OPPORTUNITIES */
+  .opp{position:relative;border-radius:26px;padding:clamp(40px,6vw,72px);overflow:hidden;
+       background:linear-gradient(135deg,#17203a 0%,#1a1528 100%);border:1px solid #2b3552}
+  .opp::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;
+       background:radial-gradient(circle,rgba(255,143,163,.25),transparent 65%)}
+  .opp>*{position:relative;z-index:1}
+  .opp .grid{margin-top:36px}
+  .opp .card{background:rgba(11,13,20,.5)}
+  .opp .card .tag{background:rgba(124,196,255,.12);color:var(--accent)}
+
+  /* CONTACT */
+  .contact{text-align:center;max-width:760px}
+  .contact h2{font-size:clamp(2.2rem,6vw,4rem)}
+  .mail{display:inline-block;margin-top:18px;font-family:var(--serif);font-size:clamp(1.2rem,3.4vw,2rem);color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(124,196,255,.35);transition:border-color .2s}
+  .mail:hover{border-color:var(--accent)}
+  .copy{display:block;margin:16px auto 0;background:none;border:1px solid var(--line);color:var(--muted);padding:8px 16px;border-radius:999px;font-family:var(--mono);font-size:.75rem;cursor:pointer}
+  .copy:hover{color:var(--text);border-color:var(--accent)}
+  .addr{color:var(--muted);margin-top:30px}
+
+  footer{border-top:1px solid var(--line);padding:30px clamp(20px,7vw,110px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--muted);text-decoration:none;margin-left:18px}
+  footer a:hover{color:var(--text)}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
+
+  @media (max-width:860px){
+    .links{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:rgba(11,13,20,.97);border-bottom:1px solid var(--line);
+           max-height:0;overflow:hidden;transition:max-height .35s}
+    .links.open{max-height:420px}
+    .links li a{display:block;padding:16px 28px;font-size:1rem}
+    .burger{display:block}
+    .about,.teach,.featured{grid-template-columns:1fr}
+    .featured .vis{min-height:240px}
+    .pubs li{grid-template-columns:1fr;gap:8px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#top" class="logo">Diego<span>.</span>Rosales</a>
+  <button class="burger" id="burger" aria-label="Menu">☰</button>
+  <ul class="links" id="links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#opportunities">Join</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header id="top">
+  <canvas id="spins" aria-hidden="true"></canvas>
+  <div class="hero">
+    <div class="kicker rv">Condensed Matter Theory · La Plata, Argentina</div>
+    <h1 class="rv d1">H. Diego<br><em>Rosales</em></h1>
+    <p class="lead rv d2">I study how spins organize into <strong>topological textures</strong> — skyrmions, spin liquids and other collective states — using theory and numerical simulation. Researcher at <strong>CONICET</strong> and Professor at <strong>UNLP</strong>.</p>
+    <div class="btns rv d3">
+      <a class="btn primary" href="#publications">Explore publications →</a>
+      <a class="btn ghost" href="https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/professional_cv-1-1.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="hint">MOVE THE CURSOR — THE SPINS FOLLOW<i></i></div>
+</header>
+
+<section id="about">
+  <div class="about">
+    <div>
+      <div class="label rv">About</div>
+      <h2 class="rv d1">Theoretical physics of magnetic matter</h2>
+      <p class="rv d2">I am a <strong>Researcher at the National Scientific and Technical Research Council (CONICET)</strong>, based at the Instituto de Física de Líquidos y Sistemas Biológicos (IFLySiB), and a <strong>Professor at the Faculty of Engineering of the Universidad Nacional de La Plata</strong>.</p>
+      <p class="rv d3">My work focuses on frustrated and topological magnetism: how competing interactions give rise to skyrmion crystals and fluids, classical and quantum spin liquids, and how these textures couple to itinerant electrons — with an eye on applications such as skyrmion racetrack memories.</p>
+    </div>
+    <div class="affil">
+      <a class="rv d1" href="https://www.conicet.gov.ar" target="_blank" rel="noopener"><b>CONICET</b><small>National Scientific and Technical Research Council</small></a>
+      <a class="rv d2" href="https://iflysib.unlp.edu.ar" target="_blank" rel="noopener"><b>IFLySiB</b><small>Instituto de Física de Líquidos y Sistemas Biológicos</small></a>
+      <a class="rv d3" href="https://www.ing.unlp.edu.ar" target="_blank" rel="noopener"><b>Facultad de Ingeniería — UNLP</b><small>Professor, Physics I</small></a>
+      <a class="rv d4" href="https://www.exactas.unlp.edu.ar" target="_blank" rel="noopener"><b>Facultad de Ciencias Exactas — UNLP</b><small>Graduate & advanced courses</small></a>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="label rv">Research</div>
+  <h2 class="rv d1">What I work on</h2>
+  <p class="intro rv d2">From exotic magnetic textures to large-scale simulations, my research sits at the crossroads of statistical mechanics, topology and computational physics.</p>
+  <div class="grid">
+    <div class="card rv">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#7cc4ff" stroke-width="1.6"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="10"/><circle cx="22" cy="22" r="3" fill="#ff8fa3" stroke="none"/></svg>
+      <h3>Magnetic skyrmions & topological phases</h3>
+      <p>Skyrmion crystals, fluids and bimeron glasses; their stability, dynamics and interplay with conduction electrons.</p>
+    </div>
+    <div class="card rv d1">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#7cc4ff" stroke-width="1.6"><path d="M6 36 22 8l16 28Z"/><path d="M14 22h16M22 36 14 22M22 36l8-14"/></svg>
+      <h3>Frustrated magnetism & spin liquids</h3>
+      <p>Classical and quantum spin liquids on kagome and other frustrated lattices, and systematic ways to classify them.</p>
+    </div>
+    <div class="card rv d2">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#7cc4ff" stroke-width="1.6"><path d="M4 22h36"/><path d="M8 22v-8M16 22v8M24 22v-8M32 22v8M40 22v-8"/></svg>
+      <h3>Strongly correlated systems</h3>
+      <p>Low-dimensional antiferromagnets and electronic systems where interactions dominate the physics.</p>
+    </div>
+    <div class="card rv d3">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#7cc4ff" stroke-width="1.6"><path d="M6 32c6-14 10-20 16-20s10 6 16 20"/><circle cx="22" cy="12" r="2.5" fill="#ff8fa3" stroke="none"/></svg>
+      <h3>Collective phenomena</h3>
+      <p>Emergent behavior and phase transitions in quantum and statistical physics.</p>
+    </div>
+    <div class="card rv d4">
+      <svg class="ico" viewBox="0 0 44 44" fill="none" stroke="#7cc4ff" stroke-width="1.6"><rect x="6" y="8" width="32" height="24" rx="3"/><path d="M14 18l4 3-4 3M22 25h8M16 38h12"/></svg>
+      <h3>Numerical simulations</h3>
+      <p>Monte Carlo, spin dynamics and other computational methods for strongly correlated matter.</p>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="label rv">Publications</div>
+  <h2 class="rv d1">Selected work</h2>
+  <p class="intro rv d2">A selection of recent articles. The full list is available on arXiv.</p>
+
+  <article class="featured rv">
+    <div class="vis"><canvas id="lattice" aria-hidden="true"></canvas></div>
+    <div class="txt">
+      <span class="tag n">NATURE · 2020</span>
+      <h3>Fractional antiferromagnetic skyrmion lattice induced by anisotropic couplings</h3>
+      <p>Nature 586, 37–41 (2020). Experimental and theoretical evidence of a fractional antiferromagnetic skyrmion lattice stabilized by anisotropic interactions.</p>
+      <a class="btn ghost" href="https://doi.org/10.1038/s41586-020-2716-8" target="_blank" rel="noopener">Read in Nature →</a>
+    </div>
+  </article>
+
+  <ul class="pubs">
+    <li class="rv"><span class="yr">2023</span>
+      <div><h4>From chiral spin liquids to skyrmion fluids and crystals, and their interplay with itinerant electrons</h4>
+      <div class="au">F. A. Gómez Albarracín, <b>H. D. Rosales</b>, M. Udagawa, P. Pujol, L. D. C. Jaubert</div><div class="jr">arXiv:2311.08468</div></div>
+      <div class="lk"><a class="chip" href="https://arxiv.org/abs/2311.08468" target="_blank" rel="noopener">arXiv</a></div></li>
+    <li class="rv"><span class="yr">2023</span>
+      <div><h4>Combined approach to analyze and classify families of classical spin liquids</h4>
+      <div class="au">N. Davier, F. A. Gómez Albarracín, <b>H. D. Rosales</b>, P. Pujol</div><div class="jr">Phys. Rev. B 108, 054408</div></div>
+      <div class="lk"><a class="chip" href="https://doi.org/10.1103/PhysRevB.108.054408" target="_blank" rel="noopener">DOI</a><a class="chip" href="https://arxiv.org/abs/2304.10906" target="_blank" rel="noopener">arXiv</a></div></li>
+    <li class="rv"><span class="yr">2023</span>
+      <div><h4>Magnetic ground state and perturbations of the distorted kagome Ising metal TmAgGe</h4>
+      <div class="au">C. B. Larsen <i>et al.</i>, incl. <b>H. D. Rosales</b></div><div class="jr">Phys. Rev. B 107, 224419</div></div>
+      <div class="lk"><a class="chip" href="https://arxiv.org/abs/2306.09867" target="_blank" rel="noopener">arXiv</a></div></li>
+    <li class="rv"><span class="yr">2023</span>
+      <div><h4>Skyrmion fluid and bimeron glass protected by a chiral spin liquid on a kagome lattice</h4>
+      <div class="au"><b>H. D. Rosales</b>, F. A. Gómez Albarracín, P. Pujol, L. D. C. Jaubert</div><div class="jr">Phys. Rev. Lett. 130, 106703</div></div>
+      <div class="lk"><a class="chip" href="https://doi.org/10.1103/PhysRevLett.130.106703" target="_blank" rel="noopener">DOI</a><a class="chip" href="https://arxiv.org/abs/2202.06993" target="_blank" rel="noopener">arXiv</a></div></li>
+    <li class="rv"><span class="yr">2023</span>
+      <div><h4>Skyrmion–skyrmion interaction induced by itinerant electrons in a ferromagnetic strip</h4>
+      <div class="au">E. Iroulart, <b>H. D. Rosales</b></div><div class="jr">J. Phys.: Condens. Matter 35, 045601</div></div>
+      <div class="lk"><a class="chip" href="https://arxiv.org/abs/2112.02146" target="_blank" rel="noopener">arXiv</a></div></li>
+  </ul>
+  <div class="more rv">
+    <a class="btn ghost" href="https://arxiv.org/search/?query=Rosales%2C+H+D&searchtype=author" target="_blank" rel="noopener">All papers on arXiv →</a>
+  </div>
+</section>
+
+<section id="teaching">
+  <div class="label rv">Teaching</div>
+  <h2 class="rv d1">Courses</h2>
+  <p class="intro rv d2">Teaching at the Universidad Nacional de La Plata, from first-year physics for engineers to graduate-level statistical mechanics.</p>
+  <div class="teach">
+    <ul class="tl">
+      <li class="now rv"><span class="when">2018 — present</span><h4><a href="https://diegorosalesphys.wordpress.com/teaching/fisica-i-ingenieria-unlp/" target="_blank" rel="noopener">Physics I</a></h4><small>Faculty of Engineering, UNLP</small></li>
+      <li class="rv"><span class="when">2016 — 2017</span><h4>Solid State Physics</h4><small>Department of Physics, UNLP</small></li>
+      <li class="rv"><span class="when">2014 — 2017</span><h4>Statistical Mechanics II</h4><small>Department of Physics, UNLP</small></li>
+      <li class="rv"><span class="when">2012 — 2017</span><h4>Statistical Mechanics I</h4><small>Department of Physics, UNLP</small></li>
+      <li class="rv"><span class="when">2012 — 2014</span><h4>Thermodynamics</h4><small>Department of Physics, UNLP</small></li>
+    </ul>
+    <div>
+      <div class="box rv d1">
+        <h4>Computational tools for scientists</h4>
+        <p>Graduate course (Herramientas computacionales para científicos), Facultad de Ciencias Exactas, UNLP.</p>
+      </div>
+      <div class="box rv d2">
+        <h4>An introduction to Fortran 90</h4>
+        <p>Notes and material for students starting with scientific programming.</p>
+        <a href="https://diegorosalesphys.wordpress.com/teaching/fortran90/" target="_blank" rel="noopener">Open material →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="opportunities">
+  <div class="opp">
+    <div class="label rv">Opportunities</div>
+    <h2 class="rv d1">Join the group</h2>
+    <p class="intro rv d2" style="margin-bottom:0">Motivated students and researchers interested in topological magnetism and computational physics are welcome to get in touch.</p>
+    <div class="grid">
+      <div class="card rv"><span class="tag">PhD · POSTDOC</span><h3>Topological phases & transport</h3><p>CONICET fellowships on topological phases and transport in magnetic systems, co-directed with Dr. Flavia Gómez Albarracín.</p></div>
+      <div class="card rv d1"><span class="tag">UNDERGRADUATE</span><h3>EVC–CIN fellowships</h3><p>Research initiation grants for undergraduate students who want to join ongoing projects.</p></div>
+      <div class="card rv d2"><span class="tag">INTERNATIONAL</span><h3>Latin American applicants</h3><p>CONICET offers doctoral and postdoctoral fellowships for graduates from other Latin American countries.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="label rv">Contact</div>
+  <h2 class="rv d1">Let's talk physics.</h2>
+  <a class="mail rv d2" href="mailto:rosales@fisica.unlp.edu.ar">rosales@fisica.unlp.edu.ar</a>
+  <button class="copy rv d3" id="copy">copy email</button>
+  <p class="addr rv d3">IFLySiB (CONICET–UNLP) · La Plata, Buenos Aires, Argentina</p>
+</section>
+
+<footer>
+  <span>© <span id="y"></span> H. Diego Rosales</span>
+  <span><a href="https://arxiv.org/search/?query=Rosales%2C+H+D&searchtype=author" target="_blank" rel="noopener">arXiv</a><a href="https://diegorosalesphys.wordpress.com/wp-content/uploads/2023/11/professional_cv-1-1.pdf" target="_blank" rel="noopener">CV</a><a href="#top">Back to top ↑</a></span>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- color by Sz: blue (up) -> white (in-plane) -> pink (down)
+  function col(mz, a){
+    const t=(1-mz)/2; // 0 up, 1 down
+    let r,g,b;
+    if(t<.5){const k=t*2; r=124+(232-124)*k; g=196+(235-196)*k; b=255+(243-255)*k;}
+    else{const k=(t-.5)*2; r=232+(255-232)*k; g=235+(143-235)*k; b=243+(163-243)*k;}
+    return `rgba(${r|0},${g|0},${b|0},${a})`;
+  }
+
+  // ---------- spin field with skyrmions
+  function spinField(canvas, opts){
+    const ctx=canvas.getContext('2d');
+    let W,H,dpr,step=opts.step;
+    const sk=[]; // skyrmions {x,y,vx,vy,R}
+    const mouse={x:-999,y:-999,on:false};
+    function resize(){
+      dpr=Math.min(devicePixelRatio||1,2);
+      W=canvas.clientWidth;H=canvas.clientHeight;
+      canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+      step=W<600?opts.step*0.8:opts.step;
+      if(!sk.length){
+        for(let i=0;i<opts.n;i++){
+          sk.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,R:opts.R*(0.75+Math.random()*.5)});
+        }
+      }
+    }
+    function frame(t){
+      ctx.clearRect(0,0,W,H);
+      for(const s of sk){
+        s.x+=s.vx;s.y+=s.vy;
+        if(s.x<-s.R)s.x=W+s.R; if(s.x>W+s.R)s.x=-s.R;
+        if(s.y<-s.R)s.y=H+s.R; if(s.y>H+s.R)s.y=-s.R;
+      }
+      const all = mouse.on && opts.mouse ? sk.concat([{x:mouse.x,y:mouse.y,R:opts.R*1.35,m:1}]) : sk;
+      const phase=t*0.0004;
+      const L=step*0.38;
+      for(let y=step/2;y<H;y+=step){
+        for(let x=step/2;x<W;x+=step){
+          let theta=0,phi=0,best=1e9;
+          for(const s of all){
+            const dx=x-s.x,dy=y-s.y,r=Math.hypot(dx,dy);
+            if(r<s.R && r/s.R<best){best=r/s.R;
+              theta=Math.PI*(1-r/s.R);          // pi at center (down), 0 at edge (up)
+              phi=Math.atan2(dy,dx)+(opts.bloch?Math.PI/2:0)+(s.m?phase*4:0);
+            }
+          }
+          // gentle background wave
+          if(best>1){theta=0.18*Math.sin(x*0.012+y*0.009+phase*3);phi=x*0.01+phase;}
+          const mx=Math.sin(theta)*Math.cos(phi), my=Math.sin(theta)*Math.sin(phi), mz=Math.cos(theta);
+          const inpl=Math.hypot(mx,my);
+          const a = best>1 ? opts.bgAlpha : 0.55+0.45*Math.sin(theta);
+          ctx.strokeStyle=col(mz,a); ctx.fillStyle=col(mz,a);
+          if(inpl<0.08){ // out of plane -> dot
+            ctx.beginPath();ctx.arc(x,y,1.3,0,7);ctx.fill();continue;
+          }
+          const ex=mx*L, ey=my*L;
+          ctx.lineWidth=1.3;
+          ctx.beginPath();ctx.moveTo(x-ex,y-ey);ctx.lineTo(x+ex,y+ey);ctx.stroke();
+          const ang=Math.atan2(ey,ex),h=3.2*inpl+1;
+          ctx.beginPath();ctx.moveTo(x+ex,y+ey);
+          ctx.lineTo(x+ex-h*Math.cos(ang-0.5),y+ey-h*Math.sin(ang-0.5));
+          ctx.lineTo(x+ex-h*Math.cos(ang+0.5),y+ey-h*Math.sin(ang+0.5));ctx.fill();
+        }
+      }
+      if(!reduce) requestAnimationFrame(frame);
+    }
+    addEventListener('resize',resize);
+    if(opts.mouse){
+      const host=canvas.parentElement;
+      host.addEventListener('pointermove',e=>{const b=canvas.getBoundingClientRect();mouse.x=e.clientX-b.left;mouse.y=e.clientY-b.top;mouse.on=true;});
+      host.addEventListener('pointerleave',()=>mouse.on=false);
+    }
+    resize(); requestAnimationFrame(frame);
+  }
+
+  spinField(document.getElementById('spins'),{step:30,n:4,R:120,mouse:true,bloch:true,bgAlpha:.22});
+
+  // featured: a small triangular-ish skyrmion lattice
+  (function(){
+    const c=document.getElementById('lattice');
+    const ctx=c.getContext('2d');let W,H;
+    function rs(){const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;ctx.setTransform(d,0,0,d,0,0);}
+    function draw(t){
+      ctx.clearRect(0,0,W,H);
+      const a=110, R=a*0.55, step=14, ph=t*0.0005;
+      const centers=[];
+      for(let j=-1;j<H/(a*0.866)+2;j++)for(let i=-1;i<W/a+2;i++)
+        centers.push({x:i*a+(j%2?a/2:0)+((ph*20)%a),y:j*a*0.866});
+      for(let y=step/2;y<H;y+=step)for(let x=step/2;x<W;x+=step){
+        let best=1e9,b=null;
+        for(const s of centers){const r=Math.hypot(x-s.x,y-s.y);if(r<best){best=r;b=s;}}
+        const r=best, th=r<R?Math.PI*(1-r/R):0, phi=Math.atan2(y-b.y,x-b.x);
+        const mx=Math.sin(th)*Math.cos(phi),my=Math.sin(th)*Math.sin(phi),mz=Math.cos(th);
+        ctx.strokeStyle=col(mz,.9);ctx.fillStyle=col(mz,.9);
+        const L=step*0.4;
+        if(Math.hypot(mx,my)<0.1){ctx.beginPath();ctx.arc(x,y,1.2,0,7);ctx.fill();continue;}
+        ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x-mx*L,y-my*L);ctx.lineTo(x+mx*L,y+my*L);ctx.stroke();
+      }
+      if(!reduce) requestAnimationFrame(draw);
+    }
+    addEventListener('resize',rs);rs();requestAnimationFrame(draw);
+  })();
+
+  // nav
+  const nav=document.getElementById('nav');
+  addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>30),{passive:true});
+  const links=document.getElementById('links');
+  document.getElementById('burger').onclick=()=>links.classList.toggle('open');
+  links.querySelectorAll('a').forEach(a=>a.onclick=()=>links.classList.remove('open'));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // card glow
+  document.querySelectorAll('.card').forEach(c=>c.addEventListener('pointermove',e=>{
+    const b=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-b.left)+'px');c.style.setProperty('--my',(e.clientY-b.top)+'px');}));
+
+  // copy email
+  document.getElementById('copy').onclick=async e=>{
+    try{await navigator.clipboard.writeText('rosales@fisica.unlp.edu.ar');e.target.textContent='copied ✓';}
+    catch(_){e.target.textContent='rosales@fisica.unlp.edu.ar';}
+    setTimeout(()=>e.target.textContent='copy email',2000);
+  };
+  document.getElementById('y').textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
