@@ -82,5 +82,5 @@ Next (agreed with Diego):
 2. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
 3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
 4. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
-5. **Teaching** material migrated from WordPress (Física I).
+5. **Teaching** material migrated from WordPress (Classical Mechanics and Thermodynamics, ex "Física I").
 6. Optional ES/EN language toggle.
