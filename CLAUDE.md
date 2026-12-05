@@ -74,13 +74,13 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 
 Done:
 - Light/dark theme toggle (Dec 2026).
+- Google Scholar (user=PQCpApUAAAAJ) and ORCID (0000-0002-4635-0255) in PROFILES and in the schema.org data.
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
 Next (agreed with Diego):
-1. Add **Google Scholar** and **ORCID** URLs to `PROFILES` in `assets/common.js` (waiting for Diego's links).
-2. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
-3. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
-4. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
-5. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
-6. **Teaching** material migrated from WordPress (Física I).
-7. Optional ES/EN language toggle.
+1. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
+2. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
+3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
+4. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
+5. **Teaching** material migrated from WordPress (Física I).
+6. Optional ES/EN language toggle.
