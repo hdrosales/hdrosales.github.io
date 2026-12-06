@@ -46,7 +46,7 @@ No build step, no framework: plain HTML/CSS/JS served as-is. Fonts from `cdn.jsd
 
 - arXiv queries: `au:Rosales_H AND cat:cond-mat*` and `au:Rosales_H AND cat:physics*`, kept only if an author matches `H. D. Rosales | H. Diego Rosales | Héctor Diego Rosales | Diego Rosales`. `1803.10989` (another Rosales) is excluded.
 - The script never overwrites good data if arXiv fails or returns < 10 papers.
-- Topic tags are assigned by keyword regexes (`TAGS` in the script): Skyrmions, Spin liquids, Frustrated magnetism, Topology & transport, Low-dimensional systems, Magnetoelastic & phonons, Machine learning, Statistical physics. The home-page research cards link to `publications.html?tag=...` — keep tag names in sync.
+- Topic tags are assigned by keyword regexes (`TAGS` in the script): Skyrmions, Spin liquids, Frustrated magnetism, Topology & transport, Low-dimensional systems, Magnetoelastic & phonons, Statistical physics. (No "Machine learning" tag: Diego asked not to present ML as a research line.) The home-page research cards link to `publications.html?tag=...` — keep tag names in sync.
 - To add a journal ref/DOI/PDF: edit `data/extra.json` (key = arXiv id) then run the script (`python3 scripts/update_publications.py`) and commit the regenerated JSON.
 - As of 2026-12-05: 45 papers (2007–2026), 40 from arXiv + 5 manual.
 - Copyright: arXiv versions are always fine to link. Some publishers (e.g. Nature) do not allow the final published PDF on personal sites — flag this before adding new published PDFs.

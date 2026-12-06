@@ -28,7 +28,6 @@ TAGS = [
     ("Topology & transport", r"topolog|chern|hall effect|itinerant|magnon"),
     ("Low-dimensional systems", r"\bchains?\b|ladder|spin tube|one-dimensional"),
     ("Magnetoelastic & phonons", r"phonon|magnetoelastic|elastic|strain|peierls"),
-    ("Machine learning", r"machine learning|neural"),
     ("Statistical physics", r"kawasaki|phase ordering|reconstituting|coarsening"),
 ]
 
