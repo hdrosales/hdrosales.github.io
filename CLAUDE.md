@@ -79,7 +79,7 @@ Done:
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
 Next (agreed with Diego):
-1. HTTPS: GitHub certificate issued 2026-12-05 (after Remove/re-add of the custom domain un-stuck the DNS check). Diego must tick **Enforce HTTPS** in Settings → Pages once enabled. Search Console: submit `sitemap.xml` and request indexing of the home page (URL Inspection) if not done yet.
+1. HTTPS: GitHub certificate issued 2026-12-05 (after Remove/re-add of the custom domain un-stuck the DNS check). Diego must tick **Enforce HTTPS** in Settings → Pages once enabled. Search Console: sitemap submitted 2026-12-05 (Success, 3 pages). Pending: request indexing of the home page (URL Inspection).
 2. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
 3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
 4. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
