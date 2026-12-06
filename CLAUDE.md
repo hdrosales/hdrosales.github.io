@@ -25,9 +25,10 @@ The old WordPress site **must not be deleted**: the published-version PDFs are h
 ## Repository layout
 
 ```
-index.html              Home: hero (animated spins), about, research cards, latest 5 papers + stats, teaching, opportunities, contact
+index.html              Home: hero (animated spins), about (portrait photo), research cards, latest 5 papers + stats, teaching, opportunities, contact
 publications.html       All papers: search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
 simulations.html        Live heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet (64×64, Bloch DMI), topological charge Q
+assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
 assets/common.js        Shared JS: PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
                         publication rendering (pubHTML, authorsHTML, bibtex, tex clean-up), bindPubList
@@ -75,6 +76,7 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 
 Done:
 - Light/dark theme toggle (Dec 2026).
+- Portrait photo in the About section (Dec 2026).
 - Google Scholar (user=PQCpApUAAAAJ) and ORCID (0000-0002-4635-0255) in PROFILES and in the schema.org data.
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
