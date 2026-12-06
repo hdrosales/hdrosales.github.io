@@ -142,6 +142,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
       <button class="chip" data-p="scatter">Scattering on a defect</button>
       <button class="chip" data-p="pin">Pinning</button>
       <button class="chip" data-p="kill">Too much current</button>
+      <button class="chip" data-p="fountain">Skyrmion fountain</button>
     </div>
     <div class="rgrid">
       <div class="ctl"><label for="ru">Current u <output id="vru"></output></label>
@@ -169,6 +170,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
   <p>Here every spin follows the <strong>Landau–Lifshitz–Gilbert equation</strong> with the <strong>Zhang–Li spin-transfer torques</strong>: it precesses around its local field <strong>h</strong><sub>eff</sub> (exchange + Dzyaloshinskii–Moriya + Zeeman), relaxes with the damping α, and is dragged by the current through the adiabatic term and the non-adiabatic term β. The equation is integrated with a Heun scheme on a strip that is periodic along the track and has open edges.</p>
   <div class="eq">G × (v − u) + 𝒟 (β u − α v) = 0</div>
   <p>Treating the skyrmion as a rigid particle gives the <strong>Thiele equation</strong>. The gyrovector G = 4πQ ẑ comes from topology: it acts like a Magnus force and pushes a moving skyrmion sideways. Only when β = α does the skyrmion follow the current exactly (v = u); otherwise it moves at the <strong>skyrmion Hall angle</strong>, a key obstacle for racetrack memories, since it drives the skyrmion towards the edge where it can be destroyed. Defects add a potential landscape: a repulsive one scatters the skyrmion, an attractive one can pin it.</p>
+  <p><strong>A skyrmion fountain.</strong> Make the defect strongly attractive (ΔB ≲ −0.3, so the local field points down) and push hard (try the <em>Skyrmion fountain</em> preset: u ≈ 0.2, α ≈ 0.2, β = 0.1). The reversed domain anchored at the defect is stretched by the current until it pinches off a skyrmion, then regrows and releases the next one: a steady source of skyrmions driven by a plain DC current. With a very negative ΔB the defect region flips on its own after a few seconds (the uniform state there becomes unstable, and the instability grows from tiny numerical fluctuations); making ΔB positive switches the source off. The same mechanism — spin-transfer torque acting on a locally engineered magnetic inhomogeneity — was proposed for producing skyrmions on demand by <a href="https://doi.org/10.1088/1367-2630/aa8569" target="_blank" rel="noopener" style="color:var(--accent)">Everschor-Sitte <i>et al.</i>, New J. Phys. 19, 092001 (2017)</a>. Here, pinching off happens on a lattice, where the topological charge can change in discrete jumps.</p>
 </section>
 
 <footer>
@@ -348,7 +350,7 @@ function charge(){let q=0;const tri=(a,b,c)=>{const t=sx[a]*(sy[b]*sz[c]-sz[b]*s
 // ---- state: trail and velocity ----
 let trail=[],last=null,vx=0,vy=0,lost=false,Qnow=-1;
 function resetSky(){polarize();stamp(20,NY/2,6);const keep={a:P.alpha,b:P.beta,u:P.u};Object.assign(P,{alpha:1,beta:1,u:0});for(let i=0;i<400;i++)step();
-  Object.assign(P,{alpha:keep.a,beta:keep.b,u:keep.u});trail=[];last=null;vx=vy=0;lost=false;$('rMsg').hidden=true;}
+  Object.assign(P,{alpha:keep.a,beta:keep.b,u:keep.u});trail=[];last=null;vx=vy=0;lost=false;Qnow=-1;$('rMsg').hidden=true;}
 
 // ---- drawing ----
 const cv=$('track'),ctx=cv.getContext('2d'),off=document.createElement('canvas');off.width=NX;off.height=NY;
@@ -401,6 +403,7 @@ const presets={
   scatter:()=>{Object.assign(P,{u:.12,alpha:.3,beta:.3,imp:{x:46,y:NY/2+2,r:3},impDB:.6});resetSky();},
   pin:()=>{Object.assign(P,{u:.05,alpha:.3,beta:.3,imp:{x:44,y:NY/2,r:3},impDB:-.35});resetSky();},
   kill:()=>{Object.assign(P,{u:.2,alpha:.3,beta:0,imp:null});resetSky();},
+  fountain:()=>{Object.assign(P,{u:.205,alpha:.21,beta:.1,imp:{x:50,y:22,r:3},impDB:-.3});resetSky();},
 };
 $('rPresets').onclick=e=>{const b=e.target.closest('button');if(!b)return;presets[b.dataset.p]();syncUI();};
 
@@ -410,14 +413,18 @@ let frame=0,acc={x:0,y:0,t:0};
 function loop(){
   if(P.run&&visible){
     const t0=performance.now();let n=0;while(n<24&&performance.now()-t0<14){step();n++;}
-    const c=center();
+    const multi=Math.round(Math.abs(Qnow))>1;   // centre of mass is meaningless with several skyrmions
+    const c=multi?null:center();
     if(c){if(last){let dx=c.x-last.x;dx-=NX*Math.round(dx/NX);acc.x+=dx;acc.y+=c.y-last.y;acc.t+=n*P.dt;}last=c;
       if(!trail.length||Math.hypot(c.x-trail[trail.length-1].x,c.y-trail[trail.length-1].y)>.4){trail.push(c);if(trail.length>900)trail.shift();}}
+    else last=null;
     if(acc.t>=4){const k=.35;vx+=k*(acc.x/acc.t-vx);vy+=k*(acc.y/acc.t-vy);acc={x:0,y:0,t:0};}
-    if(++frame%10===0){Qnow=charge();
-      $('rVx').textContent=vx.toFixed(3);$('rVy').textContent=vy.toFixed(3);
-      $('rTh').textContent=Math.hypot(vx,vy)>.004?(Math.atan2(vy,vx)*180/Math.PI).toFixed(1)+'°':'—';
-      $('rQ').textContent=Qnow.toFixed(2);
+    if(++frame%10===0){Qnow=charge();const nS=Math.round(Math.abs(Qnow));
+      if(nS>1){$('rVx').textContent='—';$('rVy').textContent='—';$('rTh').textContent='—';
+        $('rQ').textContent=`${Qnow.toFixed(2)} · ${nS} skyrmions`;}
+      else{$('rVx').textContent=vx.toFixed(3);$('rVy').textContent=vy.toFixed(3);
+        $('rTh').textContent=Math.hypot(vx,vy)>.004?(Math.atan2(vy,vx)*180/Math.PI).toFixed(1)+'°':'—';
+        $('rQ').textContent=Qnow.toFixed(2);}
       if(!lost&&Math.abs(Qnow)<.5){lost=true;$('rMsg').hidden=false;}}
     draw();
   }

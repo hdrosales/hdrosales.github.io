@@ -31,7 +31,9 @@ simulations.html        Two live simulations (inline JS): (1) #mc heat-bath + ov
                         (64×64, Bloch DMI, J=1), topological charge Q; (2) #racetrack LLG + Zhang–Li STT (u, α, β) on a 120×36 strip
                         (periodic in x, open in y; D=0.5, B=0.2, Heun dt=0.04), skyrmion Hall angle, impurity = extra field ΔB on a
                         disk (click to place). Presets tuned and verified: β=α straight; β=0.1<α=0.3, u=0.1 deflects then glides at
-                        the edge; repulsive defect scatters; attractive (ΔB=−0.35, u=0.05) pins; u=0.2, β=0 annihilates at the edge.
+                        the edge; repulsive defect scatters; attractive (ΔB=−0.35, u=0.05) pins; u=0.2, β=0 annihilates at the edge; "Skyrmion fountain" (found by Diego: u=0.205, α=0.21,
+                        β=0.1, ΔB=−0.3 at (50,22)) — pinned reversed domain pinches off skyrmions continuously (cf. Everschor-Sitte
+                        et al., NJP 19, 092001 (2017)). With several skyrmions (|Q|>1) velocity/Hall readouts show "—" and Q shows the count.
                         On screens < 600 px the racetrack shows a 60-column window that follows the skyrmion.
 assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
