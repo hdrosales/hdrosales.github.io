@@ -58,6 +58,7 @@ No build step, no framework: plain HTML/CSS/JS served as-is. Fonts from `cdn.jsd
 - Spin colour map everywhere: blue (Sz=+1) → white (in-plane) → pink (Sz=−1) via `spinColor()`.
 - Serif display headings (Fraunces), Inter body, mono labels. Reveal-on-scroll with `.rv` (+ `.d1…d4` delays); call `revealAll(container)` after injecting HTML.
 - Must work at 390 px wide with no horizontal scroll; respect `prefers-reduced-motion`; buttons ≥ 40–44 px tall.
+- Methods Diego uses (Research → Toolbox on the home page): Monte Carlo, Wang–Landau, LLG spin dynamics, energy minimization, exact diagonalization, linear spin-wave theory, Schwinger bosons, mean-field theory, itinerant-electron/tight-binding models. **Not** machine learning.
 - Never invent achievements, citations, metrics or testimonials. Stats on the home page are computed from publications.json.
 
 ## How to test before pushing

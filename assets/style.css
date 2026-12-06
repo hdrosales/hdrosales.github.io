@@ -95,6 +95,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);l
 .tag{display:inline-block;width:fit-content;font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;margin-bottom:14px;background:rgba(124,196,255,.12);color:var(--accent)}
 .tag.n{background:rgba(255,210,122,.14);color:var(--gold)}
 
+/* methods toolbox */
+.toolbox{margin-top:44px;padding-top:28px;border-top:1px solid var(--line)}
+.methods{list-style:none;display:flex;flex-wrap:wrap;gap:10px}
+.methods li{font-size:.9rem;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--text);transition:border-color .2s}
+.methods li:hover{border-color:var(--accent)}
+.methods li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:9px;vertical-align:1px;background:linear-gradient(135deg,var(--accent),var(--accent2))}
+
 /* stats */
 .stats{display:flex;flex-wrap:wrap;gap:34px;margin:6px 0 40px}
 .stat b{display:block;font-family:var(--serif);font-size:2.4rem;font-weight:400;color:var(--text);line-height:1}
