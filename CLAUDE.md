@@ -17,6 +17,7 @@ Context and working rules for Claude when working on this repository (Claude Pro
 | Domain | `diegorosales.ar`, registered at **NIC Argentina** (nic.ar, Diego's Clave Fiscal) | Annual renewal at nic.ar — remind him it must be renewed each year |
 | DNS | **Cloudflare** (free plan), nameservers `dee.ns.cloudflare.com`, `phil.ns.cloudflare.com` delegated in NIC.ar | 4 A records `@` → 185.199.108.153 / .109 / .110 / .111 and CNAME `www` → `hdrosales.github.io`. **All must stay "DNS only" (grey cloud)**, never proxied, or GitHub's HTTPS certificate breaks |
 | Custom domain file | `CNAME` contains `diegorosales.ar` | Do not delete or edit |
+| Google Search Console | Domain property `diegorosales.ar`, verified 2026-12-05 via Cloudflare (Google added a TXT `google-site-verification=…` record) | **Never delete that TXT record** or verification is lost |
 | Push access | Claude GitHub App installed on the `hdrosales` account | Claude can clone and push directly to `main` |
 
 The old WordPress site **must not be deleted**: the published-version PDFs are hosted there and linked from `data/extra.json`. Plan: put a "moved to diegorosales.ar" banner on it (free; the automatic WordPress.com redirect is a paid upgrade).
@@ -78,7 +79,7 @@ Done:
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
 Next (agreed with Diego):
-1. Once https://diegorosales.ar serves over HTTPS: enable "Enforce HTTPS" in GitHub Pages; register **Google Search Console** (domain property, verify with a TXT record in Cloudflare) and submit the sitemap.
+1. HTTPS: GitHub certificate issued 2026-12-05 (after Remove/re-add of the custom domain un-stuck the DNS check). Diego must tick **Enforce HTTPS** in Settings → Pages once enabled. Search Console: submit `sitemap.xml` and request indexing of the home page (URL Inspection) if not done yet.
 2. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
 3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
 4. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
