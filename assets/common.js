@@ -4,6 +4,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---- Profiles: add Google Scholar / ORCID urls here and they appear everywhere ---- */
 const PROFILES = [
+  {name:'Email', url:'./#contact', same:true,
+   icon:'<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 7 9 6 9-6" fill="none" stroke="currentColor" stroke-width="2"/>'},
   {name:'arXiv', url:'https://arxiv.org/search/?query=Rosales%2C+H+D&searchtype=author&order=-announced_date_first',
    icon:'<path d="M4 20 12 4l8 16M7.5 13h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'},
   {name:'Google Scholar', url:'https://scholar.google.com/citations?user=PQCpApUAAAAJ',
@@ -19,7 +21,7 @@ const PROFILES = [
 ];
 document.querySelectorAll('[data-profiles]').forEach(el=>{
   el.innerHTML = PROFILES.filter(p=>p.url).map(p=>
-    `<a href="${p.url}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>${p.name}</a>`).join('');
+    `<a href="${p.url}"${p.same?'':' target="_blank" rel="noopener"'}><svg viewBox="0 0 24 24" aria-hidden="true">${p.icon}</svg>${p.name}</a>`).join('');
 });
 
 /* ---- nav ---- */
@@ -54,7 +56,11 @@ window.copyText=async(txt,msg)=>{
   catch(_){const t=document.createElement('textarea');t.value=txt;document.body.appendChild(t);t.select();
     try{document.execCommand('copy');notify(msg||'Copied ✓');}catch(e){notify('Could not copy');} t.remove();}
 };
-document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'Email copied ✓')));
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy,'Copied ✓')));
+/* email: kept base64-encoded in the HTML so address harvesters do not find it; decoded only on click */
+const dec=e=>{try{return atob(e);}catch(_){return '';}};
+document.querySelectorAll('[data-mail],a[data-e]').forEach(el=>el.addEventListener('click',ev=>{ev.preventDefault();const a=dec(el.dataset.mail||el.dataset.e);if(a)location.href='mailto:'+a;}));
+document.querySelectorAll('[data-copymail]').forEach(b=>b.addEventListener('click',()=>{const a=dec(b.dataset.copymail);copyText(a,'Address copied: '+a);}));
 document.querySelectorAll('.js-year').forEach(e=>e.textContent=new Date().getFullYear());
 
 /* ---- spin colour: up → in-plane → down. Dark theme: blue → white → pink; light theme: blue → grey → rose ---- */

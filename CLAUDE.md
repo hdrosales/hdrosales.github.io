@@ -5,7 +5,7 @@ Context and working rules for Claude when working on this repository (Claude Pro
 ## Who and what
 
 - **Owner:** Prof. Dr. Héctor Diego Rosales ("Diego"; publishes as *H. D. Rosales* / *H. Diego Rosales*). Researcher at CONICET (IFLySiB) and Professor at the Facultad de Ingeniería, UNLP, La Plata, Argentina. Theoretical condensed matter physics: magnetic skyrmions, spin liquids, frustrated magnetism, Monte Carlo simulations.
-- **Contact on site:** rosales@fisica.unlp.edu.ar
+- **Contact on site:** rosales [at] fisica.unlp.edu.ar — **never write the address in plain text anywhere in the repo** (it is public). On the site it is stored base64-encoded in `data-e` / `data-mail` / `data-copymail` attributes and decoded by `common.js` only on click; shown on screen as "rosales [at] fisica.unlp.edu.ar". An "Email" chip in PROFILES links to `./#contact`; every footer has a Contact link.
 - **This repo** is his personal academic website, replacing the old one at https://diegorosalesphys.wordpress.com/.
 - **Talk to Diego in Spanish (rioplatense, "vos")**, short and step by step. He often works from his phone and sends screenshots; when he must click something, say exactly which button. The **site content is in English** (international audience) unless he asks otherwise.
 

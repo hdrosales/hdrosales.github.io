@@ -24,7 +24,7 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Héctor Diego Rosales","alternateName":["H. D. Rosales","H. Diego Rosales","Diego Rosales"],
- "url":"https://diegorosales.ar/","image":"https://diegorosales.ar/assets/img/diego-800.jpg","email":"mailto:rosales@fisica.unlp.edu.ar","jobTitle":"Researcher (CONICET) and Professor (UNLP)",
+ "url":"https://diegorosales.ar/","image":"https://diegorosales.ar/assets/img/diego-800.jpg","jobTitle":"Researcher (CONICET) and Professor (UNLP)",
  "affiliation":[{"@type":"Organization","name":"CONICET"},{"@type":"Organization","name":"Instituto de Física de Líquidos y Sistemas Biológicos (IFLySiB)"},{"@type":"CollegeOrUniversity","name":"Universidad Nacional de La Plata"}],
  "knowsAbout":["Magnetic skyrmions","Spin liquids","Frustrated magnetism","Condensed matter physics","Monte Carlo simulations"],
  "address":{"@type":"PostalAddress","addressLocality":"La Plata","addressRegion":"Buenos Aires","addressCountry":"AR"},
@@ -189,14 +189,17 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
 <section class="blk contact" id="contact">
   <div class="label rv">Contact</div>
   <h2 class="rv d1">Let's talk physics.</h2>
-  <a class="mail rv d2" href="mailto:rosales@fisica.unlp.edu.ar">rosales@fisica.unlp.edu.ar</a>
-  <button class="copy rv d3" data-copy="rosales@fisica.unlp.edu.ar">copy email</button>
+  <a class="mail rv d2" href="#contact" data-e="cm9zYWxlc0BmaXNpY2EudW5scC5lZHUuYXI=" aria-label="Send an email">rosales <span class="at">[at]</span> fisica.unlp.edu.ar</a>
+  <div class="mailacts rv d3">
+    <button class="btn primary" data-mail="cm9zYWxlc0BmaXNpY2EudW5scC5lZHUuYXI=">Send an email</button>
+    <button class="btn ghost" data-copymail="cm9zYWxlc0BmaXNpY2EudW5scC5lZHUuYXI=">Copy address</button>
+  </div>
   <p class="addr rv d3">IFLySiB (CONICET–UNLP) · La Plata, Buenos Aires, Argentina</p>
 </section>
 
 <footer>
   <span>© <span class="js-year"></span> H. Diego Rosales</span>
-  <span><a href="publications.html">Publications</a><a href="simulations.html">Simulations</a><a href="#top">Back to top ↑</a></span>
+  <span><a href="publications.html">Publications</a><a href="simulations.html">Simulations</a><a href="#contact">Contact</a><a href="#top">Back to top ↑</a></span>
 </footer>
 
 <script src="assets/common.js"></script>
