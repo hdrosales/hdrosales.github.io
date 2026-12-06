@@ -49,6 +49,13 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
   .legend .trail{width:22px;height:3px;border-radius:2px;background:var(--gold)}
   .legend .impk{width:12px;height:12px;border-radius:50%;border:2px dashed var(--text);background:none}
   @media(max-width:700px){.readout.r4{grid-template-columns:repeat(2,minmax(0,1fr))}.rgrid{grid-template-columns:1fr}}
+  .kgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+  .kpanel{position:relative;aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#0e1220}
+  .kpanel canvas{position:absolute;inset:0;width:100%;height:100%}
+  .kpanel .cap{position:absolute;left:10px;top:8px;font-family:var(--mono);font-size:.72rem;color:#e8ebf3;background:rgba(11,13,20,.55);padding:3px 8px;border-radius:6px}
+  .kbar{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.8rem;margin-top:10px;flex-wrap:wrap}
+  .kbar i{display:inline-block;width:130px;height:10px;border-radius:5px;background:linear-gradient(90deg,#000004,#3b0f70,#8c2981,#de4968,#fe9f6d,#fcfdbf)}
+  @media(max-width:700px){.kgrid{grid-template-columns:1fr}}
   @media(max-width:900px){.lab{grid-template-columns:1fr}}
 </style>
 </head>
@@ -69,8 +76,8 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
 <div class="page-head">
   <div class="label">Simulations</div>
   <h2>Skyrmions you can play with</h2>
-  <p class="intro" style="margin-bottom:18px">Two real simulations of a chiral magnet, running live in your browser. First grow skyrmions with Monte Carlo; then push one along a racetrack with an electric current and watch it drift sideways and bounce off defects.</p>
-  <div class="presets"><a class="chip" href="#mc">1 · Equilibrium: Monte Carlo</a><a class="chip" href="#racetrack">2 · Dynamics: skyrmion racetrack</a></div>
+  <p class="intro" style="margin-bottom:18px">Three real simulations running live in your browser. Grow skyrmions with Monte Carlo; push one along a racetrack with an electric current and watch it drift sideways and bounce off defects; then cool a frustrated kagome magnet into a classical spin liquid and see its fingerprint, the pinch points.</p>
+  <div class="presets"><a class="chip" href="#mc">1 · Equilibrium: Monte Carlo</a><a class="chip" href="#racetrack">2 · Dynamics: skyrmion racetrack</a><a class="chip" href="#kagome">3 · Spin liquid: pinch points</a></div>
 </div>
 
 <section class="blk" id="mc" style="padding-top:30px">
@@ -171,6 +178,51 @@ try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(match
   <div class="eq">G × (v − u) + 𝒟 (β u − α v) = 0</div>
   <p>Treating the skyrmion as a rigid particle gives the <strong>Thiele equation</strong>. The gyrovector G = 4πQ ẑ comes from topology: it acts like a Magnus force and pushes a moving skyrmion sideways. Only when β = α does the skyrmion follow the current exactly (v = u); otherwise it moves at the <strong>skyrmion Hall angle</strong>, a key obstacle for racetrack memories, since it drives the skyrmion towards the edge where it can be destroyed. Defects add a potential landscape: a repulsive one scatters the skyrmion, an attractive one can pin it.</p>
   <p><strong>A skyrmion fountain.</strong> Make the defect strongly attractive (ΔB ≲ −0.3, so the local field points down) and push hard (try the <em>Skyrmion fountain</em> preset: u ≈ 0.2, α ≈ 0.2, β = 0.1). The reversed domain anchored at the defect is stretched by the current until it pinches off a skyrmion, then regrows and releases the next one: a steady source of skyrmions driven by a plain DC current. With a very negative ΔB the defect region flips on its own after a few seconds (the uniform state there becomes unstable, and the instability grows from tiny numerical fluctuations); making ΔB positive switches the source off. The same mechanism — spin-transfer torque acting on a locally engineered magnetic inhomogeneity — was proposed for producing skyrmions on demand by <a href="https://doi.org/10.1088/1367-2630/aa8569" target="_blank" rel="noopener" style="color:var(--accent)">Everschor-Sitte <i>et al.</i>, New J. Phys. 19, 092001 (2017)</a>. Here, pinching off happens on a lattice, where the topological charge can change in discrete jumps.</p>
+</section>
+
+<section class="blk" id="kagome" style="padding-top:40px">
+  <div class="label">3 · Spin liquid</div>
+  <h2>Pinch points in a kagome antiferromagnet</h2>
+  <p class="intro" style="margin-bottom:26px">Classical Heisenberg spins on the kagome lattice with antiferromagnetic nearest-neighbour exchange cannot order: every triangle only needs its three spins to add up to zero, and there are infinitely many ways to do that. Cool it down and watch the structure factor S(<b>q</b>) — what a neutron-scattering experiment would measure — develop sharp <strong style="color:var(--text);font-weight:500">bow-tie pinch points</strong>. Then switch on a second-neighbour coupling J₂ and see them collapse into <strong style="color:var(--text);font-weight:500">Bragg peaks</strong> as the system orders.</p>
+  <div class="kgrid">
+    <div class="kpanel"><canvas id="kq" aria-label="Spin structure factor"></canvas><span class="cap" id="kCap">S(q) · Monte Carlo average</span></div>
+    <div class="kpanel"><canvas id="kr" aria-label="Kagome spin configuration"></canvas><span class="cap">real space · spins</span></div>
+  </div>
+  <div class="kbar"><span>S(q): low</span><i></i><span>high</span><span style="margin-left:auto" id="kInfo">L = 30 · 2700 spins · periodic</span></div>
+  <div class="readout r4">
+    <div><b id="kE">0</b><span>energy per spin (J₁)</span></div>
+    <div><b id="kM">0</b><span>triangle sum ⟨|S₁+S₂+S₃|²⟩</span></div>
+    <div><b id="kN">0</b><span>samples in the average</span></div>
+    <div><b id="kSw">0</b><span>Monte Carlo sweeps</span></div>
+  </div>
+  <div class="panel" style="margin-top:18px">
+    <div class="presets" id="kPresets">
+      <button class="chip" data-p="para">Paramagnet (high T)</button>
+      <button class="chip" data-p="coul">Spin liquid: pinch points</button>
+      <button class="chip" data-p="q0">J₂ &lt; 0 → q = 0 order</button>
+      <button class="chip" data-p="r3">J₂ &gt; 0 → √3×√3 order</button>
+    </div>
+    <div class="rgrid">
+      <div class="ctl"><label for="kT">Temperature T <output id="vkT"></output></label>
+        <input type="range" id="kT" min="-2.7" max="0.3" step="0.01"><small>Logarithmic slider, T from 0.002 to 2 (units of J₁).</small></div>
+      <div class="ctl"><label for="kJ2">Second-neighbour J₂ <output id="vkJ2"></output></label>
+        <input type="range" id="kJ2" min="-0.2" max="0.2" step="0.005"><small>Small perturbation that lifts the degeneracy and selects an ordered state.</small></div>
+    </div>
+    <div class="acts">
+      <button class="btn primary" id="kAvg">Restart average</button>
+      <button class="btn ghost" id="kRun">Pause</button>
+      <button class="btn ghost" id="kRand">Randomize spins</button>
+      <button class="btn ghost" id="kTh">Compare with T → 0 theory</button>
+    </div>
+  </div>
+</section>
+
+<section class="blk explain" style="padding-top:10px">
+  <div class="label">What is going on</div>
+  <h2>Emergent electrostatics</h2>
+  <div class="eq">H = J₁ Σ<sub>⟨ij⟩</sub> S<sub>i</sub>·S<sub>j</sub> + J₂ Σ<sub>⟨⟨ij⟩⟩</sub> S<sub>i</sub>·S<sub>j</sub> = (J₁/2) Σ<sub>△,▽</sub> (S<sub>1</sub>+S<sub>2</sub>+S<sub>3</sub>)² + J₂ Σ<sub>⟨⟨ij⟩⟩</sub> S<sub>i</sub>·S<sub>j</sub> + const</div>
+  <p>With J₂ = 0 the energy only asks every triangle to have <strong>zero total spin</strong>. That local constraint can be read as a divergence-free condition on an emergent "magnetic field", like Gauss's law without charges. Its correlations are dipolar, and in reciprocal space they show up as <strong>pinch points</strong>: bow-tie shaped singularities where the intensity depends on the direction from which you approach the point. They are the hallmark of a <strong>Coulomb phase</strong>, a classical spin liquid, and they sharpen as T → 0 because thermal "charges" (triangles with non-zero spin) become rare.</p>
+  <p>A second-neighbour coupling breaks the huge degeneracy. Ferromagnetic J₂ &lt; 0 selects the <strong>q = 0</strong> state, antiferromagnetic J₂ &gt; 0 the <strong>√3×√3</strong> state: the diffuse bow-ties collapse into Bragg peaks at different positions. Very close to T = 0 even pure J₁ shows a weak tendency towards coplanar order through thermal order-by-disorder, but on this lattice size and timescale the spin-liquid correlations dominate. The simulation uses heat-bath Monte Carlo plus over-relaxation; S(<b>q</b>) is computed with a discrete Fourier transform for each of the three sublattices, averaged over samples and over the twelve symmetry operations of the hexagonal lattice. The <em>T → 0 theory</em> button shows the exact large-N result, where only the flat band of ground states contributes: S(<b>q</b>) ∝ |Σ<sub>s</sub> f<sub>s</sub>(<b>q</b>)|². See <a href="publications.html?tag=Spin%20liquids" style="color:var(--accent)">my papers on spin liquids →</a></p>
 </section>
 
 <footer>
@@ -433,6 +485,147 @@ function loop(){
 addEventListener('resize',()=>{resize();draw();});
 presets.hall();syncUI();resize();draw();requestAnimationFrame(loop);
 window.__race={P,step,center,charge,presets,get v(){return{vx,vy}},get lost(){return lost}};
+}
+</script>
+<script>
+/* ---- Kagome Heisenberg antiferromagnet: heat-bath + over-relaxation MC, S(q) from sublattice DFTs ---- */
+{
+const $=id=>document.getElementById(id);
+const L=30,NC=L*L,N=3*NC,S3=Math.sqrt(3);
+const sx=new Float64Array(N),sy=new Float64Array(N),sz=new Float64Array(N);
+const P={T:.01,J2:0,run:true};
+// geometry: bond length 1, a1=(2,0), a2=(1,√3), sublattice offsets 0, a1/2, a2/2
+const A1=[2,0],A2=[1,S3],D=[[0,0],[1,0],[.5,S3/2]];
+const idx=(s,x,y)=>s+3*(((x%L)+L)%L+L*(((y%L)+L)%L));
+const pos=(s,x,y)=>[x*A1[0]+y*A2[0]+D[s][0],x*A1[1]+y*A2[1]+D[s][1]];
+const nn=[],nnn=[];
+for(let y=0;y<L;y++)for(let x=0;x<L;x++)for(let s=0;s<3;s++){
+  const i=idx(s,x,y),p=pos(s,x,y),a=[],b=[];
+  for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)for(let t=0;t<3;t++){
+    const q=pos(t,x+dx,y+dy),d=Math.hypot(q[0]-p[0],q[1]-p[1]);
+    if(Math.abs(d-1)<1e-6)a.push(idx(t,x+dx,y+dy));else if(Math.abs(d-S3)<1e-6)b.push(idx(t,x+dx,y+dy));}
+  nn[i]=a;nnn[i]=b;}
+// triangles: up (s0,s1,s2 in cell) and down (s0 at (x,y), s1 at (x-1,y), s2 at (x,y-1))
+const tri=[];for(let y=0;y<L;y++)for(let x=0;x<L;x++){tri.push([idx(0,x,y),idx(1,x,y),idx(2,x,y)]);tri.push([idx(0,x,y),idx(1,x-1,y),idx(2,x,y-1)]);}
+
+function randomize(){for(let i=0;i<N;i++){const z=2*Math.random()-1,p=6.283185*Math.random(),r=Math.sqrt(1-z*z);sx[i]=r*Math.cos(p);sy[i]=r*Math.sin(p);sz[i]=z;}}
+let hx=0,hy=0,hz=0;
+function field(i){ // E_i = S_i·(J1 Σnn S + J2 Σnnn S) = −S_i·h
+  let X=0,Y=0,Z=0;for(const j of nn[i]){X+=sx[j];Y+=sy[j];Z+=sz[j];}
+  let x2=0,y2=0,z2=0;if(P.J2)for(const j of nnn[i]){x2+=sx[j];y2+=sy[j];z2+=sz[j];}
+  hx=-(X+P.J2*x2);hy=-(Y+P.J2*y2);hz=-(Z+P.J2*z2);}
+function heatbath(i,T){field(i);const h=Math.hypot(hx,hy,hz);if(h<1e-12)return;const bh=h/T,ex=hx/h,ey=hy/h,ez=hz/h;
+  let c=bh>40?1+Math.log(Math.random()+1e-300)/bh:1+Math.log(1-Math.random()*(1-Math.exp(-2*bh)))/bh;if(c<-1)c=-1;
+  const s=Math.sqrt(Math.max(0,1-c*c)),ph=6.283185*Math.random();let ax=Math.abs(ex)<.9?1:0,ay=ax?0:1;
+  let ux=ay*ez,uy=-ax*ez,uz=ax*ey-ay*ex;const un=Math.hypot(ux,uy,uz);ux/=un;uy/=un;uz/=un;
+  const vx=ey*uz-ez*uy,vy=ez*ux-ex*uz,vz=ex*uy-ey*ux,cp=s*Math.cos(ph),sp=s*Math.sin(ph);
+  sx[i]=c*ex+cp*ux+sp*vx;sy[i]=c*ey+cp*uy+sp*vy;sz[i]=c*ez+cp*uz+sp*vz;}
+function overrelax(i){field(i);const h2=hx*hx+hy*hy+hz*hz;if(h2<1e-12)return;const k=2*(sx[i]*hx+sy[i]*hy+sz[i]*hz)/h2;sx[i]=k*hx-sx[i];sy[i]=k*hy-sy[i];sz[i]=k*hz-sz[i];}
+function sweep(T){for(let n=0;n<N;n++)heatbath((Math.random()*N)|0,T);for(let k=0;k<3;k++)for(let i=0;i<N;i++)overrelax(i);}
+function energy(){let E=0;for(let i=0;i<N;i++){field(i);E+=-.5*(sx[i]*hx+sy[i]*hy+sz[i]*hz);}return E/N;}
+function triSum(){let t=0;for(const [a,b,c] of tri){const X=sx[a]+sx[b]+sx[c],Y=sy[a]+sy[b]+sy[c],Z=sz[a]+sz[b]+sz[c];t+=X*X+Y*Y+Z*Z;}return t/tri.length;}
+
+// ---- structure factor ----
+const R=3*L,M=2*R;                       // extended-zone index range m,n ∈ [−R, R)
+const Ssum=new Float64Array(M*M);let nS=0;
+const cs=new Float64Array(L),sn=new Float64Array(L);for(let k=0;k<L;k++){cs[k]=Math.cos(2*Math.PI*k/L);sn[k]=Math.sin(2*Math.PI*k/L);}
+const ARe=Array.from({length:9},()=>new Float64Array(NC)),AIm=Array.from({length:9},()=>new Float64Array(NC));
+const tRe=new Float64Array(NC),tIm=new Float64Array(NC);
+function dft(comp,s,oRe,oIm){ // A(m,n)=Σ_{x,y} S e^{−2πi(mx+ny)/L}
+  for(let y=0;y<L;y++)for(let m=0;m<L;m++){let re=0,im=0;for(let x=0;x<L;x++){const v=comp[s+3*(x+L*y)],k=(m*x)%L;re+=v*cs[k];im-=v*sn[k];}tRe[m+L*y]=re;tIm[m+L*y]=im;}
+  for(let m=0;m<L;m++)for(let n=0;n<L;n++){let re=0,im=0;for(let y=0;y<L;y++){const k=(n*y)%L,c=cs[k],si=sn[k],a=tRe[m+L*y],b=tIm[m+L*y];re+=a*c+b*si;im+=b*c-a*si;}oRe[m+L*n]=re;oIm[m+L*n]=im;}
+}
+function measure(){
+  const comps=[sx,sy,sz];for(let c=0;c<3;c++)for(let s=0;s<3;s++)dft(comps[c],s,ARe[3*c+s],AIm[3*c+s]);
+  for(let n=-R;n<R;n++)for(let m=-R;m<R;m++){
+    const k=((m%L)+L)%L+L*(((n%L)+L)%L);
+    // phases e^{−i q·δ_s}: q·δ1 = π m/L, q·δ2 = π n/L
+    const p1=Math.PI*m/L,p2=Math.PI*n/L,c1=Math.cos(p1),s1=-Math.sin(p1),c2=Math.cos(p2),s2=-Math.sin(p2);
+    let tot=0;for(let c=0;c<3;c++){const a0r=ARe[3*c][k],a0i=AIm[3*c][k],a1r=ARe[3*c+1][k],a1i=AIm[3*c+1][k],a2r=ARe[3*c+2][k],a2i=AIm[3*c+2][k];
+      const re=a0r+(a1r*c1-a1i*s1)+(a2r*c2-a2i*s2),im=a0i+(a1r*s1+a1i*c1)+(a2r*s2+a2i*c2);tot+=re*re+im*im;}
+    Ssum[(m+R)+M*(n+R)]+=tot/N;}
+  nS++;}
+function resetAvg(){Ssum.fill(0);nS=0;thermLeft=25;}
+
+// ---- drawing ----
+const cq=$('kq'),gq=cq.getContext('2d'),cr=$('kr'),gr=cr.getContext('2d');
+const PX=220,off=document.createElement('canvas');off.width=off.height=PX;const og=off.getContext('2d'),img=og.createImageData(PX,PX);
+const QMAX=2*Math.PI;   // plotted window: qx,qy ∈ [−2π, 2π] (bond length 1)
+const stops=[[0,0,4],[59,15,112],[140,41,129],[222,73,104],[254,159,109],[252,253,191]];
+function cmap(t){t=Math.max(0,Math.min(1,t))*(stops.length-1);const i=Math.min(stops.length-2,Math.floor(t)),f=t-i,a=stops[i],b=stops[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f];}
+function resize(){const d=Math.min(devicePixelRatio||1,2);for(const c of [cq,cr]){c.width=Math.round(c.clientWidth*d);c.height=Math.round(c.clientHeight*d);}}
+// exact T→0 (flat band) structure factor: S(q) ∝ |Σ_s f_s(q)|², f = null vector of Λ(q)+2
+function theory(qx,qy){
+  const c=(dx,dy)=>2*Math.cos(qx*dx+qy*dy);
+  const m01=c(D[1][0]-D[0][0],D[1][1]-D[0][1]),m02=c(D[2][0]-D[0][0],D[2][1]-D[0][1]),m12=c(D[2][0]-D[1][0],D[2][1]-D[1][1]);
+  const r0=[2,m01,m02],r1=[m01,2,m12],r2=[m02,m12,2];
+  const X=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  let f=X(r0,r1);let n=Math.hypot(...f);if(n<1e-6){f=X(r0,r2);n=Math.hypot(...f);}if(n<1e-6){f=X(r1,r2);n=Math.hypot(...f);}if(n<1e-9)return 1;
+  const sm=(f[0]+f[1]+f[2])/n;return sm*sm;}
+const ROT=[];for(let k=0;k<6;k++){const a=k*Math.PI/3,c=Math.cos(a),si=Math.sin(a);ROT.push([c,-si,si,c]);ROT.push([c,si,si,-c]);}  // C6v: 6 rotations × (identity, mirror)
+function lookup(qx,qy){const m=Math.round(L*(qx*A1[0]+qy*A1[1])/(2*Math.PI)),n=Math.round(L*(qx*A2[0]+qy*A2[1])/(2*Math.PI));
+  return (m>=-R&&m<R&&n>=-R&&n<R)?Ssum[(m+R)+M*(n+R)]:null;}
+let showTheory=false,theoryCache=null;
+function drawSq(){
+  if(!showTheory&&!nS){gq.fillStyle='#0e1220';gq.fillRect(0,0,cq.width,cq.height);gq.fillStyle='#9aa3b8';gq.font=`${Math.max(12,cq.width/30)}px Inter,sans-serif`;gq.textAlign='center';gq.fillText('thermalizing…',cq.width/2,cq.height/2);return;}
+  let vals;
+  if(showTheory){if(!theoryCache){theoryCache=new Float64Array(PX*PX);for(let py=0;py<PX;py++)for(let px=0;px<PX;px++){const qx=(px/(PX-1)*2-1)*QMAX,qy=(1-py/(PX-1)*2)*QMAX;theoryCache[px+PX*py]=theory(qx,qy);}}vals=theoryCache;}
+  else{vals=new Float64Array(PX*PX);
+    for(let py=0;py<PX;py++)for(let px=0;px<PX;px++){const qx=(px/(PX-1)*2-1)*QMAX,qy=(1-py/(PX-1)*2)*QMAX;let sum=0,k=0;
+      for(const r of ROT){const v=lookup(r[0]*qx+r[1]*qy,r[2]*qx+r[3]*qy);if(v!==null){sum+=v;k++;}}vals[px+PX*py]=k?sum/k/nS:0;}}
+  let vmax=0;const sorted=[];for(let k=0;k<PX*PX;k++){const v=vals[k];if(v>vmax)vmax=v;if(k%7===0)sorted.push(v);}
+  sorted.sort((a,b)=>a-b);const v99=sorted[Math.floor(sorted.length*.995)]||vmax;const top=Math.max(v99,vmax*.08)||1;
+  for(let k=0;k<PX*PX;k++){const c=cmap(Math.pow(vals[k]/top,.7)),o=4*k;img.data[o]=c[0];img.data[o+1]=c[1];img.data[o+2]=c[2];img.data[o+3]=255;}
+  og.putImageData(img,0,0);gq.imageSmoothingEnabled=true;gq.drawImage(off,0,0,cq.width,cq.height);
+  const sc=cq.width/(2*QMAX),cx=cq.width/2,cy=cq.height/2,rK=4*Math.PI/(3*2);
+  gq.strokeStyle='rgba(255,255,255,.45)';gq.setLineDash([4,4]);gq.lineWidth=1;gq.beginPath();
+  for(let k=0;k<=6;k++){const a=Math.PI/6+k*Math.PI/3,x=cx+rK*Math.cos(a)*sc,y=cy-rK*Math.sin(a)*sc;k?gq.lineTo(x,y):gq.moveTo(x,y);}gq.stroke();gq.setLineDash([]);
+  $('kCap').textContent=showTheory?'S(q) · T → 0 theory (flat band)':'S(q) · Monte Carlo average';
+}
+function drawReal(){
+  const W=cr.width,H=cr.height,nc=7;gr.fillStyle='#0e1220';gr.fillRect(0,0,W,H);
+  const span=nc*2+1,sc=W/span,ox=-.2*sc,oy=H-.6*sc;const P2=(p)=>[ox+(p[0]-(nc/2)*1)*sc*.95+sc*1.2,oy-p[1]*sc*.95];
+  gr.strokeStyle='rgba(232,235,243,.18)';gr.lineWidth=Math.max(1,sc*.05);gr.beginPath();
+  for(let y=0;y<nc;y++)for(let x=0;x<nc;x++)for(let s=0;s<3;s++){const p=pos(s,x,y),i=idx(s,x,y);for(const j of nn[i]){const t=j%3,c=(j/3|0),xx=c%L,yy=c/L|0;
+    let q=pos(t,xx,yy);let dx=q[0]-p[0],dy=q[1]-p[1];if(Math.hypot(dx,dy)>1.01)continue;const a=P2(p),b=P2(q);gr.moveTo(a[0],a[1]);gr.lineTo(b[0],b[1]);}}
+  gr.stroke();
+  for(let y=0;y<nc;y++)for(let x=0;x<nc;x++)for(let s=0;s<3;s++){const i=idx(s,x,y),p=P2(pos(s,x,y)),r=sc*.42;
+    gr.fillStyle=spinColor(sz[i],1);gr.beginPath();gr.arc(p[0],p[1],r*.42,0,7);gr.fill();
+    gr.strokeStyle='rgba(255,255,255,.9)';gr.lineWidth=Math.max(1.2,sc*.07);gr.beginPath();gr.moveTo(p[0]-sx[i]*r,p[1]+sy[i]*r);gr.lineTo(p[0]+sx[i]*r,p[1]-sy[i]*r);gr.stroke();
+    gr.fillStyle='#fff';gr.beginPath();gr.arc(p[0]+sx[i]*r,p[1]-sy[i]*r,Math.max(1.5,sc*.08),0,7);gr.fill();}
+}
+
+// ---- UI and loop ----
+let sweeps=0,thermLeft=25,anneal=0,Tcur=P.T;
+const logT=t=>Math.log10(t);
+function syncUI(){$('kT').value=logT(P.T);$('vkT').textContent=P.T<.1?P.T.toFixed(3):P.T.toFixed(2);$('kJ2').value=P.J2;$('vkJ2').textContent=(P.J2>=0?'+':'')+P.J2.toFixed(3);}
+$('kT').addEventListener('input',e=>{P.T=Math.pow(10,+e.target.value);anneal=0;Tcur=P.T;syncUI();resetAvg();});
+$('kJ2').addEventListener('input',e=>{P.J2=+e.target.value;syncUI();resetAvg();});
+$('kAvg').onclick=resetAvg;
+$('kTh').onclick=()=>{showTheory=!showTheory;$('kTh').textContent=showTheory?'Back to the simulation':'Compare with T → 0 theory';drawSq();};$('kRand').onclick=()=>{randomize();resetAvg();};
+$('kRun').onclick=()=>{P.run=!P.run;$('kRun').textContent=P.run?'Pause':'Run';};
+function startAnneal(){anneal=160;Tcur=Math.max(P.T,1);resetAvg();}
+const presets={para:()=>{P.T=1;P.J2=0;anneal=0;Tcur=1;resetAvg();},coul:()=>{P.T=.003;P.J2=0;startAnneal();},
+  q0:()=>{P.T=.005;P.J2=-.1;startAnneal();},r3:()=>{P.T=.005;P.J2=.1;startAnneal();}};
+$('kPresets').onclick=e=>{const b=e.target.closest('button');if(!b)return;presets[b.dataset.p]();syncUI();};
+let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(cq);
+let frame=0;
+function loop(){
+  if(P.run&&visible){
+    const t0=performance.now();let k=0;
+    while(k<6&&performance.now()-t0<14){
+      if(anneal>0){Tcur=P.T+(Tcur-P.T)*.96;anneal--;if(!anneal)Tcur=P.T;}else Tcur=P.T;
+      sweep(Tcur);sweeps++;k++;
+      if(anneal===0){if(thermLeft>0)thermLeft--;else if(sweeps%2===0)measure();}}
+    drawReal();
+    if(++frame%6===0){drawSq();$('kE').textContent=energy().toFixed(4);$('kM').textContent=triSum().toFixed(3);$('kN').textContent=nS;$('kSw').textContent=sweeps;}
+  }
+  requestAnimationFrame(loop);
+}
+addEventListener('resize',()=>{resize();drawReal();drawSq();});
+addEventListener('themechange',()=>{drawReal();});
+randomize();presets.coul();syncUI();resize();drawReal();drawSq();requestAnimationFrame(loop);
+window.__kag={P,sweep,measure,energy,triSum,presets,resetAvg,get nS(){return nS},Ssum,R,M,L,randomize};
 }
 </script>
 </body>

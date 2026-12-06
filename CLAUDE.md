@@ -27,7 +27,7 @@ The old WordPress site **must not be deleted**: the published-version PDFs are h
 ```
 index.html              Home: hero (animated spins), about (portrait photo), research cards, latest 5 papers + stats, teaching, opportunities, contact
 publications.html       All papers: search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
-simulations.html        Two live simulations (inline JS): (1) #mc heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet
+simulations.html        Three live simulations (inline JS): (1) #mc heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet
                         (64×64, Bloch DMI, J=1), topological charge Q; (2) #racetrack LLG + Zhang–Li STT (u, α, β) on a 120×36 strip
                         (periodic in x, open in y; D=0.5, B=0.2, Heun dt=0.04), skyrmion Hall angle, impurity = extra field ΔB on a
                         disk (click to place). Presets tuned and verified: β=α straight; β=0.1<α=0.3, u=0.1 deflects then glides at
@@ -35,6 +35,10 @@ simulations.html        Two live simulations (inline JS): (1) #mc heat-bath + ov
                         β=0.1, ΔB=−0.3 at (50,22)) — pinned reversed domain pinches off skyrmions continuously (cf. Everschor-Sitte
                         et al., NJP 19, 092001 (2017)). With several skyrmions (|Q|>1) velocity/Hall readouts show "—" and Q shows the count.
                         On screens < 600 px the racetrack shows a 60-column window that follows the skyrmion.
+                        (3) #kagome classical Heisenberg AF on kagome (L=30, 2700 spins, J1=1, optional J2), heat-bath + 3 over-
+                        relaxation passes, S(q) from per-sublattice DFTs in extended zones, C6v-symmetrised, magma map, BZ hexagon;
+                        "T→0 theory" button = flat-band S(q) ∝ |Σ_s f_s|². Presets: paramagnet T=1; spin liquid T=0.003 (pinch points);
+                        J2=−0.1 → q=0 Bragg peaks; J2=+0.1 → √3×√3 peaks (verified: E/N≈−0.997 at T=0.003, sum rule ⟨S(q)⟩=1).
 assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
 assets/common.js        Shared JS: PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
@@ -85,6 +89,7 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 Done:
 - Light/dark theme toggle (Dec 2026).
 - Portrait photo in the About section (Dec 2026).
+- Kagome pinch-point / structure-factor block on simulations.html (Dec 2026).
 - Skyrmion racetrack dynamics (LLG + spin-transfer torque, Hall effect, impurity scattering/pinning) on simulations.html (Dec 2026).
 - Google Scholar (user=PQCpApUAAAAJ) and ORCID (0000-0002-4635-0255) in PROFILES and in the schema.org data.
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
