@@ -27,7 +27,12 @@ The old WordPress site **must not be deleted**: the published-version PDFs are h
 ```
 index.html              Home: hero (animated spins), about (portrait photo), research cards, latest 5 papers + stats, teaching, opportunities, contact
 publications.html       All papers: search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
-simulations.html        Live heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet (64×64, Bloch DMI), topological charge Q
+simulations.html        Two live simulations (inline JS): (1) #mc heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet
+                        (64×64, Bloch DMI, J=1), topological charge Q; (2) #racetrack LLG + Zhang–Li STT (u, α, β) on a 120×36 strip
+                        (periodic in x, open in y; D=0.5, B=0.2, Heun dt=0.04), skyrmion Hall angle, impurity = extra field ΔB on a
+                        disk (click to place). Presets tuned and verified: β=α straight; β=0.1<α=0.3, u=0.1 deflects then glides at
+                        the edge; repulsive defect scatters; attractive (ΔB=−0.35, u=0.05) pins; u=0.2, β=0 annihilates at the edge.
+                        On screens < 600 px the racetrack shows a 60-column window that follows the skyrmion.
 assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
 assets/common.js        Shared JS: PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
@@ -78,6 +83,7 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 Done:
 - Light/dark theme toggle (Dec 2026).
 - Portrait photo in the About section (Dec 2026).
+- Skyrmion racetrack dynamics (LLG + spin-transfer torque, Hall effect, impurity scattering/pinning) on simulations.html (Dec 2026).
 - Google Scholar (user=PQCpApUAAAAJ) and ORCID (0000-0002-4635-0255) in PROFILES and in the schema.org data.
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
@@ -85,6 +91,7 @@ Next (agreed with Diego):
 1. HTTPS: GitHub certificate issued 2026-12-05 (after Remove/re-add of the custom domain un-stuck the DNS check). Diego must tick **Enforce HTTPS** in Settings → Pages once enabled. Search Console: sitemap submitted 2026-12-05 (Success, 3 pages). Indexing of the home page requested 2026-12-05 (priority queue).
 2. Ask Diego to update the website link in his GitHub profile, Google Scholar, ORCID, IFLySiB/CONICET/UNLP pages; banner on the old WordPress pointing to the new site.
 3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
-4. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
-5. **Teaching** material migrated from WordPress (Classical Mechanics and Thermodynamics, ex "Física I").
-6. Optional ES/EN language toggle.
+4. Possible simulator extras discussed: triangular/kagome lattice with J1–J2–J3 (frustration-stabilised skyrmions), Bloch↔Néel switch and anisotropy K, larger lattices in a Web Worker.
+5. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
+6. **Teaching** material migrated from WordPress (Classical Mechanics and Thermodynamics, ex "Física I").
+7. Optional ES/EN language toggle.
