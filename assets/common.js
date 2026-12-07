@@ -125,6 +125,15 @@ window.spinField=(canvas,opts)=>{
   resize();requestAnimationFrame(frame);
 };
 
+/* ---- click-to-run overlay for simulations (nothing runs until the visitor asks) ---- */
+window.playGate=(host,label,start)=>{
+  const b=document.createElement('button');b.type='button';b.className='playgate';
+  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'+label;
+  host.appendChild(b);let done=false;
+  const go=()=>{if(done)return;done=true;b.remove();start();};
+  b.addEventListener('click',go);return go;   // call the returned function to start programmatically (e.g. from a preset)
+};
+
 /* ---- publications helpers ---- */
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 window.esc=esc;

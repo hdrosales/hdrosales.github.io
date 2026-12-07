@@ -41,7 +41,8 @@ simulations.html        Three live simulations (inline JS): (1) #mc heat-bath + 
                         J2=−0.1 → q=0 Bragg peaks; J2=+0.1 → √3×√3 peaks (verified: E/N≈−0.997 at T=0.003, sum rule ⟨S(q)⟩=1).
 assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
-assets/common.js        Shared JS: PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
+assets/common.js        Shared JS: playGate() (simulations start paused behind a "Run simulation" overlay; presets/Run also start
+                        them; each sim also pauses when its canvas is off-screen), PROFILES list (profile links), nav, reveal-on-scroll, toast/copy, spinColor, spinField (hero),
                         publication rendering (pubHTML, authorsHTML, bibtex, tex clean-up), bindPubList
 data/publications.json  GENERATED — never edit by hand
 data/extra.json         Hand-kept: journal refs, DOIs, PDF links, papers not on arXiv ("manual:..." keys), "exclude" list

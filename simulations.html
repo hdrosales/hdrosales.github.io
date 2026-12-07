@@ -238,7 +238,7 @@ const N=64,NN=N*N;
 const sx=new Float32Array(NN),sy=new Float32Array(NN),sz=new Float32Array(NN);
 const R=new Int32Array(NN),L=new Int32Array(NN),U=new Int32Array(NN),Dn=new Int32Array(NN);
 for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x;R[i]=y*N+(x+1)%N;L[i]=y*N+(x+N-1)%N;U[i]=((y+1)%N)*N+x;Dn[i]=((y+N-1)%N)*N+x;}
-const P={J:1,D:1,B:.55,T:.2,speed:6,run:true,arrows:true};
+const P={J:1,D:1,B:.55,T:.2,speed:6,run:false,arrows:true};
 let annealing=0;
 
 function randomize(){for(let i=0;i<NN;i++){const z=2*Math.random()-1,p=2*Math.PI*Math.random(),r=Math.sqrt(1-z*z);sx[i]=r*Math.cos(p);sy[i]=r*Math.sin(p);sz[i]=z;}}
@@ -306,7 +306,7 @@ const fmt=(v,d=2)=>Number(v).toFixed(d);
 function syncUI(){$('B').value=P.B;$('D').value=P.D;$('T').value=P.T;$('S').value=P.speed;
   $('vB').textContent=fmt(P.B);$('vD').textContent=fmt(P.D);$('vT').textContent=fmt(P.T,3);$('vS').textContent=P.speed;}
 [['B','B'],['D','D'],['T','T'],['S','speed']].forEach(([id,k])=>$(id).addEventListener('input',e=>{P[k]=+e.target.value;if(k==='T')annealing=0;syncUI();}));
-$('run').onclick=()=>{P.run=!P.run;$('run').textContent=P.run?'Pause':'Run';};
+$('run').onclick=()=>{P.run=!P.run;$('run').textContent=P.run?'Pause':'Run';if(P.run&&typeof startMC==='function')startMC();};
 $('rand').onclick=()=>{randomize();};
 $('arrows').onchange=e=>{P.arrows=e.target.checked;};
 $('anneal').onclick=()=>{P.T=Math.max(P.T,.9);annealing=1;syncUI();};
@@ -323,12 +323,12 @@ let down=false;const stage=$('stage');
 function poke(e){const b=cv.getBoundingClientRect(),x=Math.floor((e.clientX-b.left)/b.width*N),y=N-1-Math.floor((e.clientY-b.top)/b.height*N);
   for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++){if(dx*dx+dy*dy>5)continue;const i=((y+dy+N)%N)*N+(x+dx+N)%N;
     const z=2*Math.random()-1,p=6.283*Math.random(),r=Math.sqrt(1-z*z);sx[i]=r*Math.cos(p);sy[i]=r*Math.sin(p);sz[i]=z;}}
-stage.addEventListener('pointerdown',e=>{down=true;stage.setPointerCapture(e.pointerId);poke(e);});
+stage.addEventListener('pointerdown',e=>{if(e.target.closest('.playgate'))return;down=true;stage.setPointerCapture(e.pointerId);poke(e);});
 stage.addEventListener('pointermove',e=>{if(down)poke(e);});
 stage.addEventListener('pointerup',()=>down=false);stage.addEventListener('pointercancel',()=>down=false);
 
 // visible only → run
-let visible=true;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(stage);
+let visible=false;new IntersectionObserver(es=>{visible=es[0].isIntersecting;}).observe(stage);
 let frame=0;
 function loop(){
   if(P.run&&visible){
@@ -342,6 +342,9 @@ function loop(){
 addEventListener('resize',()=>{resize();draw();});
 // start: random spins, B in the skyrmion window, then anneal
 randomize();resize();syncUI();P.T=.9;annealing=1;syncUI();draw();requestAnimationFrame(loop);
+$('run').textContent='Run';
+const startMC=playGate(stage,'Run simulation',()=>{P.run=true;$('run').textContent='Pause';});
+$('presets').addEventListener('click',startMC);$('anneal').addEventListener('click',startMC);
 window.__sim={P,observables,sweep,presets,randomize,get annealing(){return annealing}};
 }
 </script>
@@ -351,7 +354,7 @@ window.__sim={P,observables,sweep,presets,randomize,get annealing(){return annea
 const $=id=>document.getElementById(id);
 const NX=120,NY=36,N=NX*NY;
 const sx=new Float64Array(N),sy=new Float64Array(N),sz=new Float64Array(N);
-const P={J:1,D:.5,B:.2,u:.1,alpha:.3,beta:0,dt:.04,imp:null,impDB:.4,run:true};
+const P={J:1,D:.5,B:.2,u:.1,alpha:.3,beta:0,dt:.04,imp:null,impDB:.4,run:false};
 const at=(x,y)=>y*NX+((x+NX)%NX);
 const hx=new Float64Array(N),hy=new Float64Array(N),hz=new Float64Array(N);
 const k0x=new Float64Array(N),k0y=new Float64Array(N),k0z=new Float64Array(N),k1x=new Float64Array(N),k1y=new Float64Array(N),k1z=new Float64Array(N);
@@ -445,9 +448,9 @@ const ids={ru:'u',ra:'alpha',rb:'beta',ri:'impDB'};
 function syncUI(){for(const [id,k] of Object.entries(ids)){$(id).value=P[k];$('v'+id).textContent=(+P[k]).toFixed(k==='u'?3:2);}}
 for(const [id,k] of Object.entries(ids))$(id).addEventListener('input',e=>{P[k]=+e.target.value;if(k==='impDB'&&!P.imp)P.imp={x:60,y:NY/2+1.5,r:3};syncUI();});
 $('rReset').onclick=resetSky;$('rMsgReset').onclick=resetSky;
-$('rRun').onclick=()=>{P.run=!P.run;$('rRun').textContent=P.run?'Pause':'Run';};
+$('rRun').onclick=()=>{P.run=!P.run;$('rRun').textContent=P.run?'Pause':'Run';if(P.run&&typeof startR==='function')startR();};
 $('rClear').onclick=()=>{P.imp=null;};$('rTrail').onclick=()=>{trail=[];};
-cv.addEventListener('click',e=>{const b=cv.getBoundingClientRect(),x=(view.x0+Math.floor((e.clientX-b.left)/b.width*view.span))%NX,y=NY-1-Math.floor((e.clientY-b.top)/b.height*NY);
+cv.addEventListener('click',e=>{if(!P.run&&document.querySelector('#trackWrap .playgate'))return;const b=cv.getBoundingClientRect(),x=(view.x0+Math.floor((e.clientX-b.left)/b.width*view.span))%NX,y=NY-1-Math.floor((e.clientY-b.top)/b.height*NY);
   P.imp={x,y,r:3};if(Math.abs(P.impDB)<.05){P.impDB=.4;}syncUI();});
 const presets={
   nohall:()=>{Object.assign(P,{u:.12,alpha:.3,beta:.3,imp:null});resetSky();},
@@ -484,6 +487,9 @@ function loop(){
 }
 addEventListener('resize',()=>{resize();draw();});
 presets.hall();syncUI();resize();draw();requestAnimationFrame(loop);
+$('rRun').textContent='Run';
+const startR=playGate($('trackWrap'),'Run simulation',()=>{P.run=true;$('rRun').textContent='Pause';});
+$('rPresets').addEventListener('click',startR);
 window.__race={P,step,center,charge,presets,get v(){return{vx,vy}},get lost(){return lost}};
 }
 </script>
@@ -493,7 +499,7 @@ window.__race={P,step,center,charge,presets,get v(){return{vx,vy}},get lost(){re
 const $=id=>document.getElementById(id);
 const L=30,NC=L*L,N=3*NC,S3=Math.sqrt(3);
 const sx=new Float64Array(N),sy=new Float64Array(N),sz=new Float64Array(N);
-const P={T:.01,J2:0,run:true};
+const P={T:.01,J2:0,run:false};
 // geometry: bond length 1, a1=(2,0), a2=(1,√3), sublattice offsets 0, a1/2, a2/2
 const A1=[2,0],A2=[1,S3],D=[[0,0],[1,0],[.5,S3/2]];
 const idx=(s,x,y)=>s+3*(((x%L)+L)%L+L*(((y%L)+L)%L));
@@ -603,7 +609,7 @@ $('kT').addEventListener('input',e=>{P.T=Math.pow(10,+e.target.value);anneal=0;T
 $('kJ2').addEventListener('input',e=>{P.J2=+e.target.value;syncUI();resetAvg();});
 $('kAvg').onclick=resetAvg;
 $('kTh').onclick=()=>{showTheory=!showTheory;$('kTh').textContent=showTheory?'Back to the simulation':'Compare with T → 0 theory';drawSq();};$('kRand').onclick=()=>{randomize();resetAvg();};
-$('kRun').onclick=()=>{P.run=!P.run;$('kRun').textContent=P.run?'Pause':'Run';};
+$('kRun').onclick=()=>{P.run=!P.run;$('kRun').textContent=P.run?'Pause':'Run';if(P.run&&typeof startK==='function')startK();};
 function startAnneal(){anneal=160;Tcur=Math.max(P.T,1);resetAvg();}
 const presets={para:()=>{P.T=1;P.J2=0;anneal=0;Tcur=1;resetAvg();},coul:()=>{P.T=.003;P.J2=0;startAnneal();},
   q0:()=>{P.T=.005;P.J2=-.1;startAnneal();},r3:()=>{P.T=.005;P.J2=.1;startAnneal();}};
@@ -625,6 +631,9 @@ function loop(){
 addEventListener('resize',()=>{resize();drawReal();drawSq();});
 addEventListener('themechange',()=>{drawReal();});
 randomize();presets.coul();syncUI();resize();drawReal();drawSq();requestAnimationFrame(loop);
+$('kRun').textContent='Run';
+const startK=playGate(cq.parentElement,'Run simulation',()=>{P.run=true;$('kRun').textContent='Pause';});
+$('kPresets').addEventListener('click',startK);
 window.__kag={P,sweep,measure,energy,triSum,presets,resetAvg,get nS(){return nS},Ssum,R,M,L,randomize};
 }
 </script>
