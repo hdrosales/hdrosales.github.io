@@ -39,6 +39,10 @@ simulations.html        Three live simulations (inline JS): (1) #mc heat-bath + 
                         relaxation passes, S(q) from per-sublattice DFTs in extended zones, C6v-symmetrised, magma map, BZ hexagon;
                         "T→0 theory" button = flat-band S(q) ∝ |Σ_s f_s|². Presets: paramagnet T=1; spin liquid T=0.003 (pinch points);
                         J2=−0.1 → q=0 Bragg peaks; J2=+0.1 → √3×√3 peaks (verified: E/N≈−0.997 at T=0.003, sum rule ⟨S(q)⟩=1).
+teaching.html           Teaching: Física I lecture notes (PDF list per module, 'soon' when no PDF yet), click-to-load YouTube videos
+                        (youtube-nocookie, thumbnail first), other courses. Content comes from data/teaching.json
+data/teaching.json      Hand-kept: lectures {n,title,pdf?} per module and videos {yt,list?,title,note}. Theory PDFs should go in
+                        assets/teaching/ (Diego's own notes); the first 5 still point to WordPress uploads
 assets/img/diego-{400,800}.{jpg,webp}  Diego's portrait (4:5 crop), also used as og:image and schema.org image
 assets/style.css        Shared design (dark theme, tokens in :root)
 assets/common.js        Shared JS: playGate() (simulations start paused behind a "Run simulation" overlay; presets/Run also start
@@ -101,5 +105,5 @@ Next (agreed with Diego):
 3. **Code** section (his GitHub repos listed via the GitHub API, notebooks, Fortran 90 and "Herramientas computacionales" material).
 4. Possible simulator extras discussed: triangular/kagome lattice with J1–J2–J3 (frustration-stabilised skyrmions), Bloch↔Néel switch and anisotropy K, larger lattices in a Web Worker.
 5. **Simulation gallery** (videos/GIFs from his research — he will provide files; prefer MP4/WebM over GIF for size).
-6. **Teaching** material migrated from WordPress (Classical Mechanics and Thermodynamics, ex "Física I").
+6. **Teaching**: teaching.html done (Dec 2026) with the 2021 lecture list + videos from WordPress. Pending: Diego uploads all his theory PDFs → copy to assets/teaching/ and fill "pdf" in data/teaching.json (WP PDFs can't be downloaded from the workspace: proxy blocks wordpress.com). The WP video AievkPl7EMs is private (left out). 2020 slides were in a Google Drive folder and 2020 recorded lectures on YouTube (youtu.be/oN9FxRC31HE) — ask Diego if he wants them listed.
 7. Optional ES/EN language toggle.

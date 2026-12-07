@@ -1,0 +1,47 @@
+{
+  "_help": "Lecture notes and videos for teaching.html. To add a PDF: put the file in assets/teaching/ and set \"pdf\": \"assets/teaching/NAME.pdf\" on its lecture. Lectures without \"pdf\" are shown as 'coming soon'. Videos: \"yt\" is the YouTube video id (the part after v= or youtu.be/).",
+  "course": {
+    "title": "Classical Mechanics and Thermodynamics",
+    "local": "Física I — Facultad de Ingeniería, UNLP",
+    "years": "2018 — present"
+  },
+  "modules": [
+    {
+      "name": "Module 1 · Mechanics of particles",
+      "lectures": [
+        {"n": 1, "title": "Modelos físicos, sistemas de referencia, sistemas de coordenadas, magnitudes cinemáticas", "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2021/03/f1_s1_clase1-1.pdf"},
+        {"n": 2, "title": "Leyes de Newton", "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2021/03/f1_s1_clase2-1.pdf"},
+        {"n": 3, "title": "Fuerzas no constantes", "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2021/03/f1_s1_clase3.pdf"},
+        {"n": 4, "title": "Dinámica circular", "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2021/03/f1_s1_clase4.pdf"},
+        {"n": 5, "title": "Cinemática de la partícula. Independencia de movimientos", "pdf": "https://diegorosalesphys.wordpress.com/wp-content/uploads/2021/03/f1_s1_clase5.pdf"},
+        {"n": 6, "title": "Teorema de trabajo y energía. Potencia"},
+        {"n": 7, "title": "Conservación de la energía mecánica. Fuerzas conservativas y no conservativas"},
+        {"n": 8, "title": "Movimiento periódico"},
+        {"n": 9, "title": "Sistemas de muchas partículas"},
+        {"n": 10, "title": "Momento angular"},
+        {"n": 11, "title": "Dinámica de cuerpo rígido"}
+      ]
+    },
+    {
+      "name": "Module 2 · Rigid bodies, fluids, waves and heat",
+      "lectures": [
+        {"n": 1, "title": "Movimiento de roto-traslación de un cuerpo rígido"},
+        {"n": 2, "title": "Principios de conservación"},
+        {"n": 3, "title": "Fluidos ideales en reposo"},
+        {"n": 4, "title": "Fluidos ideales en movimiento"},
+        {"n": 5, "title": "Fenómenos ondulatorios 1"},
+        {"n": 6, "title": "Fenómenos ondulatorios 2"},
+        {"n": 7, "title": "Termodinámica — parte 1"},
+        {"n": 8, "title": "Termodinámica — parte 2"},
+        {"n": 9, "title": "Termodinámica — parte 3"}
+      ]
+    }
+  ],
+  "videos": [
+    {"yt": "0RVyhd3E9hY", "title": "Conservation of angular momentum", "note": "The physics behind figure-skating spins"},
+    {"yt": "2OSrvzNW9FE", "title": "The Magnus effect", "note": "Backspin basketball dropped from a dam (Veritasium)"},
+    {"yt": "BjQjj8ZSMCw", "title": "Independence of motions", "note": "Classroom experiment, Facultad de Ingeniería UNLP"},
+    {"yt": "Uo28HOrhipc", "list": "PLUdYlQf0_sSsb2tNcA3gtgOt8LGH6tJbr", "title": "Walter Lewin — MIT Physics I", "note": "Classical Mechanics, Fall 1999: the complete lectures"},
+    {"yt": "YN2oALaRfL4", "title": "Julius Sumner Miller", "note": "Classic physics demonstrations"}
+  ]
+}

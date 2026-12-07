@@ -175,6 +175,7 @@ mark{background:rgba(255,190,60,.3);color:var(--text);border-radius:3px;padding:
 
 footer{border-top:1px solid var(--line);padding:30px clamp(20px,7vw,110px);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;color:var(--muted);font-size:.85rem}
 footer a{color:var(--muted);text-decoration:none;margin-right:18px}
+footer>span:last-child{display:flex;flex-wrap:wrap;row-gap:8px}
 footer a:hover{color:var(--text)}
 
 /* simulation play overlay */
