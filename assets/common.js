@@ -12,6 +12,8 @@ const PROFILES = [
    icon:'<path d="M12 3 2 9l10 6 10-6-10-6Zm-6 8.5V16c0 2 2.7 4 6 4s6-2 6-4v-4.5" fill="none" stroke="currentColor" stroke-width="2"/>'},
   {name:'ORCID', url:'https://orcid.org/0000-0002-4635-0255',
    icon:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8v8M12 8h2a4 4 0 0 1 0 8h-2V8" fill="none" stroke="currentColor" stroke-width="2"/>'},
+  {name:'ResearchGate', url:'https://www.researchgate.net/profile/H-Diego-Rosales',
+   icon:'<text x="12" y="19" text-anchor="middle" font-family="Georgia,serif" font-size="19" font-weight="700" letter-spacing="-1.5" fill="currentColor">RG</text>'},
   {name:'GitHub', url:'https://github.com/hdrosales',
    icon:'<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.5-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.3-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c2-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2Z" fill="currentColor"/>'},
   {name:'IFLySiB', url:'https://web.iflysib.unlp.edu.ar/author/drosales',

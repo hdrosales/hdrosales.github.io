@@ -96,7 +96,7 @@ Done:
 - Portrait photo in the About section (Dec 2026).
 - Kagome pinch-point / structure-factor block on simulations.html (Dec 2026).
 - Skyrmion racetrack dynamics (LLG + spin-transfer torque, Hall effect, impurity scattering/pinning) on simulations.html (Dec 2026).
-- Google Scholar (user=PQCpApUAAAAJ) and ORCID (0000-0002-4635-0255) in PROFILES and in the schema.org data.
+- Google Scholar (user=PQCpApUAAAAJ), ORCID (0000-0002-4635-0255) and ResearchGate (profile/H-Diego-Rosales, Dec 2026) in PROFILES and in the schema.org sameAs.
 - New design, publications page with search/filters/BibTeX, weekly arXiv auto-update, skyrmion simulator, SEO basics, domain + DNS.
 
 Next (agreed with Diego):
