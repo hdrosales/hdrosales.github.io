@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* set theme before paint: saved choice, else system preference */
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}</script>
+
+<title>Code — Diego Rosales</title>
+<meta name="description" content="Open-source Python code by H. Diego Rosales: Monte Carlo of the 2D Ising model, magnetic skyrmions and the kagome spin liquid, plus Physics I notebooks you can run in Google Colab.">
+<link rel="canonical" href="https://diegorosales.ar/code.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%237cc4ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  .repos{display:grid;gap:22px;margin-bottom:60px}
+  .repo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);padding:0;overflow:hidden;margin:0}
+  .repo .fig{background:#fff;border-right:1px solid var(--line);display:grid;place-items:center;overflow:hidden;padding:10px}
+  .repo .fig img{width:100%;height:auto;display:block}
+  .repo .body{padding:22px 24px 24px;display:flex;flex-direction:column;flex:1}
+  .repo .name{font-family:var(--mono);font-size:.74rem;color:var(--accent);margin-bottom:6px;word-break:break-all}
+  .repo h4{margin-bottom:8px}
+  .repo .tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 16px}
+  .repo .tags span{font-family:var(--mono);font-size:.66rem;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:3px 8px}
+  .repo .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+  .repo .btn{padding:10px 18px;font-size:.86rem;min-height:42px}
+  .p1{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:0;padding:0;overflow:hidden}
+  .p1 .fig{background:#fff;display:grid;place-items:center;border-right:1px solid var(--line)}
+  .p1 .fig img{width:100%;height:auto;max-width:360px;display:block}
+  .p1 .body{padding:26px 28px}
+  .nbs{list-style:none;margin:6px 0 18px;padding:0}
+  .nbs li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .nbs .n{font-family:var(--mono);font-size:.72rem;color:var(--muted);min-width:2.2em}
+  .nbs .t{flex:1;font-size:.95rem;line-height:1.35}
+  .nbs .t small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+  .nbs a.colab{font-family:var(--mono);font-size:.72rem;padding:8px 12px;border:1px solid var(--gold);color:var(--gold);border-radius:8px;text-decoration:none;white-space:nowrap;min-height:38px;display:inline-flex;align-items:center;gap:6px}
+  .nbs a.colab:hover{background:var(--gold);color:var(--bg)}
+  :root[data-theme=light] .nbs a.colab{border-color:#b7791f;color:#9a6416}
+  :root[data-theme=light] .nbs a.colab:hover{background:#b7791f;color:#fff}
+  .lang{font-family:var(--mono);font-size:.72rem;color:var(--muted);margin:0 0 22px}
+  @media(max-width:600px){.nbs .long{display:none}.nbs li{gap:10px}}
+  @media(max-width:900px){
+    .repo{grid-template-columns:1fr}
+    .repo .fig{border-right:0;border-bottom:1px solid var(--line);padding:6px}
+    .p1{grid-template-columns:1fr}
+    .p1 .fig{border-right:0;border-bottom:1px solid var(--line)}
+    .p1 .fig img{max-width:220px}
+    .p1 .body{padding:22px 20px}
+  }
+</style>
+</head>
+<body>
+<nav class="top solid" id="nav">
+  <a href="./" class="logo">Diego<span>.</span>Rosales</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul class="links" id="links">
+    <li><a href="./#about">About</a></li>
+    <li><a href="./#research">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="simulations.html">Simulations</a></li>
+    <li><a href="code.html" aria-current="page">Code</a></li>
+    <li><a href="teaching.html">Teaching</a></li>
+    <li><a href="./#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="page-head">
+  <div class="label">Code</div>
+  <h2>Small codes, real physics</h2>
+  <p class="intro" style="margin-bottom:18px">Short, readable Python examples of the methods I use in research and in class. Each one runs in seconds on a laptop, is free to use (MIT license) and reproduces a known result you can check.</p>
+</div>
+
+<section class="blk" style="padding-top:10px">
+  <div class="label rv">Research methods</div>
+  <p class="lang rv">Python · NumPy · Matplotlib</p>
+  <div class="repos">
+
+    <article class="box repo rv">
+      <div class="fig"><img src="assets/img/code/ising.webp" width="900" height="330" loading="lazy" alt="Spin configurations of the 2D Ising model below, near and above the critical temperature"></div>
+      <div class="body">
+        <div class="name">hdrosales/ising-2d-monte-carlo</div>
+        <h4>2D Ising model with Monte Carlo</h4>
+        <p>The simplest model of a phase transition, simulated with the Metropolis algorithm (checkerboard updates). It measures energy, magnetization, specific heat and susceptibility across the transition and compares them with the exact critical temperature (Onsager) and spontaneous magnetization (Yang).</p>
+        <div class="tags"><span>Metropolis</span><span>phase transitions</span><span>exact T<sub>c</sub></span></div>
+        <div class="acts">
+          <a class="btn primary" href="https://github.com/hdrosales/ising-2d-monte-carlo" target="_blank" rel="noopener">View on GitHub ↗</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="box repo rv d1">
+      <div class="fig"><img src="assets/img/code/skyrmion.webp" width="900" height="322" loading="lazy" alt="Spiral, skyrmion and field-polarized states of a 2D chiral magnet"></div>
+      <div class="body">
+        <div class="name">hdrosales/skyrmion-monte-carlo</div>
+        <h4>Magnetic skyrmions with Monte Carlo</h4>
+        <p>A 2D chiral magnet with Dzyaloshinskii–Moriya interaction. Heat-bath Monte Carlo and slow annealing in a field give a spiral, skyrmions and the field-polarized state, with the topological charge Q counting the skyrmions.</p>
+        <div class="tags"><span>heat bath</span><span>DMI</span><span>topological charge</span></div>
+        <div class="acts">
+          <a class="btn primary" href="https://github.com/hdrosales/skyrmion-monte-carlo" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="btn ghost" href="simulations.html#mc">Try it in the browser</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="box repo rv d2">
+      <div class="fig"><img src="assets/img/code/kagome.webp" width="900" height="318" loading="lazy" alt="Spin structure factor of the kagome antiferromagnet showing pinch points, compared with theory"></div>
+      <div class="body">
+        <div class="name">hdrosales/kagome-spin-liquid</div>
+        <h4>Classical spin liquid on the kagome lattice</h4>
+        <p>The Heisenberg antiferromagnet on corner-sharing triangles. Monte Carlo with over-relaxation reaches the low-temperature spin liquid, and the structure factor S(q) shows the pinch points predicted by flat-band theory.</p>
+        <div class="tags"><span>frustration</span><span>over-relaxation</span><span>S(q) · pinch points</span></div>
+        <div class="acts">
+          <a class="btn primary" href="https://github.com/hdrosales/kagome-spin-liquid" target="_blank" rel="noopener">View on GitHub ↗</a>
+          <a class="btn ghost" href="simulations.html#kagome">Try it in the browser</a>
+        </div>
+      </div>
+    </article>
+
+  </div>
+
+  <div class="label rv">For students</div>
+  <h2 class="rv d1">Physics I in Python</h2>
+  <p class="lang rv">Jupyter notebooks · open in Google Colab, nothing to install</p>
+  <article class="box p1 rv">
+    <div class="fig"><img src="assets/img/code/physics1.webp" width="711" height="664" loading="lazy" alt="Planetary orbits of different eccentricity computed with the velocity Verlet algorithm"></div>
+    <div class="body">
+      <div class="name" style="font-family:var(--mono);font-size:.74rem;color:var(--accent);margin-bottom:8px">hdrosales/physics-1-python</div>
+      <p style="color:var(--muted);font-size:.95rem;margin-bottom:6px">Classic problems from a first course in mechanics and thermodynamics, solved numerically in a few lines and compared with the theory seen in class.</p>
+      <ul class="nbs" id="nbs"></ul>
+      <a class="btn ghost" href="https://github.com/hdrosales/physics-1-python" target="_blank" rel="noopener" style="min-height:42px">All notebooks on GitHub ↗</a>
+    </div>
+  </article>
+
+  <p class="intro rv" style="margin-top:50px">More on <a href="https://github.com/hdrosales" target="_blank" rel="noopener" style="color:var(--accent)">github.com/hdrosales</a>. Lecture notes are on the <a href="teaching.html" style="color:var(--accent)">Teaching</a> page.</p>
+</section>
+
+<footer>
+  <span>© <span class="js-year"></span> H. Diego Rosales</span>
+  <span><a href="./">Home</a><a href="publications.html">Publications</a><a href="simulations.html">Simulations</a><a href="teaching.html">Teaching</a><a href="./#contact">Contact</a><a href="#nav">Back to top ↑</a></span>
+</footer>
+
+<script src="assets/common.js"></script>
+<script>
+(()=>{
+  const NB=[
+    ['01_projectile_drag','Projectile motion with air drag','Why the best launch angle is no longer 45°.'],
+    ['02_pendulum','The simple pendulum beyond small angles','How the period grows with amplitude.'],
+    ['03_kepler_orbits',"Planetary orbits and Kepler's laws",'Velocity Verlet, energy and the three laws.'],
+    ['04_rolling_race','Rolling race down an incline','Sphere, cylinder or hoop: who wins and why.'],
+    ['05_heat_engines','Heat engines: the Carnot cycle','An ideal gas cycle, work and efficiency.']
+  ];
+  const base='https://colab.research.google.com/github/hdrosales/physics-1-python/blob/main/notebooks/';
+  document.getElementById('nbs').innerHTML=NB.map(([f,t,s],i)=>
+    `<li><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${esc(t)}<small>${esc(s)}</small></span>`+
+    `<a class="colab" href="${base}${f}.ipynb" target="_blank" rel="noopener" aria-label="Open in Colab: ${esc(t)}"><span class="long">Open in </span>Colab ↗</a></li>`).join('');
+  revealAll(document);
+})();
+</script>
+</body>
+</html>
