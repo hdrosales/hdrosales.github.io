@@ -52,6 +52,10 @@ data/publications.json  GENERATED — never edit by hand
 data/extra.json         Hand-kept: journal refs, DOIs, PDF links, papers not on arXiv ("manual:..." keys), "exclude" list
 scripts/update_publications.py   Rebuilds publications.json from the arXiv API + extra.json
 .github/workflows/update-publications.yml   Runs the script every Monday 09:17 UTC (+ manual "Run workflow")
+404.html                Not-found page (noindex). Its inline script maps old WordPress permalinks (arriving via the WordPress.com
+                        Site Redirect, which keeps paths) to new pages: /publications-2, /20xx/… posts → publications.html;
+                        /teaching… and /additional_things… → teaching.html; /opportunities, /contact, /research → home anchors.
+                        When Diego sends the old PDFs, put them at the SAME paths (wp-content/uploads/YYYY/MM/file.pdf) so old links keep working.
 sitemap.xml, robots.txt  SEO; update sitemap when adding pages
 README.md               Short human guide
 ```
