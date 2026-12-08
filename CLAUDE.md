@@ -25,8 +25,8 @@ The old WordPress site **must not be deleted**: the published-version PDFs are h
 ## Repository layout
 
 ```
-index.html              Home: hero (animated spins), about (portrait photo), research cards, latest 5 papers + stats, teaching, opportunities, contact
-publications.html       All papers: search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
+index.html              Home: hero (animated spins + portrait photo on the right; on mobile the photo sits above the name), about (text + affiliations), research cards, latest 5 papers + stats, teaching, opportunities, contact
+publications.html       All papers: filters in a sticky left sidebar (≥1100 px; not sticky below, topic chips scroll sideways), search, topic chips, per-year bar chart, sort, "only with PDF", BibTeX copy (single and whole list)
 simulations.html        Three live simulations (inline JS): (1) #mc heat-bath + over-relaxation Monte Carlo of a 2D chiral magnet
                         (64×64, Bloch DMI, J=1), topological charge Q; (2) #racetrack LLG + Zhang–Li STT (u, α, β) on a 120×36 strip
                         (periodic in x, open in y; D=0.5, B=0.2, Heun dt=0.04), skyrmion Hall angle, impurity = extra field ΔB on a
@@ -96,6 +96,7 @@ Commit with a clear message and push to `main`; GitHub Pages redeploys in 1–2 
 ## Status and backlog
 
 Done:
+- Hero redesign: smaller name, portrait moved into the hero; publications filters moved to a sidebar (2026-12-07). Pre-change state saved in branch `backup-2026-12-07` (tags can't be pushed from the workspace: proxy 403).
 - Light/dark theme toggle (Dec 2026).
 - Portrait photo in the About section (Dec 2026).
 - Kagome pinch-point / structure-factor block on simulations.html (Dec 2026).

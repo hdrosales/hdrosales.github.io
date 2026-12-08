@@ -38,14 +38,15 @@ nav.top.scrolled,nav.top.solid{background:rgba(var(--bg-rgb),.86);backdrop-filte
 .burger{display:none;background:none;border:0;color:var(--text);font-size:1.6rem;cursor:pointer;width:44px;height:44px}
 
 /* HERO */
-header.hero-wrap{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden}
+header.hero-wrap{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:space-between;gap:40px;overflow:hidden;padding-right:clamp(20px,7vw,110px)}
+.hero-photo{position:relative;z-index:2;flex:0 0 auto;width:clamp(240px,24vw,340px);max-width:none;margin:0}
 #spins{position:absolute;inset:0;width:100%;height:100%}
 header.hero-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 25% 50%,rgba(var(--bg-rgb),.88) 0%,rgba(var(--bg-rgb),.4) 45%,rgba(var(--bg-rgb),0) 75%),
              linear-gradient(to bottom,transparent 70%,var(--bg))}
 .hero{position:relative;z-index:2;padding:0 clamp(20px,7vw,110px);max-width:880px}
 .kicker,.label{font-family:var(--mono);font-size:.78rem;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
-h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,7.5vw,5.6rem);line-height:1.02;letter-spacing:-.02em}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5.2vw,4.1rem);line-height:1.02;letter-spacing:-.02em}
 h1 em{font-style:italic;color:var(--accent)}
 .lead{margin-top:26px;font-size:clamp(1.05rem,2vw,1.25rem);color:var(--muted);max-width:620px}
 .lead strong{color:var(--text);font-weight:500}
@@ -72,7 +73,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:clamp(2rem,4.5vw,3.2rem);l
 .intro{color:var(--muted);max-width:700px;font-size:1.06rem;margin-bottom:48px}
 .intro a{color:var(--accent)}
 
-.about{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:start}
+.about{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(32px,4.5vw,64px);align-items:start}
 .portrait{position:relative;margin:6px 0 0;max-width:340px}
 .portrait::before{content:"";position:absolute;inset:-10px 10px 10px -10px;border-radius:24px;background:linear-gradient(150deg,var(--accent),var(--accent2));opacity:.35;z-index:0}
 .portrait img{position:relative;z-index:1;display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:22px;border:1px solid var(--line);background:var(--card)}
@@ -195,7 +196,6 @@ footer a:hover{color:var(--text)}
 .rv.in{opacity:1;transform:none}
 .d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}
 
- @media (max-width:1180px) and (min-width:901px){.about{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr)}.about .affil{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:900px){
   .links{position:fixed;inset:64px 0 auto 0;flex-direction:column;gap:0;background:rgba(var(--bg-rgb),.97);border-bottom:1px solid var(--line);max-height:0;overflow:hidden;transition:max-height .35s}
   .links.open{max-height:480px}
@@ -203,7 +203,9 @@ footer a:hover{color:var(--text)}
   .burger{display:block}
   .theme{margin-left:0}
   .about,.teach,.featured{grid-template-columns:1fr}
-  .portrait{max-width:280px;margin-left:10px}
+  header.hero-wrap{flex-direction:column;align-items:flex-start;justify-content:center;gap:26px;padding:100px 0 60px;min-height:auto}
+  .hero-photo{width:150px;margin-left:clamp(20px,7vw,110px);order:-1}
+  .hint{display:none}
   .featured .vis{min-height:240px}
   .pub{grid-template-columns:1fr;gap:6px}
   .toolbar{top:60px}
