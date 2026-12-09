@@ -61,6 +61,9 @@ scripts/update_publications.py   Rebuilds publications.json from the arXiv API +
                         /teaching… and /additional_things… → teaching.html; /opportunities, /contact, /research → home anchors.
                         When Diego sends the old PDFs, put them at the SAME paths (wp-content/uploads/YYYY/MM/file.pdf) so old links keep working.
 sitemap.xml, robots.txt  SEO; update sitemap when adding pages
+Analytics               Cloudflare Web Analytics (free, no cookies), manual JS-snippet mode (DNS stays grey cloud). The beacon
+                        <script … data-cf-beacon token 63f3…> sits before </body> in EVERY page — copy it into any new page.
+                        Diego views visits/countries in dash.cloudflare.com → Observability → Analytics → Web analytics.
 README.md               Short human guide
 ```
 
