@@ -1,7 +1,37 @@
 {
- "updated": "2026-12-07",
- "count": 45,
+ "updated": "2026-12-09",
+ "count": 46,
  "papers": [
+  {
+   "id": "2612.08969",
+   "arxiv": "2612.08969",
+   "title": "Entropic and thermoelastic reorganization across strain-driven chirality inversion in skyrmion textures",
+   "authors": [
+    "Bastian Castorene",
+    "Martin HvE Groves",
+    "Francisco J. Peña",
+    "Tomás A. Escalante-Varela",
+    "Gonzalo dos Santos",
+    "H. Diego Rosales",
+    "F. A. Gómez Albarracín",
+    "Eduardo Bringa",
+    "Patricio Vargas"
+   ],
+   "abstract": "We investigate the macroscopic thermodynamic signatures of strain-driven chirality inversion in a chiral Kagome magnet. Using spin-lattice and Monte Carlo simulations, we show that tensile strain induces a localized entropy enhancement that closely tracks the topological crossover from skyrmion to antiskyrmion and umbrella-like textures. The specific heat resolves this entropic gain into a single ridge of enhanced response that follows the crossover and shifts to higher temperatures as the tensile strain increases, indicating that it originates from strong configurational reweighting rather than trivial thermal broadening. Additionally, the free-energy curvature reveals an entropically renormalized thermoelastic stiffness, causing the mechanical hierarchy of distinct strain sectors to invert with temperature. Ultimately, our results demonstrate that bulk thermodynamics provides a highly sensitive, practical probe for emergent strain-driven thermoelasticity and topological reorganization in chiral magnetic systems.",
+   "year": 2026,
+   "date": "2026-12-05",
+   "category": "cond-mat.stat-mech",
+   "journal": "",
+   "doi": "",
+   "pdf": "",
+   "featured": false,
+   "tags": [
+    "Skyrmions",
+    "Frustrated magnetism",
+    "Topology & transport",
+    "Magnetoelastic & phonons"
+   ]
+  },
   {
    "id": "2611.06795",
    "arxiv": "2611.06795",
