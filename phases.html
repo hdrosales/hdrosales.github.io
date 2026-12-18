@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>/* set theme before paint: saved choice, else system preference */
+try{document.documentElement.dataset.theme=localStorage.getItem('theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){document.documentElement.dataset.theme='dark';}</script>
+
+<title>Periodic table of phases — Diego Rosales</title>
+<meta name="description" content="Interactive periodic table: drag the temperature from 1 K to 6000 K and see which elements are solid, liquid or gas at atmospheric pressure. Data from the CRC Handbook.">
+<link rel="canonical" href="https://diegorosales.ar/phases.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0d14'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%237cc4ff' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23ff8fa3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fraunces@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+  :root{--sol:var(--accent);--liq:var(--gold);--gas:var(--accent2)}
+  .tctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 22px;align-items:center;margin:6px 0 16px}
+  .tread{font-family:var(--serif);font-size:clamp(2rem,5vw,2.8rem);line-height:1;white-space:nowrap}
+  .tread small{display:block;font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:6px}
+  .tctl input[type=range]{width:100%;accent-color:var(--accent);height:44px}
+  .ticks{position:relative;height:18px;font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-top:-6px}
+  .ticks span{position:absolute;transform:translateX(-50%)}
+  .refs{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 18px}
+  .refs .chip{min-height:40px}
+  .counts{display:flex;flex-wrap:wrap;gap:10px 20px;font-size:.9rem;margin-bottom:14px;color:var(--muted)}
+  .counts b{color:var(--text);font-weight:600;margin-right:4px}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+  .sw.s{background:var(--sol)}.sw.l{background:var(--liq)}.sw.g{background:var(--gas)}.sw.u{border:1px dashed var(--muted)}.sw.q{border:2px solid var(--liq);background:color-mix(in srgb,var(--liq) 22%,var(--card))}
+  .ptwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+  .pt{display:grid;grid-template-columns:repeat(18,minmax(30px,1fr));gap:3px;min-width:600px}
+  .el{aspect-ratio:1;border-radius:6px;border:1px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;
+      font:600 clamp(.72rem,1.3vw,1rem)/1 var(--sans);color:var(--bg);transition:background-color .25s,color .25s;padding:0;position:relative}
+  .el i{font:400 clamp(.5rem,.75vw,.62rem)/1 var(--mono);font-style:normal;opacity:.75;margin-bottom:2px}
+  .el.s{background:var(--sol)}.el.l{background:var(--liq)}.el.g{background:var(--gas)}
+  .el.u{background:transparent;border:1px dashed var(--line2,var(--line));color:var(--muted)}
+  .el.lq{background:color-mix(in srgb,var(--liq) 22%,var(--card));border:2px solid var(--liq);color:var(--text)}
+  .el.sel{outline:2px solid var(--text);outline-offset:1px;z-index:1}
+  .el:focus-visible{outline:2px solid var(--text)}
+  .gap{grid-column:1/-1;height:10px}
+  .ph{font:400 .6rem/1.1 var(--mono);color:var(--muted);display:flex;align-items:center;justify-content:center;text-align:center;border:1px dashed var(--line);border-radius:6px}
+  .det{margin-top:18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 22px;align-items:start}
+  .det .big{font-family:var(--serif);font-size:2.6rem;line-height:1;min-width:2.2em}
+  .det .big small{display:block;font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-top:6px}
+  .det h4{margin:0 0 4px}
+  .det p{margin:2px 0;color:var(--muted);font-size:.93rem}
+  .det p b{color:var(--text);font-weight:500}
+  .stl{display:inline-block;font:500 .74rem var(--mono);padding:3px 9px;border-radius:999px;color:var(--bg);margin-left:8px;vertical-align:2px}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:10px}
+  .facts .box{margin:0;padding:18px 20px}
+  .facts .box h4{margin-bottom:6px}
+  .facts .box p{color:var(--muted);font-size:.93rem;margin:0}
+  .src{font-size:.82rem;color:var(--muted);margin-top:26px}
+.swipe{display:none;font:400 .72rem var(--mono);color:var(--muted);margin:0 0 6px}
+  @media(max-width:700px){.swipe{display:block}}
+  @media(max-width:600px){.tctl{grid-template-columns:1fr}.det .big{font-size:2.1rem}}
+</style>
+</head>
+<body>
+<nav class="top solid" id="nav">
+  <a href="./" class="logo">Diego<span>.</span>Rosales</a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <ul class="links" id="links">
+    <li><a href="./#about">About</a></li>
+    <li><a href="./#research">Research</a></li>
+    <li><a href="publications.html">Publications</a></li>
+    <li><a href="simulations.html">Simulations</a></li>
+    <li><a href="code.html">Code</a></li>
+    <li><a href="teaching.html">Teaching</a></li>
+    <li><a href="./#contact">Contact</a></li>
+  </ul>
+</nav>
+<div class="page-head">
+  <div class="label">Explore</div>
+  <h2>A periodic table of phases</h2>
+  <p class="intro">Drag the temperature and watch every element melt and boil. Colours show the state of each pure element at atmospheric pressure (1 atm): <span style="color:var(--sol)">solid</span>, <span style="color:var(--liq)">liquid</span> or <span style="color:var(--gas)">gas</span>.</p>
+</div>
+
+<section class="blk" style="padding-top:0">
+  <div class="box" style="padding:22px 24px">
+    <div class="tctl">
+      <div>
+        <label for="T" class="label" style="margin-bottom:0">Temperature (log scale)</label>
+        <input type="range" id="T" min="0" max="3.7782" step="0.0005" aria-describedby="Tread">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="tread" id="Tread" aria-live="polite">293 K<small>20 °C</small></div>
+    </div>
+    <div class="refs" id="refs">
+      <button class="chip" data-t="4.2">4.2 K · liquid He</button>
+      <button class="chip" data-t="77.35">77 K · liquid N₂</button>
+      <button class="chip" data-t="293.15">293 K · room</button>
+      <button class="chip" data-t="1811.15">1811 K · iron melts</button>
+      <button class="chip" data-t="5772">5772 K · Sun’s surface</button>
+      <button class="chip" id="play">▶ Heat up</button>
+    </div>
+    <div class="counts" id="counts"></div>
+    <p class="swipe">Swipe the table sideways →</p><div class="ptwrap"><div class="pt" id="pt" role="grid" aria-label="Periodic table coloured by state"></div></div>
+    <div class="det" id="det"></div>
+  </div>
+
+  <div class="label rv" style="margin-top:50px">Things to look for</div>
+  <div class="facts">
+    <div class="box rv"><h4>Helium never freezes</h4><p>At 1 atm helium stays liquid all the way down to absolute zero. Its atoms are so light and so weakly bound that quantum zero-point motion wins over the attraction between them; it only solidifies under about 25 atm.</p></div>
+    <div class="box rv d1"><h4>Liquid at room temperature</h4><p>At 293 K only mercury and bromine are liquid. Caesium (301.6 K) and gallium (302.9 K) melt just above, so gallium melts in your hand.</p></div>
+    <div class="box rv d2"><h4>No liquid at all</h4><p>Carbon (graphite) and arsenic sublimate at 1 atm: they go straight from solid to gas. Their liquids exist only at higher pressure, above the triple point.</p></div>
+    <div class="box rv d3"><h4>Hotter than the Sun</h4><p>Tungsten has the highest melting point of all elements (3687 K) and rhenium the highest boiling point (5863 K). At the temperature of the Sun's surface, both would still be liquid.</p></div>
+  </div>
+
+  <div class="box rv" style="margin-top:14px;padding:22px 24px">
+    <h4>A one-dimensional cut through a phase diagram</h4>
+    <p style="color:var(--muted);margin:6px 0 0">Each element has a full phase diagram in the pressure–temperature plane; this table shows only the line P = 1 atm. A phase transition happens where the free energies of two phases cross: below the melting point the ordered crystal wins on energy, above it the liquid wins on entropy. The same competition between energy and entropy drives the magnetic transitions in my research. You can watch one happen spin by spin in the <a href="simulations.html#mc" style="color:var(--accent)">Monte Carlo simulation</a>.</p>
+  </div>
+
+  <p class="src">Data: melting, boiling and sublimation points at 1 atm from W. M. Haynes (ed.), <i>CRC Handbook of Chemistry and Physics</i>, 97th edition (CRC Press, 2016), as compiled in the <a href="https://github.com/lmmentel/mendeleev" target="_blank" rel="noopener" style="color:var(--accent)">mendeleev</a> Python package. Values for astatine and francium are estimates (never made in bulk). Elements from fermium (Z = 100) onwards have never been produced in amounts large enough to see a bulk phase; they are shown as unknown. Outlined cells: above the melting point, but the boiling point is not tabulated.</p>
+</section>
+
+<footer>
+  <span>© <span class="js-year"></span> H. Diego Rosales</span>
+  <span><a href="./">Home</a><a href="publications.html">Publications</a><a href="simulations.html">Simulations</a><a href="teaching.html">Teaching</a><a href="./#contact">Contact</a><a href="#nav">Back to top ↑</a></span>
+</footer>
+<script src="assets/common.js"></script>
+<script>
+(()=>{
+const D=[{"z":1,"s":"H","n":"Hydrogen","m":13.99,"b":20.27,"sub":false,"al":null,"r":1,"c":1},{"z":2,"s":"He","n":"Helium","m":null,"b":4.22,"sub":false,"al":null,"r":1,"c":18},{"z":3,"s":"Li","n":"Lithium","m":453.65,"b":1615.15,"sub":false,"al":null,"r":2,"c":1},{"z":4,"s":"Be","n":"Beryllium","m":1560.15,"b":2741.15,"sub":false,"al":null,"r":2,"c":2},{"z":5,"s":"B","n":"Boron","m":2350.15,"b":4273.15,"sub":false,"al":null,"r":2,"c":13},{"z":6,"s":"C","n":"Carbon","m":null,"b":4098.15,"sub":true,"al":"graphite","r":2,"c":14},{"z":7,"s":"N","n":"Nitrogen","m":63.15,"b":77.35,"sub":false,"al":null,"r":2,"c":15},{"z":8,"s":"O","n":"Oxygen","m":54.36,"b":90.19,"sub":false,"al":null,"r":2,"c":16},{"z":9,"s":"F","n":"Fluorine","m":53.48,"b":85.04,"sub":false,"al":null,"r":2,"c":17},{"z":10,"s":"Ne","n":"Neon","m":24.56,"b":27.1,"sub":false,"al":null,"r":2,"c":18},{"z":11,"s":"Na","n":"Sodium","m":370.94,"b":1156.09,"sub":false,"al":null,"r":3,"c":1},{"z":12,"s":"Mg","n":"Magnesium","m":923.15,"b":1363.15,"sub":false,"al":null,"r":3,"c":2},{"z":13,"s":"Al","n":"Aluminum","m":933.47,"b":2792.15,"sub":false,"al":null,"r":3,"c":13},{"z":14,"s":"Si","n":"Silicon","m":1687.15,"b":3538.15,"sub":false,"al":null,"r":3,"c":14},{"z":15,"s":"P","n":"Phosphorus","m":317.3,"b":553.65,"sub":false,"al":"white","r":3,"c":15},{"z":16,"s":"S","n":"Sulfur","m":388.36,"b":717.76,"sub":false,"al":"monoclinic","r":3,"c":16},{"z":17,"s":"Cl","n":"Chlorine","m":171.65,"b":239.11,"sub":false,"al":null,"r":3,"c":17},{"z":18,"s":"Ar","n":"Argon","m":83.81,"b":87.3,"sub":false,"al":null,"r":3,"c":18},{"z":19,"s":"K","n":"Potassium","m":336.65,"b":1032.15,"sub":false,"al":null,"r":4,"c":1},{"z":20,"s":"Ca","n":"Calcium","m":1115.15,"b":1757.15,"sub":false,"al":null,"r":4,"c":2},{"z":21,"s":"Sc","n":"Scandium","m":1814.15,"b":3109.15,"sub":false,"al":null,"r":4,"c":3},{"z":22,"s":"Ti","n":"Titanium","m":1943.15,"b":3560.15,"sub":false,"al":null,"r":4,"c":4},{"z":23,"s":"V","n":"Vanadium","m":2183.15,"b":3680.15,"sub":false,"al":null,"r":4,"c":5},{"z":24,"s":"Cr","n":"Chromium","m":2180.15,"b":2944.15,"sub":false,"al":null,"r":4,"c":6},{"z":25,"s":"Mn","n":"Manganese","m":1519.15,"b":2334.15,"sub":false,"al":null,"r":4,"c":7},{"z":26,"s":"Fe","n":"Iron","m":1811.15,"b":3134.15,"sub":false,"al":null,"r":4,"c":8},{"z":27,"s":"Co","n":"Cobalt","m":1768.15,"b":3200.15,"sub":false,"al":null,"r":4,"c":9},{"z":28,"s":"Ni","n":"Nickel","m":1728.15,"b":3186.15,"sub":false,"al":null,"r":4,"c":10},{"z":29,"s":"Cu","n":"Copper","m":1357.77,"b":2833.15,"sub":false,"al":null,"r":4,"c":11},{"z":30,"s":"Zn","n":"Zinc","m":692.68,"b":1180.15,"sub":false,"al":null,"r":4,"c":12},{"z":31,"s":"Ga","n":"Gallium","m":302.91,"b":2502.15,"sub":false,"al":null,"r":4,"c":13},{"z":32,"s":"Ge","n":"Germanium","m":1211.4,"b":3106.15,"sub":false,"al":null,"r":4,"c":14},{"z":33,"s":"As","n":"Arsenic","m":null,"b":889.15,"sub":true,"al":"gray","r":4,"c":15},{"z":34,"s":"Se","n":"Selenium","m":493.95,"b":958.15,"sub":false,"al":"gray","r":4,"c":16},{"z":35,"s":"Br","n":"Bromine","m":265.95,"b":331.95,"sub":false,"al":null,"r":4,"c":17},{"z":36,"s":"Kr","n":"Krypton","m":115.78,"b":119.73,"sub":false,"al":null,"r":4,"c":18},{"z":37,"s":"Rb","n":"Rubidium","m":312.45,"b":961.15,"sub":false,"al":null,"r":5,"c":1},{"z":38,"s":"Sr","n":"Strontium","m":1050.15,"b":1650.15,"sub":false,"al":null,"r":5,"c":2},{"z":39,"s":"Y","n":"Yttrium","m":1795.15,"b":3618.15,"sub":false,"al":null,"r":5,"c":3},{"z":40,"s":"Zr","n":"Zirconium","m":2127.15,"b":4679.15,"sub":false,"al":null,"r":5,"c":4},{"z":41,"s":"Nb","n":"Niobium","m":2750.15,"b":5014.15,"sub":false,"al":null,"r":5,"c":5},{"z":42,"s":"Mo","n":"Molybdenum","m":2895.15,"b":4912.15,"sub":false,"al":null,"r":5,"c":6},{"z":43,"s":"Tc","n":"Technetium","m":2430.15,"b":4535.15,"sub":false,"al":null,"r":5,"c":7},{"z":44,"s":"Ru","n":"Ruthenium","m":2606.15,"b":4420.15,"sub":false,"al":null,"r":5,"c":8},{"z":45,"s":"Rh","n":"Rhodium","m":2236.15,"b":3968.15,"sub":false,"al":null,"r":5,"c":9},{"z":46,"s":"Pd","n":"Palladium","m":1827.95,"b":3236.15,"sub":false,"al":null,"r":5,"c":10},{"z":47,"s":"Ag","n":"Silver","m":1234.93,"b":2435.15,"sub":false,"al":null,"r":5,"c":11},{"z":48,"s":"Cd","n":"Cadmium","m":594.22,"b":1040.15,"sub":false,"al":null,"r":5,"c":12},{"z":49,"s":"In","n":"Indium","m":429.75,"b":2300.15,"sub":false,"al":null,"r":5,"c":13},{"z":50,"s":"Sn","n":"Tin","m":505.08,"b":2859.15,"sub":false,"al":"white","r":5,"c":14},{"z":51,"s":"Sb","n":"Antimony","m":903.78,"b":1860.15,"sub":false,"al":"gray","r":5,"c":15},{"z":52,"s":"Te","n":"Tellurium","m":722.66,"b":1261.15,"sub":false,"al":null,"r":5,"c":16},{"z":53,"s":"I","n":"Iodine","m":386.85,"b":457.55,"sub":false,"al":null,"r":5,"c":17},{"z":54,"s":"Xe","n":"Xenon","m":161.4,"b":165.05,"sub":false,"al":null,"r":5,"c":18},{"z":55,"s":"Cs","n":"Cesium","m":301.65,"b":944.15,"sub":false,"al":null,"r":6,"c":1},{"z":56,"s":"Ba","n":"Barium","m":1000.15,"b":2118.15,"sub":false,"al":null,"r":6,"c":2},{"z":57,"s":"La","n":"Lanthanum","m":1193.15,"b":3737.15,"sub":false,"al":null,"r":9,"c":3},{"z":58,"s":"Ce","n":"Cerium","m":1072.15,"b":3716.15,"sub":false,"al":null,"r":9,"c":4},{"z":59,"s":"Pr","n":"Praseodymium","m":1204.15,"b":3793.15,"sub":false,"al":null,"r":9,"c":5},{"z":60,"s":"Nd","n":"Neodymium","m":1289.15,"b":3347.15,"sub":false,"al":null,"r":9,"c":6},{"z":61,"s":"Pm","n":"Promethium","m":1315.15,"b":null,"sub":false,"al":null,"r":9,"c":7},{"z":62,"s":"Sm","n":"Samarium","m":1345.15,"b":2067.15,"sub":false,"al":null,"r":9,"c":8},{"z":63,"s":"Eu","n":"Europium","m":1095.15,"b":1802.15,"sub":false,"al":null,"r":9,"c":9},{"z":64,"s":"Gd","n":"Gadolinium","m":1586.15,"b":3546.15,"sub":false,"al":null,"r":9,"c":10},{"z":65,"s":"Tb","n":"Terbium","m":1632.15,"b":3503.15,"sub":false,"al":null,"r":9,"c":11},{"z":66,"s":"Dy","n":"Dysprosium","m":1685.15,"b":2840.15,"sub":false,"al":null,"r":9,"c":12},{"z":67,"s":"Ho","n":"Holmium","m":1745.15,"b":2973.15,"sub":false,"al":null,"r":9,"c":13},{"z":68,"s":"Er","n":"Erbium","m":1802.15,"b":3141.15,"sub":false,"al":null,"r":9,"c":14},{"z":69,"s":"Tm","n":"Thulium","m":1818.15,"b":2223.15,"sub":false,"al":null,"r":9,"c":15},{"z":70,"s":"Yb","n":"Ytterbium","m":1097.15,"b":1469.15,"sub":false,"al":null,"r":9,"c":16},{"z":71,"s":"Lu","n":"Lutetium","m":1936.15,"b":3675.15,"sub":false,"al":null,"r":9,"c":17},{"z":72,"s":"Hf","n":"Hafnium","m":2506.15,"b":4873.15,"sub":false,"al":null,"r":6,"c":4},{"z":73,"s":"Ta","n":"Tantalum","m":3290.15,"b":5728.15,"sub":false,"al":null,"r":6,"c":5},{"z":74,"s":"W","n":"Tungsten","m":3687.15,"b":5828.15,"sub":false,"al":null,"r":6,"c":6},{"z":75,"s":"Re","n":"Rhenium","m":3458.15,"b":5863.15,"sub":false,"al":null,"r":6,"c":7},{"z":76,"s":"Os","n":"Osmium","m":3306.15,"b":5281.15,"sub":false,"al":null,"r":6,"c":8},{"z":77,"s":"Ir","n":"Iridium","m":2719.15,"b":4701.15,"sub":false,"al":null,"r":6,"c":9},{"z":78,"s":"Pt","n":"Platinum","m":2041.35,"b":4098.15,"sub":false,"al":null,"r":6,"c":10},{"z":79,"s":"Au","n":"Gold","m":1337.33,"b":3109.15,"sub":false,"al":null,"r":6,"c":11},{"z":80,"s":"Hg","n":"Mercury","m":234.32,"b":629.77,"sub":false,"al":null,"r":6,"c":12},{"z":81,"s":"Tl","n":"Thallium","m":577.15,"b":1746.15,"sub":false,"al":null,"r":6,"c":13},{"z":82,"s":"Pb","n":"Lead","m":600.61,"b":2022.15,"sub":false,"al":null,"r":6,"c":14},{"z":83,"s":"Bi","n":"Bismuth","m":544.55,"b":1837.15,"sub":false,"al":null,"r":6,"c":15},{"z":84,"s":"Po","n":"Polonium","m":527.15,"b":1235.15,"sub":false,"al":null,"r":6,"c":16},{"z":85,"s":"At","n":"Astatine","m":575.15,"b":null,"sub":false,"al":null,"r":6,"c":17},{"z":86,"s":"Rn","n":"Radon","m":202.15,"b":211.45,"sub":false,"al":null,"r":6,"c":18},{"z":87,"s":"Fr","n":"Francium","m":294.15,"b":null,"sub":false,"al":null,"r":7,"c":1},{"z":88,"s":"Ra","n":"Radium","m":969.15,"b":null,"sub":false,"al":null,"r":7,"c":2},{"z":89,"s":"Ac","n":"Actinium","m":1323.15,"b":3473.15,"sub":false,"al":null,"r":10,"c":3},{"z":90,"s":"Th","n":"Thorium","m":2023.15,"b":5058.15,"sub":false,"al":null,"r":10,"c":4},{"z":91,"s":"Pa","n":"Protactinium","m":1845.15,"b":null,"sub":false,"al":null,"r":10,"c":5},{"z":92,"s":"U","n":"Uranium","m":1408.15,"b":4404.15,"sub":false,"al":null,"r":10,"c":6},{"z":93,"s":"Np","n":"Neptunium","m":917.15,"b":null,"sub":false,"al":null,"r":10,"c":7},{"z":94,"s":"Pu","n":"Plutonium","m":913.15,"b":3501.15,"sub":false,"al":null,"r":10,"c":8},{"z":95,"s":"Am","n":"Americium","m":1449.15,"b":null,"sub":false,"al":null,"r":10,"c":9},{"z":96,"s":"Cm","n":"Curium","m":1618.15,"b":null,"sub":false,"al":null,"r":10,"c":10},{"z":97,"s":"Bk","n":"Berkelium","m":1259.15,"b":null,"sub":false,"al":null,"r":10,"c":11},{"z":98,"s":"Cf","n":"Californium","m":1173.15,"b":null,"sub":false,"al":null,"r":10,"c":12},{"z":99,"s":"Es","n":"Einsteinium","m":1133.15,"b":null,"sub":false,"al":null,"r":10,"c":13},{"z":100,"s":"Fm","n":"Fermium","m":null,"b":null,"sub":false,"al":null,"r":10,"c":14},{"z":101,"s":"Md","n":"Mendelevium","m":null,"b":null,"sub":false,"al":null,"r":10,"c":15},{"z":102,"s":"No","n":"Nobelium","m":null,"b":null,"sub":false,"al":null,"r":10,"c":16},{"z":103,"s":"Lr","n":"Lawrencium","m":null,"b":null,"sub":false,"al":null,"r":10,"c":17},{"z":104,"s":"Rf","n":"Rutherfordium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":4},{"z":105,"s":"Db","n":"Dubnium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":5},{"z":106,"s":"Sg","n":"Seaborgium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":6},{"z":107,"s":"Bh","n":"Bohrium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":7},{"z":108,"s":"Hs","n":"Hassium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":8},{"z":109,"s":"Mt","n":"Meitnerium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":9},{"z":110,"s":"Ds","n":"Darmstadtium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":10},{"z":111,"s":"Rg","n":"Roentgenium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":11},{"z":112,"s":"Cn","n":"Copernicium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":12},{"z":113,"s":"Nh","n":"Nihonium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":13},{"z":114,"s":"Fl","n":"Flerovium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":14},{"z":115,"s":"Mc","n":"Moscovium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":15},{"z":116,"s":"Lv","n":"Livermorium","m":null,"b":null,"sub":false,"al":null,"r":7,"c":16},{"z":117,"s":"Ts","n":"Tennessine","m":null,"b":null,"sub":false,"al":null,"r":7,"c":17},{"z":118,"s":"Og","n":"Oganesson","m":null,"b":null,"sub":false,"al":null,"r":7,"c":18}];
+const $=id=>document.getElementById(id);
+const pt=$('pt'),slider=$('T');
+const NAMES={s:'solid',l:'liquid',g:'gas',u:'unknown',lq:'above melting point'};
+const EST=new Set([85,87]);
+function state(e,T){
+  if(e.m==null&&e.b==null)return'u';
+  if(e.z===2)return T<e.b?'l':'g';                 // helium: no solid at 1 atm
+  if(e.sub)return T<e.b?'s':'g';                   // sublimation (C, As)
+  if(T<e.m)return's';
+  if(e.b==null)return'lq';
+  return T<e.b?'l':'g';
+}
+// build grid: rows 1..7 main, then lanthanides (9) and actinides (10)
+const cells=[];
+const byPos={};D.forEach(e=>byPos[e.r+'-'+e.c]=e);
+for(const r of [1,2,3,4,5,6,7,'gap',9,10]){
+  if(r==='gap'){const g=document.createElement('div');g.className='gap';pt.appendChild(g);continue;}
+  for(let c=1;c<=18;c++){
+    const e=byPos[r+'-'+c];
+    if(e){const b=document.createElement('button');b.className='el';b.innerHTML=`<i>${e.z}</i>${e.s}`;b.dataset.z=e.z;
+      b.setAttribute('aria-label',e.n);b.onclick=()=>select(e.z);pt.appendChild(b);cells.push([e,b]);}
+    else{const d=document.createElement('div');
+      if((r===6||r===7)&&c===3){d.className='ph';d.textContent=r===6?'57–71':'89–103';}
+      else if(r>=9&&c<3){d.className='ph';d.style.border='0';d.textContent=c===2?(r===9?'La–Lu':'Ac–Lr'):'';}
+      pt.appendChild(d);}
+  }
+}
+const toT=x=>Math.pow(10,+x), toX=T=>Math.log10(T);
+const fmt=T=>T<10?T.toFixed(2):T<100?T.toFixed(1):Math.round(T).toString();
+// ticks
+for(const t of [1,10,100,1000]){const s=document.createElement('span');s.style.left=(toX(t)/3.7782*100)+'%';s.textContent=t+' K';$('ticks').appendChild(s);}
+let T=293.15,sel=80;
+function render(){
+  const c={s:0,l:0,g:0,u:0,lq:0};
+  for(const [e,b] of cells){const st=state(e,T);b.className='el '+st+(e.z===sel?' sel':'');c[st]++;
+    b.title=`${e.n}: ${NAMES[st]} at ${fmt(T)} K`;}
+  $('Tread').innerHTML=`${fmt(T)} K<small>${(T-273.15).toFixed(T<100?2:0)} °C</small>`;
+  $('counts').innerHTML=`<span><i class="sw s"></i><b>${c.s}</b>solid</span><span><i class="sw l"></i><b>${c.l}</b>liquid</span><span><i class="sw g"></i><b>${c.g}</b>gas</span><span><i class="sw u"></i><b>${c.u}</b>unknown</span>${c.lq?`<span><i class="sw q"></i><b>${c.lq}</b>liquid, boiling point not tabulated</span>`:''}`;
+  detail();
+}
+function K(v){return v==null?'—':`${fmt(v)} K <span style="color:var(--muted)">(${(v-273.15).toFixed(1)} °C)</span>`;}
+function detail(){
+  const e=D.find(x=>x.z===sel),st=state(e,T),col={s:'var(--sol)',l:'var(--liq)',lq:'var(--liq)',g:'var(--gas)',u:'var(--muted)'}[st];
+  let rows='';
+  if(e.z===2)rows=`<p><b>Melting point:</b> none at 1 atm (solid only above ≈25 atm)</p><p><b>Boiling point:</b> ${K(e.b)}</p>`;
+  else if(e.sub)rows=`<p><b>Sublimation point:</b> ${K(e.b)}${e.al?` (${e.al})`:''}</p><p>No liquid at 1 atm.</p>`;
+  else if(e.m==null&&e.b==null)rows=`<p>Never produced in bulk: its melting and boiling points have not been measured.</p>`;
+  else rows=`<p><b>Melting point:</b> ${K(e.m)}${EST.has(e.z)?' (estimate)':''}</p><p><b>Boiling point:</b> ${e.b==null?'not tabulated':K(e.b)}</p>${e.al?`<p>Allotrope: ${e.al}</p>`:''}`;
+  $('det').innerHTML=`<div class="big">${e.s}<small>Z = ${e.z}</small></div><div><h4>${e.n}<span class="stl" style="background:${col}">${NAMES[st]} at ${fmt(T)} K</span></h4>${rows}</div>`;
+}
+function select(z){sel=z;render();}
+function setT(t){T=Math.min(6000,Math.max(1,t));slider.value=toX(T);render();}
+slider.addEventListener('input',()=>{stop();T=toT(slider.value);render();});
+$('refs').addEventListener('click',ev=>{const b=ev.target.closest('button[data-t]');if(!b)return;stop();setT(+b.dataset.t);});
+let anim=null;
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null;$('play').textContent='▶ Heat up';}}
+$('play').onclick=()=>{if(anim){stop();return;}let x=+slider.value>=3.77?0:+slider.value,t0=null;$('play').textContent='❚❚ Pause';
+  const go=ts=>{if(t0==null)t0=ts;x+=(ts-t0)/1000*0.32;t0=ts;if(x>=3.7782){x=3.7782;setT(toT(x));stop();return;}setT(toT(x));anim=requestAnimationFrame(go);};anim=requestAnimationFrame(go);};
+window.__phases={state,D,setT,get T(){return T}};
+setT(293.15);
+revealAll(document);
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "63f3a62e804a4c129eb6e3275b94bce0"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
